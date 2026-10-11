@@ -3,7 +3,7 @@ maintainer="Lance <Gero3977@gmail.com>"
 pkgname=device-lg-joan
 pkgdesc="LG V30 (H930, US998, H932PR and other non-H932)"
 pkgver=1
-pkgrel=29
+pkgrel=30
 url="https://postmarketos.org"
 license="MIT"
 provides="device-lge-joan=$pkgver-r$pkgrel"
@@ -99,8 +99,8 @@ package() {
 		"$pkgdir"/usr/lib/udev/rules.d/73-joan-feedbackd.rules
 
 	# Megapixels: second camera app that drives the CAMSS raw pipeline
-	# directly (no GStreamer-GL in-process). Config matches the live
-	# topology: imx351/s5k3m3/hi553 on their own csid/ispif/vfe lanes.
+	# directly (no GStreamer-GL in-process). Only one VFE RDI video node
+	# can be active at a time, so every sensor is switched through RDI0.
 	install -Dm644 "$srcdir"/megapixels-lg-joan.conf \
 		"$pkgdir"/usr/share/megapixels/config/lg,joan.conf
 
@@ -131,5 +131,5 @@ f85c89c67727bb8ed01c80b21466527c371a280a70a9a6fb336b52219e0239232b55e97fdc8a6964
 aa76e1f24ed8c7ed2527c10fde44b5d13a0e9d14b1a939a4cb72254e2593772cd19852f8ec7320a2f83a833aaffe0ef18bb941ec3aa9f350136c3698a2429656  90-lg-joan.preset
 2f2044e35d830cb3333277105df3b7e1071ac4b00aebc06e72f05bd6cd8ee4de0bd554be3f662de344346a423f1df411b107888c86bf0708845e953a71a0d0fa  73-joan-feedbackd.rules
 7b2632a017b291a84c15694a52afc56c57cb5d79ad48bd217078ff75b35904abad0dba4c3e5ff258adad125a7cd2619033782ec14e52572f85568377764b4dea  org.neard.service
-45505733dfdb5bbd70e2d002567facb7692f10e234ea526f2e1402a1bb6667bb018cf71eef5d3908f37e828523a7644ea6cf63085f70f7ca8dfec99a9a51d094  megapixels-lg-joan.conf
+1747b6685ffd2d5f2d7ecc086ffc1720725db977f87a671c041a170463fe8470f747ba1f3ef0bb70b5d836354be3c59785aef80ec947eb8bd25471f53f181903  megapixels-lg-joan.conf
 "
