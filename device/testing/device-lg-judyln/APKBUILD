@@ -3,7 +3,7 @@
 maintainer="Stefan Hansson <newbyte@postmarketos.org>"
 pkgname=device-lg-judyln
 pkgdesc="LG G7 ThinQ"
-pkgver=15
+pkgver=16
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -12,6 +12,7 @@ options="!check !archcheck"
 depends="
 	firmware-lg-judyln
 	fwupd
+	hexagonrpcd
 	linux-postmarketos-qcom-sdm845
 	mkbootimg
 	postmarketos-base
@@ -21,7 +22,15 @@ depends="
 	systemd-boot
 "
 makedepends="devicepkg-dev"
-source="deviceinfo kernel-cmdline.conf modules-initfs"
+subpackages="$pkgname-udev"
+
+source="
+	deviceinfo
+	kernel-cmdline.conf
+	modules-initfs
+	hexagonrpcd.confd
+	99-lg-judyln-accel-orient.rules
+"
 
 build() {
 	devicepkg_build $startdir $pkgname
@@ -29,10 +38,18 @@ build() {
 
 package() {
 	devicepkg_package $startdir $pkgname
+
+	install -Dm644 "$srcdir"/hexagonrpcd.confd \
+		"$pkgdir"/usr/share/hexagonrpcd/hexagonrpcd-sdsp.conf
+
+	install -Dm644 "$srcdir"/99-lg-judyln-accel-orient.rules \
+		"$pkgdir"/usr/lib/udev/rules.d/99-lg-judyln-accel-orient.rules
 }
 
 sha512sums="
 42afc00906e76a660e538f0884547c803350cafa2faa35bc8f441542fc113298f5c57df84f8e0c58a1377c8ab8097a6df44686ae50a632428f6893bc4330efa0  deviceinfo
 003e5228a2b2825f24cb8b4842e3c3f72b99225f0aef3cda5bb2de4e4beb5e1c84800ba48c6cf1b84fe042bd039912e67c545c00981b604db0c0f0bcb546f7c5  kernel-cmdline.conf
 09fb39b4698e3fd433e35f94b4c39787a4ff9af258e8a85b5a197fb2676f993da2666ffb4ae98c41f35446d52b3578e1e6ebd06cc7010287ca140bf207c3a8af  modules-initfs
+782ae306ca039b2929bd0524840b08219a69736784c9e11b6a864aa6a7ed70a6db820ac0249091d4f227b4bef3c56410de4a957c7459289c1c46b43ac99be552  hexagonrpcd.confd
+631df4e21c838228ab460f0b48a83497b0b663e2cb1424e107f09646431b97bdb9bb686bade3786d5931e39db7cc4c5da01638e873e2dea122265a2b2acbaff5  99-lg-judyln-accel-orient.rules
 "
