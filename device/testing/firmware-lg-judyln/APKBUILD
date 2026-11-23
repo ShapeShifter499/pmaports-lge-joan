@@ -1,8 +1,8 @@
 maintainer="Paul Sajna <sajattack@postmarketos.org>"
 pkgname=firmware-lg-judyln
-pkgver=4
+pkgver=5
 pkgrel=0
-_commit="acaf7bb99ba2f14318d2fcd08db5f58590b89c75"
+_commit="0bc8d90ad0f7ba8fffea86529d5fe06af856eaab"
 pkgdesc="Firmware for LG G7 ThinQ"
 url="https://gitlab.com/sajattack/firmware-lg-judyln"
 arch="aarch64"
@@ -11,23 +11,33 @@ license="proprietary"
 source="$pkgname.tar.gz::$url/-/archive/$_commit/$pkgname-$_commit.tar.gz
 	firmware.files
 	firmware-initramfs.files
+	sensor_paths.txt
 	"
 options="!strip !check !archcheck !tracedeps textrels pmb:cross-native"
 builddir="$srcdir/$pkgname-$_commit"
 
 package() {
-	local _i _u
+	local _i
+
+	# regular firmware
 	while IFS="" read -r _i || [ -n "$_i" ]; do
-		_u="${_i/usr\/lib/lib}"
-		install -Dm644 "$builddir"/"$_u" "$pkgdir"/"$_i"
+		install -Dm644 "$builddir"/"$_i" "$pkgdir"/"$_i"
 	done < "$srcdir"/firmware.files
 
+	# initramfs firmware
 	install -Dm644 "$srcdir"/firmware-initramfs.files \
 		"$pkgdir"/usr/share/mkinitfs/files/"$pkgname".files
+
+	# sensor firmware
+	while IFS="" read -r _i || [ -n "$_i" ]; do
+		install -Dm644 "$builddir"/"$_i" "$pkgdir"/"$_i"
+	done < "$srcdir/sensor_paths.txt"
+	install -dm644 "$pkgdir"/usr/share/qcom/sdm845/LG/judyln/socinfo
 }
 
 sha512sums="
-ba21f2970ca7a4529cf57fbb6e190db8d4bbbc9ac9f4404c499bcd41dc9380c08069436a1a2a60f53116581cfe14e1d810d7e985e1a902f325d16c709a67b2c7  firmware-lg-judyln.tar.gz
+81e705f11762ad97f6dac64f93eb8883f6ccd5a4819fa2d33d3cab071b1c23cea56c10550758a4c6e65be2eb75e9db19389e967ee9d06d4405910f44a0204344  firmware-lg-judyln.tar.gz
 fc087dd39ed3ee8ea04a7cf0050670e99223a762a6082d9c0b626b3cf8440eceda2f8345ec72c1e9c036a18248db26206f9ddf8c9ca80e45f36e238e2c2b8b49  firmware.files
 37677b4be33ab79be39e04ea1effaed656bd329c3eeedbf0e7f7616203c5360ed87ff0839b6fdd7c5157a0bf9ab1bc7aed86bfee8a22c1c365cf2782a2ddb139  firmware-initramfs.files
+73d224be28fa305eff0bef4d9737e5baafe3df91475a68622b5f4b56bf31c5948f56278a187b994f2b8be400de40f4a5847d6b8c00d7f55a30c96d90f48670b2  sensor_paths.txt
 "
