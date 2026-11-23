@@ -170,12 +170,12 @@ Official images are built by [BPO](https://build.nura.eco). We configure the
 images as follows:
 
 * Build images for _all_ devices in main and community
-* Build images for _some_ devices in testing, maintainers may
-  [enable building images](https://wiki.nura.eco/wiki/Bpo#Image_configuration)
-  if:
-  * The port runs a mainline kernel.
-  * The port is actively maintained.
-  * The maintainer has been active for some time (~6 months).
+* Build images for _some_ devices in testing.
+  * Device maintainers may enable
+    building images by sending a [merge request to
+    BPO](https://wiki.nura.eco/wiki/Bpo#Image_configuration).
+  * Before this is merged, an endorsement (via comment in the MR) is required
+    from any [team member](https://nura.eco/team/).
 
 We may adjust these rules again, e.g. depending on how many testing devices will
 be added over time. Testing images may be removed again, e.g. if they don't
