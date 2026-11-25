@@ -1,6 +1,6 @@
 maintainer="Ferass El Hafidi <funderscore@postmarketos.org>"
 pkgname=postmarketos-initramfs
-pkgver=3.12.7
+pkgver=3.12.8
 pkgrel=0
 pkgdesc="Base files for the postmarketOS initramfs / initramfs-extra"
 url="https://postmarketos.org"
@@ -111,7 +111,7 @@ package() {
 }
 
 sha512sums="
-9ce74f35a534b67633e382242257b44fedaa8c390b8196c617529dce9e35d9030bdae075549dc1115a8241548652042b3fc0a806d34690fd34d07e1b9c4fc8ce  00-default.modules
+7e1e9d61d76909d93256c98004427ce41ef2623abf9d6626b3a7a5353663d7b47ab3f93cce8e64366d33314c2fd16eaa5c9e40256e20fb26c4c7fe803d551a5e  00-default.modules
 ace852ba267b3408998970df6042603c8bec1d033066d1c30ed65f1be955fee8644b57882898f10228ec43b912f8f03718b34ddd741b431e5a5c2e76f060a494  00-default-extra.modules
 9c0e8f6f61d5da191e03a1aa9d5d0ceb5baf1eae6dbb9bfb0af59817783525119ac8394b135f303f7b6434a3eab0b49185fb90379e06823db847a4999c75ce33  00-initramfs-base.dirs
 69852928464f01757e2f473bd2c2e7ecb4132ecf3e26bdec95932e928dfe9042f59316e0a509fd38bcda88e24dd94bf33e8a88118b5adbec7023d1c13da12f59  00-initramfs-base.files
