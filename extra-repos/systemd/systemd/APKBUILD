@@ -56,12 +56,10 @@ makedepends="
 	bpftool
 	bzip2-dev
 	clang
-	cmake
 	coreutils
 	cryptsetup-dev
 	curl-dev
 	dbus-dev
-	elfutils
 	gperf
 	grep
 	kmod-dev
@@ -74,7 +72,6 @@ makedepends="
 	libpwquality-dev
 	libqrencode-dev
 	libseccomp-dev
-	libselinux-dev
 	libucontext-dev
 	libxkbcommon-dev
 	linux-headers
@@ -89,7 +86,6 @@ makedepends="
 	py3-elftools
 	py3-jinja2
 	py3-lxml
-	python3-dev
 	tpm2-tss-dev
 	tpm2-tss-esys
 	tpm2-tss-mu
