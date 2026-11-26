@@ -186,6 +186,7 @@ subpackages="
 	$pkgname-journald-bash-completion:journald_bcomp:noarch
 
 	$pkgname-libs
+	$pkgname-shared
 
 	$pkgname-bash-completion
 	$pkgname-zsh-completion
@@ -541,6 +542,13 @@ libs() {
 	provides="systemd-stage0-libs=$pkgver-r$pkgrel"
 
 	default_libs
+}
+
+shared() {
+	pkgdesc="systemd shared libraries"
+	depends=""
+
+	amove usr/lib/systemd/libsystemd-shared-*.so
 }
 
 boot() {
