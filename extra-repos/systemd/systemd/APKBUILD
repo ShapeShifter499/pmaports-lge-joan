@@ -410,22 +410,17 @@ networkd() {
 	depends="$pkgname=$pkgver-r$pkgrel"
 
 	amove usr/bin/networkctl
-	amove usr/share/polkit-1/rules.d/systemd-networkd.rules
-	amove usr/lib/systemd/systemd-networkd
-	amove usr/lib/systemd/systemd-networkd-wait-online
-	amove usr/lib/systemd/network
-	amove usr/lib/systemd/system/systemd-networkd.service
-	amove usr/lib/systemd/system/systemd-networkd.socket
-	amove usr/lib/systemd/system/systemd-networkd-wait-online.service
+	amove usr/lib/systemd/network/*.network
+	amove usr/lib/systemd/network/*.network.example
+	amove usr/lib/systemd/system/systemd-network*
+	amove usr/lib/systemd/systemd-network*
 	amove usr/lib/sysusers.d/systemd-network.conf
 	amove usr/lib/tmpfiles.d/systemd-network.conf
-	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.DHCPServer.xml
-	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.Link.xml
-	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.Manager.xml
-	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.Network.xml
+	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.*.xml
 	amove usr/share/dbus-1/system-services/org.freedesktop.network1.service
 	amove usr/share/dbus-1/system.d/org.freedesktop.network1.conf
 	amove usr/share/polkit-1/actions/org.freedesktop.network1.policy
+	amove usr/share/polkit-1/rules.d/systemd-networkd.rules
 
 	install -D -m0644 "$srcdir/wired.network" "$subpkgdir/usr/lib/systemd/network/80-wired.network"
 }
