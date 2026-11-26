@@ -183,6 +183,10 @@ subpackages="
 	$pkgname-journald-zsh-completion:journald_zcomp:noarch
 	$pkgname-journald-bash-completion:journald_bcomp:noarch
 
+	$pkgname-container
+	$pkgname-container-zsh-completion:container_zcomp:noarch
+	$pkgname-container-bash-completion:container_bcomp:noarch
+
 	$pkgname-libs
 	$pkgname-shared
 
@@ -550,6 +554,84 @@ journald_bcomp() {
 
 journald_zcomp() {
 	_default_zshcomp _journalctl
+}
+
+container() {
+	pkgdesc="systemd container and VM management tools"
+	depends="$pkgname=$pkgver-r$pkgrel"
+
+	amove usr/bin/importctl
+	amove usr/bin/machinectl
+	amove usr/bin/systemd-nspawn
+	amove usr/lib/systemd/oci-registry
+	amove usr/lib/systemd/system-generators/systemd-import-generator
+	amove usr/lib/systemd/system/dbus-org.freedesktop.import1.service
+	amove usr/lib/systemd/system/dbus-org.freedesktop.machine1.service
+	amove usr/lib/systemd/system/imports-pre.target
+	amove usr/lib/systemd/system/imports.target
+	amove usr/lib/systemd/system/machine.slice
+	amove usr/lib/systemd/system/machines.target
+	amove usr/lib/systemd/system/machines.target.wants/var-lib-machines.mount
+	amove usr/lib/systemd/system/remote-fs.target.wants/var-lib-machines.mount
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-importd.socket
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-machined.socket
+	amove usr/lib/systemd/system/sysinit.target.wants/imports.target
+	amove usr/lib/systemd/system/systemd-importd.service
+	amove usr/lib/systemd/system/systemd-importd.socket
+	amove usr/lib/systemd/system/systemd-machined.service
+	amove usr/lib/systemd/system/systemd-machined.socket
+	amove usr/lib/systemd/system/systemd-nspawn@.service
+	amove usr/lib/systemd/system/var-lib-machines.mount
+	amove usr/lib/systemd/systemd-export
+	amove usr/lib/systemd/systemd-importd
+	amove usr/lib/systemd/systemd-machined
+	amove usr/lib/systemd/user/dbus-org.freedesktop.import1.service
+	amove usr/lib/systemd/user/dbus-org.freedesktop.machine1.service
+	amove usr/lib/systemd/user/machine.slice
+	amove usr/lib/systemd/user/machines.target
+	amove usr/lib/systemd/user/sockets.target.wants/systemd-importd.socket
+	amove usr/lib/systemd/user/sockets.target.wants/systemd-machined.socket
+	amove usr/lib/systemd/user/systemd-importd.service
+	amove usr/lib/systemd/user/systemd-importd.socket
+	amove usr/lib/systemd/user/systemd-machined.service
+	amove usr/lib/systemd/user/systemd-machined.socket
+	amove usr/lib/systemd/user/systemd-nspawn@.service
+	amove usr/lib/tmpfiles.d/systemd-nspawn.conf
+	amove usr/share/dbus-1/interfaces/org.freedesktop.import1.*
+	amove usr/share/dbus-1/interfaces/org.freedesktop.machine1.*
+	amove usr/share/dbus-1/services/org.freedesktop.import1.service
+	amove usr/share/dbus-1/services/org.freedesktop.machine1.service
+	amove usr/share/dbus-1/system-services/org.freedesktop.import1.service
+	amove usr/share/dbus-1/system-services/org.freedesktop.machine1.service
+	amove usr/share/dbus-1/system.d/org.freedesktop.import1.conf
+	amove usr/share/dbus-1/system.d/org.freedesktop.machine1.conf
+	amove usr/share/polkit-1/actions/org.freedesktop.import1.policy
+	amove usr/share/polkit-1/actions/org.freedesktop.machine1.policy
+
+	if [ "$_systemd_upstream" = 1 ]; then
+		amove usr/bin/systemd-vmspawn
+		amove usr/lib/systemd/system/systemd-vmspawn@.service
+		amove usr/lib/systemd/user/systemd-vmspawn@.service
+	fi
+}
+
+container_bcomp() {
+	_default_bashcomp importctl
+	_default_bashcomp machinectl
+	_default_bashcomp systemd-nspawn
+
+	if [ "$_systemd_upstream" = 1 ]; then
+		_default_bashcomp systemd-vmspawn
+	fi
+}
+
+container_zcomp() {
+	_default_zshcomp _machinectl
+	_default_zshcomp _systemd-nspawn
+
+	if [ "$_systemd_upstream" = 1 ]; then
+		_default_zshcomp _systemd-vmspawn
+	fi
 }
 
 tests() {
