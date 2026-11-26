@@ -1,0 +1,8 @@
+#!/bin/sh
+# LG V30 (joan): start Phosh locked after the automatic login at boot, and
+# unlocked after a login through the greeter, where the user has just typed
+# the password. The marker comes from /usr/libexec/joan-autologin-session.
+if [ -e "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/joan-autologin" ]; then
+	exec /usr/libexec/phosh --locked
+fi
+exec /usr/libexec/phosh

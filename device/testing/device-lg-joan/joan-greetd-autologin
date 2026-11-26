@@ -1,0 +1,29 @@
+#!/bin/sh
+# LG V30 (joan): write the greetd config at each greetd start so the phone logs
+# its user in at boot, like Android or a Librem 5 (and postmarketOS before it
+# moved to greetd), while phrog still handles every later login.
+#
+# It starts from phrog's own /etc/phrog/greetd-config.toml and adds an
+# [initial_session] for the account with UID 10000, the user pmbootstrap
+# creates, whatever it is called. It leaves phrog's config as it is when
+#   - /etc/greetd/joan-no-autologin exists (opt out: always show the greeter),
+#   - no account has UID 10000, or
+#   - phrog's config already has an [initial_session] of its own.
+#
+# This must never stop greetd from starting, or the phone has no screen at
+# all, so every failure falls back to phrog's config unchanged.
+stock=/etc/phrog/greetd-config.toml
+dir=/run/joan-greetd
+out=$dir/config.toml
+
+mkdir -p "$dir" || exit 0
+fallback() { ln -sf "$stock" "$out"; exit 0; }
+
+cp "$stock" "$out.tmp" 2>/dev/null || fallback
+user=$(getent passwd 10000 | cut -d: -f1)
+if [ -n "$user" ] && [ ! -e /etc/greetd/joan-no-autologin ] &&
+   ! grep -q "^[[:space:]]*\[initial_session\]" "$out.tmp"; then
+	printf "\n# Added by device-lg-joan (/usr/libexec/joan-greetd-autologin)\n[initial_session]\ncommand = \"/usr/libexec/joan-autologin-session\"\nuser = \"%s\"\n" "$user" >>"$out.tmp" || fallback
+fi
+mv -f "$out.tmp" "$out" || fallback
+exit 0

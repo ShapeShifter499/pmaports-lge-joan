@@ -1,0 +1,13 @@
+#!/bin/sh
+# LG V30 (joan): the session greetd starts for the automatic login at boot
+# (see /usr/libexec/joan-greetd-autologin). It leaves a marker in the user's
+# runtime directory, which makes Phosh start locked (joan-phosh-start): greetd
+# logged the user in without a password, so the phone must not come up
+# unlocked. The runtime directory, and the marker with it, goes away at
+# logout, so a later login through the greeter starts Phosh unlocked.
+#
+# If the marker cannot be written, give up instead of starting an unlocked
+# session; greetd then shows the greeter.
+rt=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+: >"$rt/joan-autologin" || exit 1
+exec systemd-cat phosh-session

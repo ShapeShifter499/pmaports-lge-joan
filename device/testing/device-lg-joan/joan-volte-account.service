@@ -1,6 +1,8 @@
 [Unit]
 Description=Set up the VoLTE account in GNOME Calls
 Before=calls-daemon.service
+# Not in the greeter's session (user greetd): see not-greeter.conf
+ConditionUser=!greetd
 
 [Service]
 Type=oneshot

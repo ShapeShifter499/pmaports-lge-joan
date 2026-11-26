@@ -3,7 +3,7 @@ maintainer="Lance <Gero3977@gmail.com>"
 pkgname=device-lg-joan
 pkgdesc="LG V30 (H930, US998, H932PR and other non-H932)"
 pkgver=1
-pkgrel=38
+pkgrel=39
 url="https://postmarketos.org"
 license="MIT"
 provides="device-lge-joan=$pkgver-r$pkgrel"
@@ -63,7 +63,12 @@ source="deviceinfo
 	90_joan-calls.gschema.override
 	90_joan-brightness.gschema.override
 	30-lg-joan.conf
-	
+	joan-greetd-autologin
+	joan-autologin-session
+	joan-phosh-start
+	greetd-autologin.conf
+	phosh-locked.conf
+	not-greeter.conf
 	"
 
 build() {
@@ -102,6 +107,28 @@ package() {
 	mkdir -p "$pkgdir"/etc/systemd/user/graphical-session.target.wants
 	ln -s /usr/lib/systemd/user/joan-volte-account.service \
 		"$pkgdir"/etc/systemd/user/graphical-session.target.wants/joan-volte-account.service
+
+	# Android-style first boot: greetd logs the user in at boot into a locked
+	# Phosh, so calls and texts are handled before anyone unlocks the phone.
+	# See the headers of joan-greetd-autologin (opt-out) and joan-phosh-start.
+	install -Dm755 -t "$pkgdir"/usr/libexec \
+		"$srcdir"/joan-greetd-autologin \
+		"$srcdir"/joan-autologin-session \
+		"$srcdir"/joan-phosh-start
+	install -Dm644 "$srcdir"/greetd-autologin.conf \
+		"$pkgdir"/usr/lib/systemd/system/greetd.service.d/zz-joan-autologin.conf
+	install -Dm644 "$srcdir"/phosh-locked.conf \
+		"$pkgdir"/usr/lib/systemd/user/mobi.phosh.Shell.service.d/zz-joan-locked.conf
+
+	# Keep the SMS, MMS, voicemail, cell broadcast and call-audio services out
+	# of the greeter's session; in it, Chatty took incoming texts the user
+	# never saw. (joan-volte-account carries the same condition itself.)
+	local unit
+	for unit in sm.puri.Chatty-daemon mmsd-tng vvmd cellbroadcastd \
+			call-audio-idle-suspend-workaround udiskie; do
+		install -Dm644 "$srcdir"/not-greeter.conf \
+			"$pkgdir"/usr/lib/systemd/user/$unit.service.d/zz-joan-not-greeter.conf
+	done
 
 	# Venus hardware video decode in Firefox
 	install -Dm644 "$srcdir"/joan-hw-video.js \
@@ -184,8 +211,14 @@ f3d67518766e4028c92c649cc1d8abf43d756ede69e22ebfa41a5342987ac2c67dadc18baa9169e7
 2b4fb4dfea81da566dd084ef2cf75b109040226b0e04d959b3798111a1803b96ac97f32322d552aecb47fa6ac22f9e4861785ed8fa2cf9ee2a2a82d8287d5946  91-joan-usb-runtime-pm.rules
 2548dc80b02b529535bab26a7f55dc880dab0d24fa33dfc03d26ed1723e5d2ba9d4daef91890bd6c213e5253d27c46ccc1ddb75f0fe104d7b37dc5f3650b07f9  joan-hw-video.js
 471fc2d1e38243efc0350bcba61a215c75c06dd909e200afda2ba7bfcb114857ef1b469fdc871f52316fd6a51f76ba60d2b73a7c5c8cc07f8e511ab50098be38  joan-volte-account
-731806d505ef05d9101ed65440683656dfe660021bae0ecdafa909029560878ddfdffa6ebae16d139fe75199cc4b932389a7a3ec4938553b023a77fb41a3ce12  joan-volte-account.service
+9ccb319ab3854abb361c9e73084f46533c4fdd89096876dd488d289f0a9e5b1a00e94bc1b9aede9742d0a7c18a15723a44c3f727cfcf2bc853578e7d8527876c  joan-volte-account.service
 0e77afa86583922ba7a5e4abddbc754c85e35dc73e3487068cb1d161f99daf69ce8c944cd8286acb948ca792c16594eb4d52b205a2409c06539054726f960627  90_joan-calls.gschema.override
 0f187e1f54ae388033051be0cd2866bc0a75c52f85ae7f312119d85b405b38204057c5c780429c7906aa6e3da3cc24f9487304cd96676069a063a63591ad3517  90_joan-brightness.gschema.override
 13b832488bbe273b7f28fe24b42b3e987985ca5f586ebd6ce09675dbcc54344f277cac059b3c7ee04fc8ead4a81c9d564b04115f655e1f0ccdaf9762cb243232  30-lg-joan.conf
+ac99fd242468b683c87852d70a8b3ea40f5ae96ff031495bb17b6bffbf20c7c89e0e6845a82ef7926a40e2607835357a67d7776c5f1e3b71c2310abd2efb9257  joan-greetd-autologin
+2b751f3e8657da60abea172d95a100956ce332e32929306ed8c90f1fbbbd91ebda0001252fabd815b5166cb598dd4d32c077eca156ee2a33ea1b07ae2cbcb12f  joan-autologin-session
+bd1fa7261b486df6f899ec167aa97b6161998ad5d4573a377d1e5f92f305397165bd8aa9f04ab25852246829b80c57d1b2a92abbdcfebf021700e762dd886eb3  joan-phosh-start
+989d4da0633b5a777987c01084e22baf9ec0876938f7964ea60fe4e131426b8fbd9b2bb235ab032a2b4344a72c6a9a827b42004ecec0552581be9e552b8c1e15  greetd-autologin.conf
+793364f55fd3b49b46e6a745f7c4b2aa0246c828bcf321ea6161ca75edc5863da8624a25fe601b105473029da025d841c4ef0506c229360b91dc01acd2d1c4f2  phosh-locked.conf
+030f419f15294868e1b595d92ae2e4c6bd78a53b3ec5a5ab8083cf2ae1d5498ea28d5cca4dba07f9c81e6774e30ee1dacdf714b43982358caa8bddbfc48f1d74  not-greeter.conf
 "
