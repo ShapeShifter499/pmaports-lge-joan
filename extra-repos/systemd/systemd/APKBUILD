@@ -479,16 +479,17 @@ logind() {
 	provider_priority=100
 
 	amove usr/bin/loginctl
-	amove usr/lib/systemd/systemd-logind
-	amove usr/lib/systemd/system/systemd-logind-varlink.socket
-	amove usr/lib/systemd/system/systemd-logind.service
-
+	amove usr/bin/systemd-inhibit
 	amove usr/lib/systemd/system/dbus-org.freedesktop.login1.service
+	amove usr/lib/systemd/system/multi-user.target.wants/systemd-logind*
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-logind*
+	amove usr/lib/systemd/system/systemd-logind*
+	amove usr/lib/systemd/systemd-logind
 	amove usr/share/dbus-1/interfaces/org.freedesktop.login1.*.xml
 	amove usr/share/dbus-1/system-services/org.freedesktop.login1.service
 	amove usr/share/dbus-1/system.d/org.freedesktop.login1.conf
-
 	amove usr/share/polkit-1/actions/org.freedesktop.login1.policy
+	amove usr/share/polkit-1/rules.d/10-systemd-logind-root-ignore-inhibitors.rules.example
 }
 
 logind_bcomp() {
@@ -497,6 +498,7 @@ logind_bcomp() {
 
 logind_zcomp() {
 	_default_zshcomp _loginctl
+	_default_zshcomp _systemd-inhibit
 }
 
 journal_remote() {
