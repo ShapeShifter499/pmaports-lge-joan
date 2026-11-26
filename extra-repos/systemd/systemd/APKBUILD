@@ -181,6 +181,7 @@ subpackages="
 	$pkgname-logind-zsh-completion:logind_zcomp:noarch
 	$pkgname-logind-bash-completion:logind_bcomp:noarch
 
+	$pkgname-journal-remote:journal_remote
 	$pkgname-journald
 	$pkgname-journald-zsh-completion:journald_zcomp:noarch
 	$pkgname-journald-bash-completion:journald_bcomp:noarch
@@ -499,13 +500,31 @@ logind_zcomp() {
 	_default_zshcomp _loginctl
 }
 
+journal_remote() {
+	pkgdesc="Send and receive systemd journal messages over the network"
+	depends="$pkgname=$pkgver-r$pkgrel libmicrohttpd"
+
+	amove usr/lib/systemd/system/systemd-journal-gatewayd*
+	amove usr/lib/systemd/system/systemd-journal-remote*
+	amove usr/lib/systemd/system/systemd-journal-upload*
+	amove usr/lib/systemd/systemd-journal-gatewayd
+	amove usr/lib/systemd/systemd-journal-remote
+	amove usr/lib/systemd/systemd-journal-upload
+	amove usr/lib/sysusers.d/systemd-remote.conf
+	amove usr/share/systemd/gatewayd/browse.html
+}
+
 journald() {
 	pkgdesc="systemd Journal"
 
 	amove usr/bin/journalctl
-	amove usr/lib/systemd/system/sockets.target.wants/systemd-journal*
-	amove usr/lib/systemd/system/systemd-journal*
-	amove usr/lib/systemd/systemd-journal*
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-journalctl*
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-journald*
+	amove usr/lib/systemd/system/systemd-journal-catalog-update.service
+	amove usr/lib/systemd/system/systemd-journal-flush.service
+	amove usr/lib/systemd/system/systemd-journalctl*
+	amove usr/lib/systemd/system/systemd-journald*
+	amove usr/lib/systemd/systemd-journald
 	amove usr/lib/sysusers.d/systemd-journal.conf
 	amove usr/lib/tmpfiles.d/journal-nocow.conf
 	amove var/log/journal
