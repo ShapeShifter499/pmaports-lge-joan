@@ -686,15 +686,16 @@ SECURITY_LOCKDOWN_LSM = "y"
 SECURITY_LOCKDOWN_LSM_EARLY = "y" # Ensure kernel lockdown starts early in boot
 SECURITY_YAMA = "y"
 
+# CFI technically is also supposed to work on riscv64, but broken in more recent
+# Clang releases: https://github.com/ClangBuiltLinux/linux/issues/2170
+# Until that is resolved, we don't enforce CFI on RISC-V
+
 # In 6.18+, CFI_CLANG is CFI
-["category:hardening".">=6.18_rc1"."x86_64 aarch64 armv7 riscv64"]
+["category:hardening".">=6.18_rc1"."x86_64 aarch64 armv7"]
 CFI = "y"
 CFI_PERMISSIVE = "n"
 # All older versions use CFI_CLANG
 ["category:hardening".">=6.10.0 <6.18_rc1"."armv7"]
-CFI_CLANG = "y"
-CFI_PERMISSIVE = "n"
-["category:hardening".">=6.6.0 <6.18_rc1"."riscv64"]
 CFI_CLANG = "y"
 CFI_PERMISSIVE = "n"
 ["category:hardening".">=6.1.0 <6.18_rc1"."x86_64"]
@@ -705,7 +706,7 @@ CFI_CLANG = "y"
 CFI_PERMISSIVE = "n"
 ["category:hardening"."<6.1_rc1"."aarch64"]
 LTO_CLANG_THIN = "y" # Required for CFI pre-6.1
-["category:hardening".">=6.12.0"."x86_64 aarch64 armv7 riscv64"]
+["category:hardening".">=6.12.0"."x86_64 aarch64 armv7"]
 CFI_ICALL_NORMALIZE_INTEGERS = "y" # Required for CFI with Rust
 
 # Shadow Call Stack is currently only implemented on arm64 and riscv
