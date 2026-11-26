@@ -32,8 +32,7 @@ case "$CARCH" in
 	ppc64le|s390x) _bootloader="disabled" ;;
 esac
 
-triggers="$pkgname.trigger=/usr/lib/systemd/catalog:\
-/usr/lib/udev/hwdb.d:\
+triggers="$pkgname.trigger=/usr/lib/udev/hwdb.d:\
 /usr/lib/binfmt.d:\
 /usr/lib/sysusers.d:\
 /usr/lib/tmpfiles.d:\
@@ -516,15 +515,26 @@ journal_remote() {
 
 journald() {
 	pkgdesc="systemd Journal"
+	triggers="$pkgname-journald.trigger=/usr/lib/systemd/catalog"
 
 	amove usr/bin/journalctl
+	amove usr/bin/systemd-cat
+	amove usr/lib/systemd/catalog
+	amove usr/lib/systemd/system/initrd.target.wants/systemd-bsod.service
 	amove usr/lib/systemd/system/sockets.target.wants/systemd-journalctl*
 	amove usr/lib/systemd/system/sockets.target.wants/systemd-journald*
+	amove usr/lib/systemd/system/sysinit.target.wants/systemd-journal-catalog-update.service
+	amove usr/lib/systemd/system/sysinit.target.wants/systemd-journal-flush.service
+	amove usr/lib/systemd/system/sysinit.target.wants/systemd-journald.service
+	amove usr/lib/systemd/system/systemd-bsod.service
 	amove usr/lib/systemd/system/systemd-journal-catalog-update.service
 	amove usr/lib/systemd/system/systemd-journal-flush.service
 	amove usr/lib/systemd/system/systemd-journalctl*
 	amove usr/lib/systemd/system/systemd-journald*
+	amove usr/lib/systemd/systemd-bsod
 	amove usr/lib/systemd/systemd-journald
+	amove usr/lib/systemd/user/sockets.target.wants/systemd-journalctl*
+	amove usr/lib/systemd/user/systemd-journalctl*
 	amove usr/lib/sysusers.d/systemd-journal.conf
 	amove usr/lib/tmpfiles.d/journal-nocow.conf
 	amove var/log/journal
@@ -532,6 +542,7 @@ journald() {
 
 journald_bcomp() {
 	_default_bashcomp journalctl
+	_default_bashcomp systemd-cat
 }
 
 journald_zcomp() {

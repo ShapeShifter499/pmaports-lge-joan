@@ -9,10 +9,6 @@ USER_SERVICES_CHANGED=false
 trigger_always() {
 	for triggerpath in $TRIGGERPATHS; do
 		case "$triggerpath" in
-			/usr/lib/systemd/catalog)
-				echo "Running journalctl --update-catalog..."
-				journalctl --update-catalog
-				;;
 			/usr/lib/udev/hwdb.d)
 				echo "Running systemd-hwdb update..."
 				systemd-hwdb update
