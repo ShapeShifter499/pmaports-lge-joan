@@ -187,6 +187,8 @@ subpackages="
 	$pkgname-container-zsh-completion:container_zcomp:noarch
 	$pkgname-container-bash-completion:container_bcomp:noarch
 
+	$pkgname-imds
+
 	$pkgname-libs
 	$pkgname-shared
 
@@ -632,6 +634,17 @@ container_zcomp() {
 	if [ "$_systemd_upstream" = 1 ]; then
 		_default_zshcomp _systemd-vmspawn
 	fi
+}
+
+imds() {
+	pkgdesc="systemd instance metadata service tools"
+	depends="$pkgname-networkd=$pkgver-r$pkgrel"
+
+	amove usr/lib/systemd/system-generators/systemd-imds-generator
+	amove usr/lib/systemd/system/systemd-imds*
+	amove usr/lib/systemd/systemd-imds*
+	amove usr/lib/sysusers.d/systemd-imds.conf
+	amove usr/share/polkit-1/actions/io.systemd.imds.policy
 }
 
 tests() {
