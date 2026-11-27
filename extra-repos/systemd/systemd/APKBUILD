@@ -14,10 +14,10 @@
 
 maintainer="Clayton Craft <craftyguy@postmarketos.org>"
 pkgname=systemd
-pkgver=262.2
+pkgver=263_rc1
 _pkgver="${pkgver/_/-}"
 # pkgrel must match systemd-stage0!
-pkgrel=3
+pkgrel=0
 pkgdesc="System and service manager"
 url="https://github.com/systemd/systemd"
 # armhf: no linux-stable
@@ -214,8 +214,7 @@ fi
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/systemd/systemd/archive/refs/tags/v$_pkgver.tar.gz
 	wired.network
-	0001-Disable-test-bus-watch-bind.patch
-	0002-Disable-test-fs-util.patch
+	0001-test-mount-util-tolerate-ESTALE-from-path_is_network.patch
 	"
 builddir=${_upstream_srcdir:-"$srcdir/$pkgname-$_pkgver"}
 _meson_builddir=${_meson_builddir:-build}
@@ -661,8 +660,7 @@ _resolve_packages() {
 
 
 sha512sums="
-111da2e78c999f299c40532a69d5ea7aa564e9f761e889d781777c90f771770767ba5625b79d7b4ae179830b191cae2f80dca85799dd5ad973144e82d0b3735d  systemd-262.2.tar.gz
+a48a6ca1e4d0dabb5eba2aa58ed1e544d0a20eafbcc44ec40522fdb00f1a3f8cbac246c2df04e96cb860818a06e8d246bac25f05a044cac101a86954356707a8  systemd-263_rc1.tar.gz
 81c897fed8a3fbfb67ec591b2398a5d65e4af1b3ef379376c157c98d71f085b707f8ebc896d5571a94f99f8fc84fd6b43e3b879ca9b0d57fc6c4596034c7a777  wired.network
-171defd623699a232155632c5430c63cf0af9db75b86c2478ad346b10f252797439fef52bdb7b112252de1b21d9ad9fae71282d217be420ba643455a6c4a1216  0001-Disable-test-bus-watch-bind.patch
-b9cad4e021f1596827fa5a45010ce27d4217a7df40681c79fa6febf438e29f1073fc3fea370ba9a22ad9721a72eb8f2945c1efedea3a8796b5756cd8c58cef1e  0002-Disable-test-fs-util.patch
+22518d7760d20fbd59fb009403a596b81e87d054f6856617e5a2f3ebf07c92e2ee8e783a82193591bb55038c4903334a9d98a69c3a23b8ce1700513636ee8a6d  0001-test-mount-util-tolerate-ESTALE-from-path_is_network.patch
 "
