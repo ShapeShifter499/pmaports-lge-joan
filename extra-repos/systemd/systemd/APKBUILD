@@ -393,8 +393,8 @@ timesyncd() {
 	depends="$pkgname=$pkgver-r$pkgrel"
 
 	amove usr/lib/systemd/ntp-units.d/80-systemd-timesync.list
-	amove usr/lib/systemd/systemd-timesyncd
 	amove usr/lib/systemd/system/systemd-timesyncd.service
+	amove usr/lib/systemd/systemd-timesyncd
 	amove usr/lib/sysusers.d/systemd-timesync.conf
 	amove usr/share/dbus-1/system-services/org.freedesktop.timesync1.service
 	amove usr/share/dbus-1/system.d/org.freedesktop.timesync1.conf
