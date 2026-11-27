@@ -435,15 +435,18 @@ networkd_zcomp() {
 
 resolved() {
 	pkgdesc="systemd Network Name Resolution"
-	depends="$pkgname=$pkgver-r$pkgrel"
 	replaces="resolvconf"
 	provides="resolvconf"
+	depends="
+		$pkgname=$pkgver-r$pkgrel
+		libssl3
+		"
 
-	amove usr/bin/resolvectl
 	amove usr/bin/resolvconf
+	amove usr/bin/resolvectl
 	amove usr/bin/systemd-resolve
 	amove usr/lib/systemd/resolv.conf
-	amove usr/lib/systemd/system/systemd-resolved.service
+	amove usr/lib/systemd/system/systemd-resolved*
 	amove usr/lib/systemd/systemd-resolved
 	amove usr/lib/sysusers.d/systemd-resolve.conf
 	amove usr/lib/tmpfiles.d/systemd-resolve.conf
