@@ -612,6 +612,7 @@ ukify() {
 
 	amove usr/bin/ukify
 	amove usr/lib/kernel/install.d/60-ukify.install
+	amove usr/lib/kernel/uki.conf
 	amove usr/lib/systemd/boot/hwids
 	amove usr/lib/systemd/ukify
 }
