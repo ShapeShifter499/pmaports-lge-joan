@@ -9,10 +9,6 @@ USER_SERVICES_CHANGED=false
 trigger_always() {
 	for triggerpath in $TRIGGERPATHS; do
 		case "$triggerpath" in
-			/usr/lib/udev/hwdb.d)
-				echo "Running systemd-hwdb update..."
-				systemd-hwdb update
-				;;
 			/usr/lib/sysusers.d)
 				echo "Running systemd-sysusers..."
 				systemd-sysusers
@@ -37,13 +33,6 @@ trigger_systemd_running() {
 			/usr/lib/tmpfiles.d)
 				echo "Running systemd-tmpfiles --create..."
 				systemd-tmpfiles --create
-				;;
-			/usr/lib/udev/rules.d)
-				# We can't do this as a trigger for the udevd
-				# subpackage because it might end up running AFTER the
-				# systemd trigger.
-				echo "Marking systemd-udevd for reload..."
-				systemctl set-property systemd-udevd.service Markers=+needs-reload
 				;;
 			/usr/lib/sysctl.d)
 				echo "Running systemd-sysctl..."

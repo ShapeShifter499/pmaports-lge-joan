@@ -32,11 +32,9 @@ case "$CARCH" in
 	ppc64le|s390x) _bootloader="disabled" ;;
 esac
 
-triggers="$pkgname.trigger=/usr/lib/udev/hwdb.d:\
-/usr/lib/binfmt.d:\
+triggers="$pkgname.trigger=/usr/lib/binfmt.d:\
 /usr/lib/sysusers.d:\
 /usr/lib/tmpfiles.d:\
-/usr/lib/udev/rules.d:\
 /usr/lib/sysctl.d:\
 /usr/lib/systemd/system:\
 /usr/lib/systemd/user:\
@@ -352,21 +350,27 @@ package() {
 }
 
 udevd() {
+	# systemd-udevd is a dependency of the systemd package
 	pkgdesc="systemd udev"
-	# is a dependency of systemd
+	triggers="$pkgname-udevd.trigger=/usr/lib/udev/hwdb.d:/usr/lib/udev/rules.d"
 
 	# Some lib dependencies can't be automatically detected because they are
 	# dlopened and must be explicitly listed
-	depends="kmod-libs"
+	depends="kmod-libs libblkid"
 
 	# eudev-libs: pulled in by eudev-dev makedepend and added by abuild from the
 	# .so file
 	provides="udev=$pkgver-r$pkgrel eudev-libs=$pkgver-r$pkgrel"
 
+	amove usr/bin/systemd-hwdb
 	amove usr/bin/udevadm
 	amove usr/lib/libudev*
+	amove usr/lib/systemd/network/*.link
+	amove usr/lib/systemd/system/initrd-udevadm-cleanup-db.service
 	amove usr/lib/systemd/system/sockets.target.wants/systemd-udev*
+	amove usr/lib/systemd/system/sysinit.target.wants/systemd-hwdb-update.service
 	amove usr/lib/systemd/system/sysinit.target.wants/systemd-udev*
+	amove usr/lib/systemd/system/systemd-hwdb-update.service
 	amove usr/lib/systemd/system/systemd-udev*
 	amove usr/lib/systemd/systemd-udevd
 	amove usr/lib/udev
