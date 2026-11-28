@@ -1,7 +1,7 @@
 # Reference: https://postmarketos.org/uipkg
 maintainer="Clayton Craft <clayton@craftyguy.net>"
 pkgname=postmarketos-ui-cosmic
-pkgver=5
+pkgver=6
 pkgrel=0
 pkgdesc="COSMIC Desktop Environment from System76"
 url="https://system76.com/cosmic/"
@@ -65,7 +65,9 @@ replaces="
 
 package() {
 	install -Dm644 wallpaper.conf \
-		"$pkgdir"/usr/share/cosmic/com.system76.CosmicBackground/v1/all
+		"$pkgdir"/usr/share/cosmic/com.system76.CosmicBackground.Dark/v1/all
+	install -Dm644 wallpaper.conf \
+		"$pkgdir"/usr/share/cosmic/com.system76.CosmicBackground.Light/v1/all
 	install -Dm644 favorites.conf \
 		"$pkgdir"/usr/share/cosmic/com.system76.CosmicAppList/v1/favorites
 	install -Dm644 amplification_sink.conf \
