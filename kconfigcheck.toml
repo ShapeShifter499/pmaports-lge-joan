@@ -115,6 +115,7 @@ PSI_DEFAULT_DISABLED = "n"
 UDMABUF = "y"
 ["category:default".">=5.14.0"."all"]
 # systemd (kernel version is "recommended baseline")
+FANOTIFY = "y"
 IPC_NS = "y"
 NET_NS = "y"
 PID_NS = "y"
