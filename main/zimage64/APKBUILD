@@ -1,7 +1,7 @@
-maintainer="cristian_ci <cristian_ci@protonmail.com>"
+maintainer="Luca Leonardo Scorcia (@lscorcia) <l.scorcia@gmail.com>"
 pkgname=zimage64
 pkgver=0.2
-pkgrel=0
+pkgrel=1
 _commit=5668afde5b849fad97cce7d68fb72a5af52565a7
 _commit_udt=5c65af2fc6aad2c9789609aa696f6d5178e9c2e8
 _commit_uzlib=6d60d651a4499a64f2e5b21b4cc08d98cb84b5c1
