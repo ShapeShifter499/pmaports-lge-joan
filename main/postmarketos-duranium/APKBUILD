@@ -1,6 +1,6 @@
 maintainer="Clayton Craft <clayton@craftyguy.net>"
 pkgname=postmarketos-duranium
-pkgver=27
+pkgver=28
 pkgrel=0
 pkgdesc="Configuration for building and booting immutable postmarketOS images"
 url="https://wiki.postmarketos.org/wiki/Duranium_(Immutable_postmarketOS)"
@@ -15,6 +15,7 @@ depends="
 	f0rmz
 	postmarketos-base
 	!postmarketos-base-apk
+	postmarketos-base-core
 	postmarketos-base-systemd
 	shadow
 	shadow-subids
