@@ -123,6 +123,7 @@ depends="
 	libblkid
 	libbpf
 	libbz2
+	libcurl
 	libdw
 	libelf
 	libfdisk
