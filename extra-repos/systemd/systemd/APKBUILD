@@ -562,6 +562,7 @@ tests() {
 x11() {
 	pkgdesc="systemd x11"
 	install_if="$pkgname=$pkgver-r$pkgrel xorg-server-common"
+	depends=""
 
 	amove usr/lib/tmpfiles.d/x11.conf
 }
@@ -591,6 +592,7 @@ boot() {
 	pkgdesc="systemd's EFI boot manager"
 	provides="efistub"
 	provider_priority=200
+	depends=""
 
 	amove usr/lib/systemd/boot/efi
 }
