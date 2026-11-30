@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/loongarch 6.18.65 Kernel Configuration
+# Linux/loongarch 6.18.66 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="Alpine clang version 23.1.6"
 CONFIG_GCC_VERSION=0
@@ -307,6 +307,11 @@ CONFIG_KEXEC_FILE=y
 CONFIG_CRASH_DUMP=y
 # CONFIG_CRASH_DM_CRYPT is not set
 # end of Kexec and crash features
+
+#
+# Live Update and Kexec HandOver
+#
+# end of Live Update and Kexec HandOver
 # end of General setup
 
 CONFIG_LOONGARCH=y
