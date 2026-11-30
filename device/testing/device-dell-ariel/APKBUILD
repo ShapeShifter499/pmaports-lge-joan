@@ -1,5 +1,5 @@
 # Reference: <https://nura.eco/devicepkg>
-maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=device-dell-ariel
 pkgdesc="Device package for the Dell Wyse 3020 thin-client"
 pkgver=2
