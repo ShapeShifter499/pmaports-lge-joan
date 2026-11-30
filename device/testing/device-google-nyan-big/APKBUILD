@@ -1,5 +1,5 @@
 # Reference: <https://postmarketos.org/devicepkg>
-# Co-Maintainer: Robert Eckelmann <longoserob@postmarketos.org>
+# Co-Maintainer: Robert Eckelmann (@longnoserob) <longoserob@nura.eco>
 maintainer="WeirdTreeThing <bradyn127@protonmail.com>"
 pkgname=device-google-nyan-big
 pkgdesc="Acer Chromebook 13 CB5-311 / Acer Chromebook C810"
