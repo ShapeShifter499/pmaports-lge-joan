@@ -2,7 +2,7 @@
 # Co-Maintainer: Bart Ribbers <bribbers@disroot.org>
 maintainer="Clayton Craft <clayton@craftyguy.net>"
 pkgname=postmarketos-base-ui
-pkgver=68
+pkgver=69
 pkgrel=0
 pkgdesc="Meta package for minimal postmarketOS UI base"
 url="https://postmarketos.org"
@@ -46,6 +46,7 @@ subpackages="
 	$pkgname-openrc-settingsd:openrc_settingsd
 	$pkgname-qt-tweaks:qt_tweaks
 	$pkgname-qt-wayland:qt_wayland
+	$pkgname-systemd
 	$pkgname-tinydm
 	$pkgname-tinydm-openrc:tinydm_openrc
 	$pkgname-udev
@@ -75,7 +76,7 @@ replaces="
 	sleep-inhibitor
 	wpa_supplicant-openrc
 	"
-replaces_priority=100  # leave plenty for alpine
+replaces_priority=100 # leave plenty for alpine
 
 # See MR 4744, MR 5352 and MR 5540 for the rationale of the font configuration
 _pmb_recommends="
@@ -204,6 +205,14 @@ openrc_settingsd() {
 	depends="openrc"
 
 	amove etc/conf.d/openrc-settingsd
+}
+
+systemd() {
+	# note: can't use default_systemd since it slurps up units from other subpkgs
+	install_if="$pkgname=$pkgver-r$pkgrel systemd"
+	depends="systemd-logind"
+
+	mkdir -p "$subpkgdir"
 }
 
 tinydm() {
