@@ -1,4 +1,4 @@
-# Co-Maintainer: Robert Eckelmann <longoserob@postmarketos.org>
+# Co-Maintainer: Robert Eckelmann (@longnoserob) <longoserob@nura.eco>
 maintainer="WeirdTreeThing <bradyn127@protonmail.com>"
 pkgname=linux-google-nyan
 pkgver=6.6.144
