@@ -9,7 +9,7 @@ fi
 maintainer="Oliver Smith <ollieparanoid@postmarketos.org>"
 pkgname=musl-ppc64le
 pkgver=1.2.6
-pkgrel=6
+pkgrel=7
 arch="aarch64 x86_64"
 subpackages="musl-dev-ppc64le:package_dev"
 
@@ -58,6 +58,6 @@ package_dev() {
 }
 
 sha512sums="
-9f690762d9e2415e47e0731470deb6098e8996d72f5a0e487317c7e263c58d8ecbf959ef03c78d01aba196e6094efaae048335c751b61824d7670db4a58e81a6  musl-1.2.6-r6-ppc64le-edge.apk
-1347dcaa2c3f3bac4985fdfa986598be416462a311380c52a0a828a148d459a234d5e9e22740e62c6844222939631c82fb194e1216da0ef119013f060b0b4170  musl-dev-1.2.6-r6-ppc64le-edge.apk
+cecb40cafed573ccc0e763e3449f48b98cac1e94a03bcf66b3dd2fa3c08e6e257082d6ad9d6810e64a92d879cc41f3a38c91f83352a7e67e659bc4be32b1c8b4  musl-1.2.6-r7-ppc64le-edge.apk
+a81caeb16d72c94e07c8a72869defc5ecee76aa2a4e2f8fa710bd57326edd2b1e956fd69a4860d6ce2951fb40aabdd6993efaab6a66a09d770791551a2bb96bb  musl-dev-1.2.6-r7-ppc64le-edge.apk
 "

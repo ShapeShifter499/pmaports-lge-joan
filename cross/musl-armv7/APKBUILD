@@ -9,7 +9,7 @@ fi
 maintainer="Oliver Smith <ollieparanoid@postmarketos.org>"
 pkgname=musl-armv7
 pkgver=1.2.6
-pkgrel=6
+pkgrel=7
 arch="aarch64 x86_64"
 subpackages="musl-dev-armv7:package_dev"
 
@@ -58,6 +58,6 @@ package_dev() {
 }
 
 sha512sums="
-32b865aa426691eaba53a55c7519550fece96e6c6edf607e6f591b405b3b2aa6612f488ae9174b353a692d23a12922e3be59e3330ec380341a0a8bddffb2826c  musl-1.2.6-r6-armv7-edge.apk
-0a59e39e6897af9171b1bbb12f82196a43e48495c0db30244b7d2ce39cc99f4ba037bd50df4289fd58cc8ba2fe29c0c326bb4fcbe01569a98c3669967985cb07  musl-dev-1.2.6-r6-armv7-edge.apk
+263ea5546bab41c9fa20e716b2f236e9ec5300edaeeb16201af88088d07d6f774c12d478fe01ca04ffd60eb6332cd73adddefad8cb89ee6d478c5f854183d38b  musl-1.2.6-r7-armv7-edge.apk
+743c7c5f644b4420dc0e87e656285bebfeaf6e9a19e8634cbb3be4803221b52a7a73e9407ac454276d9812f831611c263fcc02662f7e97dfaba66f4a485febc4  musl-dev-1.2.6-r7-armv7-edge.apk
 "
