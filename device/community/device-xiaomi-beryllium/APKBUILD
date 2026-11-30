@@ -1,6 +1,6 @@
 # Co-Maintainer="Joel Selvaraj <foss@joelselvaraj.com>"
 # Reference: <https://postmarketos.org/devicepkg>
-maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=device-xiaomi-beryllium
 pkgdesc="Xiaomi Poco F1"
 pkgver=23
