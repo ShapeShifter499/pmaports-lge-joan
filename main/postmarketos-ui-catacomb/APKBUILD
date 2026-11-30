@@ -6,9 +6,8 @@ pkgrel=0
 pkgdesc="(Wayland) Lightweight Mobile interface optimized to run on low-end hardware"
 url="https://catacombing.org"
 # riscv64: catacomb suite takes a loooong time to build
-# loongarch64: squeekboard (will be re-enabled when switching to wvkbd)
 # ppc64le s390x: rustix
-arch="noarch !loongarch64 !ppc64le !riscv64 !s390x"
+arch="noarch !ppc64le !riscv64 !s390x"
 license="GPL-3.0-or-later"
 depends="
 	bluez
