@@ -1,5 +1,5 @@
 # Co-Maintainer: Aster Boese <asterboese@mailbox.org>
-maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=alsa-ucm-conf-sdm845
 pkgver=3
 pkgrel=0
