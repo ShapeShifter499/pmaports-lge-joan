@@ -36,11 +36,22 @@ catacomb msg bind-key --trigger press '*' XF86PowerOff+XF86AudioLowerVolume sh -
         grim -g \"\$geometry\" /tmp/screenshot.png;
     fi"
 
+## Defined reusable wvkbd command
+wvkbd="wvkbd-mobintl \
+    --wayland-layer top \
+    -R 0 \
+    --bg 181818 \
+    --fg 282828 --fg-sp 282828 \
+    --press 383838 --press-sp 383838 \
+    --text aaaaaa --text-sp aaaaaa --text-press aaaaaa --text-press-sp aaaaaa"
+
 ## Allow manually toggling the virtual keyboard
 catacomb msg bind-key '*' EnableVirtualKeyboard \
-    busctl call --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b true
+    sh -c "pkill wvkbd; $wvkbd"
+catacomb msg bind-key '*' DisableVirtualKeyboard \
+    pkill wvkbd
 catacomb msg bind-key '*' AutoVirtualKeyboard \
-    busctl call --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b false
+    sh -c "pkill wvkbd; $wvkbd --hidden --auto"
 
 ## Bind global volume keys
 catacomb msg bind-key --trigger repeat '*' XF86AudioRaiseVolume \
@@ -63,14 +74,11 @@ swayidle -w \
         sleep 30.1;
         kill \$!" &
 
-# Ensure the virtual keyboard is enabled
-gsettings set org.gnome.desktop.a11y.applications screen-keyboard-enabled true
-
 # Set default background
 tabula -i /usr/share/wallpapers/postmarketos.jpg &
 
 # Spawn background apps
-squeekboard &
+$wvkbd --hidden --auto &
 epitaph &
 gnome-calls --gapplication-service &
 chatty --gapplication-service &

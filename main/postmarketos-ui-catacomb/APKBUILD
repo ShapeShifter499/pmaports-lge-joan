@@ -1,7 +1,7 @@
 # Reference: https://postmarketos.org/uipkg
 maintainer="Ferass El Hafidi <funderscore@postmarketos.org>"
 pkgname=postmarketos-ui-catacomb
-pkgver=1
+pkgver=2
 pkgrel=0
 pkgdesc="(Wayland) Lightweight Mobile interface optimized to run on low-end hardware"
 url="https://catacombing.org"
@@ -23,9 +23,9 @@ depends="
 	postmarketos-base-ui
 	postmarketos-base-ui-audio
 	postmarketos-base-ui-networkmanager
-	squeekboard
 	tinydm
 	upower
+	wvkbd
 	"
 depends_openrc="
 	elogind-openrc
@@ -92,5 +92,5 @@ openrc() {
 }
 
 sha512sums="
-d7d8e30557e1b86063b1632e66be8908e5792238dbc4b01d0513814d05a43282ff828312e36bacb0e3086c6b0f4e21e423b571e5ffcee9c1f93ffd04ae026d0c  initrc
+8fd3aef5c460522d77a40d3e46bc32ea877495dc02e9765f1ca072675ae56d31f1d70ff782c89fb7d143a34765570fa3b58c673fd068935dd4e21da64c53c250  initrc
 "
