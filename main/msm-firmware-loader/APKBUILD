@@ -1,7 +1,7 @@
 maintainer="Stefan Hansson <newbyte@postmarketos.org>"
 pkgname=msm-firmware-loader
-pkgver=1.9.0
-pkgrel=1
+pkgver=1.10.0
+pkgrel=0
 pkgdesc="Set of init services to automatically load firmware from device partitions"
 url="https://postmarketos.org/"
 subpackages="
@@ -82,7 +82,7 @@ hexagonrpcd_openrc() {
 }
 
 sha512sums="
-2c83289c67588a2dfa9623c7f5b4b94de5d9ca89fbace1c1f49036a87f2803ed2334402a8af598966ed55ad9a9e72e873f41f21305d620830334f87f8e316014  msm-firmware-loader-1.9.0.tar.gz
+baae9cef67181880547e3ef334c09cca54be54c74b6cbf9e10e8b91c3963dcbd85e8239bdc2953f00b568d68c91de58cef6053f436234daa8fca9dbe6fa81624  msm-firmware-loader-1.10.0.tar.gz
 40907eca4d20c6644ceeef59b1093080313ea925f34e0c858630d9e34bef3fd85d4b82043ba945f577c4b30e81c71809ab186287d78dcc6b72b1e81d882b66ab  hexagonrpcd-adsp-rootpd.service
 134762b172fbc2a28c1963f5594829661ffe0d49d354d85c376c7121d9d761a25b87dc5ffdba5bf021fc729bae0ce9cdc3a9af74ef415ee0860ffae391d260b2  hexagonrpcd-adsp-sensorspd.service
 71e9363b3d89c5493fdb5dae198c5fdabe707953bb3a0f1591d2001750479eaf167d4f657e2503cf1b1321df9123bcbe29f1762c0d7520416716a44488795de5  hexagonrpcd-sdsp.service
