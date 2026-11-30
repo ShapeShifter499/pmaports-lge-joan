@@ -1,5 +1,5 @@
 # Reference: <https://nura.eco/devicepkg>
-maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=device-solidrun-cubox
 pkgdesc="SolidRun CuBox"
 pkgver=7
