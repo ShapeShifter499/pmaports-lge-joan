@@ -1,7 +1,7 @@
 # Reference: https://github.com/archlinuxarm/PKGBUILDs/blob/d2ee78cab3c298583eb3f3bed4d75970f54885be/core/linux-armv7/config
 # Kernel config based on: ~2021 mainline kernel of the linux-armv7 package (5.x mainline) from archlinux arm
 # Co-Maintainer: exkc <exkc@exkc.moe>
-maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=linux-nura-marvell
 pkgver=6.18.63
 pkgrel=0
