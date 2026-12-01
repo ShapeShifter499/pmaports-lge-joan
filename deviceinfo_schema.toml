@@ -279,6 +279,8 @@ allow_device_variant_suffix = true
 description = "Set this to true for EFI device, so the mkinitfs command will generate a /boot/grub/grub.cfg file after creating the initfs."
 datatype = "boolean"
 default_value = false
+fate = "obsolete"
+epitaph = "GRUB support has been removed in favor of systemd-boot"
 
 [variable.flash.generate_uboot_fit_images]
 description = "Set `true` to generate U-Boot FIT images, one image per *.its file in board's u-boot directory"
