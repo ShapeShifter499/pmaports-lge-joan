@@ -1,19 +1,20 @@
 maintainer="Clayton Craft <clayton@craftyguy.net>"
 pkgname=boot-deploy
 pkgver=0.25.0
-pkgrel=0
+pkgrel=1
 pkgdesc="tool for finalizing and deploying boot related files"
-url="https://gitlab.postmarketos.org/postmarketOS/boot-deploy"
+url="https://gitlab.nura.eco/nura/boot-deploy"
 arch="noarch"
 license="GPL-2.0-or-later"
 source="
-	https://gitlab.postmarketos.org/postmarketOS/boot-deploy/-/archive/$pkgver/boot-deploy-$pkgver.tar.gz
+	https://gitlab.nura.eco/nura/boot-deploy/-/archive/$pkgver/boot-deploy-$pkgver.tar.gz
 
 	os-customization
 	"
 depends="generate-kernel-cmdline"
-# needed for /usr/lib/os-release
-checkdepends="postmarketos-release"
+# needed for /usr/lib/os-release, and we can't use postmarketos-release because
+# that creates a dependency loop
+checkdepends="alpine-release"
 
 check() {
 	./test_boot_deploy_functions.sh
