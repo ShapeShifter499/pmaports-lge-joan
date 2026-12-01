@@ -1,6 +1,6 @@
 maintainer="Alicja Michalska <ellyqw@mainlining.org>"
 pkgname=firmware-xiaomi-pyxis
-pkgver=2026.02
+pkgver=2026.12
 pkgrel=1
 pkgdesc="Proprietary firmware blobs from stock firmware"
 url="https://github.com/ellyq/firmware-mainline-pyxis"
@@ -27,6 +27,7 @@ build() {
 }
 
 package() {
+	# Remoteproc firmware
 	mkdir -p "$pkgdir"/usr/lib/firmware/qcom/sdm710/pyxis/
 	install -Dm644 "$builddir"/dsp_fw/a615_zap.mbn.zst \
 		       "$pkgdir"/usr/lib/firmware/qcom/sdm710/pyxis/a615_zap.mbn.zst
@@ -63,18 +64,20 @@ package() {
 	#install -Dm644 "$builddir"/calib_data/board-2.bin \
 	#	       "$pkgdir"/usr/lib/firmware/ath10k/WCN3990/hw1.0/board-2.bin
 
+	# Audio calibration, required for voice calls
 	install -Dm644 "$builddir"/remoteproc/acdb/Forte/Forte_Global_cal.acdb \
 		       "$pkgdir"/usr/lib/firmware/qcom/sdm710/pyxis/Global_cal.acdb
 
-	mkdir -p "$pkgdir"/usr/share/qcom/sdm710/Xiaomi/pyxis/
+	# Sensor registry (configuration files hexagonrpcd provides to remoteprocs)
+	mkdir -p "$pkgdir"/usr/share/qcom/sdm670/Xiaomi/pyxis/
 	cp -r "$builddir"/remoteproc/acdb \
-				"$pkgdir"/usr/share/qcom/sdm710/Xiaomi/pyxis/
+				"$pkgdir"/usr/share/qcom/sdm670/Xiaomi/pyxis/
 	cp -r "$builddir"/remoteproc/dsp \
-				"$pkgdir"/usr/share/qcom/sdm710/Xiaomi/pyxis/
+				"$pkgdir"/usr/share/qcom/sdm670/Xiaomi/pyxis/
 	cp -r "$builddir"/remoteproc/sensors \
-				"$pkgdir"/usr/share/qcom/sdm710/Xiaomi/pyxis/
+				"$pkgdir"/usr/share/qcom/sdm670/Xiaomi/pyxis/
 	cp -r "$builddir"/remoteproc/socinfo \
-				"$pkgdir"/usr/share/qcom/sdm710/Xiaomi/pyxis/
+				"$pkgdir"/usr/share/qcom/sdm670/Xiaomi/pyxis/
 }
 
 sha512sums="
