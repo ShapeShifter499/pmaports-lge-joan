@@ -2,7 +2,7 @@
 maintainer="Alicja Michalska <ellyqw@mainlining.org>"
 pkgname=device-xiaomi-pyxis
 pkgdesc="Xiaomi Mi 9 Lite"
-pkgver=8
+pkgver=9
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -65,7 +65,7 @@ openrc() {
 }
 
 sha512sums="
-41676f77528046ed5eb87b11daea228a9280d3f54e1cdb6e4f645b77fa51cdbffb3355cff289804763dd102bb4a4fff8052d1c4391b44ad55031c83cff3e00af  81-libssc-xiaomi-pyxis.rules
+245c6fa8472047f9f5329f2e080bba6df953c5fa0c9c7c6d6c0535915f8888765a41b2fe6ef5beb0bfe13094411dfb59d054f8810beb1797c2b4c8e3aff72552  81-libssc-xiaomi-pyxis.rules
 9166f9e440549a2fb2950a42b8e344b9cf5e1fafabec492941e839498d2839b25f49ff326abd66bd9c2f13fb89ab59e80ed4b642c87d37bb642b822dc7ee1b58  deviceinfo
 004d080f497a2d0363452b2094c1834baf89320538384ef84f2bf38930d41c742d88bbb59bf2317d3b7b25df99834d4fb9b2655eb1f314add499904cb73ddba6  hexagonrpcd.confd
 ddae5b0b231dac18342e43d2f15f8a9d321c788c2842a6d7e23984dd0a3794aa73f33ceaa627e512c84975c56685007036aad8780f33cb0bda1f399e6c695535  kernel-cmdline.conf
