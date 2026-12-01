@@ -34,11 +34,10 @@ source="
 	kernel-cmdline.conf
 	modules-initfs
 	no-hexagonrpcd-on-suspend.sh
+	q6voiced.conf
 "
 
-subpackages="
-	$pkgname-openrc
-"
+subpackages="$pkgname-openrc $pkgname-udev"
 
 build() {
 	devicepkg_build $startdir $pkgname
@@ -53,6 +52,9 @@ package() {
 		"$pkgdir"/usr/share/hexagonrpcd/hexagonrpcd-adsp-sensorspd.conf
 	install -Dm644 "$srcdir"/81-libssc-xiaomi-pyxis.rules \
 		"$pkgdir"/usr/lib/udev/rules.d/81-libssc-xiaomi-pyxis.rules
+
+	install -Dm644 "$srcdir"/q6voiced.conf \
+		-t "$pkgdir"/usr/share/q6voiced/
 }
 
 openrc() {
@@ -71,4 +73,5 @@ sha512sums="
 ddae5b0b231dac18342e43d2f15f8a9d321c788c2842a6d7e23984dd0a3794aa73f33ceaa627e512c84975c56685007036aad8780f33cb0bda1f399e6c695535  kernel-cmdline.conf
 c35d84501dc0595db003d5191bf09416cb815025af755109b3cf06bcb2425b1ec508bb300f28ccf760b37916d6e3f5054d5210a829e6523fd59ef47d921d1ef8  modules-initfs
 2972005a9cf6ca57061965075593dddfa8ee479bc6c21cd41851b1a14768cb1cddbd31a17975ae17adc36d40d294ccbc6bf83defbd69fc7b363f638d8564fbbc  no-hexagonrpcd-on-suspend.sh
+3a4a9322839d4b3ef9d79668a37840a9f444954759ae3c512e694051d2f9a2573db42ad6c4c1a5c75eeb861232a27ba1a8cef9b503decd54ead25a96e3dd6f98  q6voiced.conf
 "
