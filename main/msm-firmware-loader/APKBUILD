@@ -1,13 +1,14 @@
 maintainer="Stefan Hansson <newbyte@postmarketos.org>"
 pkgname=msm-firmware-loader
 pkgver=1.10.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Set of init services to automatically load firmware from device partitions"
 url="https://postmarketos.org/"
 subpackages="
 	$pkgname-hexagonrpcd
 	$pkgname-hexagonrpcd-systemd:hexagonrpcd_systemd
 	$pkgname-hexagonrpcd-openrc:hexagonrpcd_openrc
+	$pkgname-initfs
 	$pkgname-openrc
 	$pkgname-systemd
 	$pkgname-wcnss
@@ -16,6 +17,8 @@ arch="armhf armv7 aarch64"
 license="MIT"
 source="
 	https://gitlab.postmarketos.org/postmarketOS/msm-firmware-loader/-/archive/$pkgver/msm-firmware-loader-$pkgver.tar.gz
+	00-msm-firmware-loader.files
+	00-msm-firmware-loader.sh
 	hexagonrpcd-adsp-rootpd.service
 	hexagonrpcd-adsp-sensorspd.service
 	hexagonrpcd-sdsp.service
@@ -81,8 +84,19 @@ hexagonrpcd_openrc() {
 		"$subpkgdir"/usr/share/hexagonrpcd/hexagonrpcd-sdsp.conf
 }
 
+initfs() {
+	pkgdesc="Load firmware on initramfs stage"
+
+	install -Dm644 "$srcdir"/00-msm-firmware-loader.files \
+		-t "$subpkgdir"/usr/share/mkinitfs/files
+	install -Dm644 "$srcdir"/00-msm-firmware-loader.sh \
+		-t "$subpkgdir"/usr/share/mkinitfs/hooks
+}
+
 sha512sums="
 baae9cef67181880547e3ef334c09cca54be54c74b6cbf9e10e8b91c3963dcbd85e8239bdc2953f00b568d68c91de58cef6053f436234daa8fca9dbe6fa81624  msm-firmware-loader-1.10.0.tar.gz
+ee6ef7a6669d0d5300cc39e86ec63eb3515fc18e599dab0c2a15b875ead1605db204672fbbd92f28df70f30cf6b366ead526dac8f7a99d6a3d70592b0c62e056  00-msm-firmware-loader.files
+e8cf2d777ad6a7b0713ab4cb841c9ce2ab3b06eafa335c86730db513e2667bfa17b9b5d641ecd8992452ba3a7ab5dc1c083b03c56d90435b17213b560896fdeb  00-msm-firmware-loader.sh
 40907eca4d20c6644ceeef59b1093080313ea925f34e0c858630d9e34bef3fd85d4b82043ba945f577c4b30e81c71809ab186287d78dcc6b72b1e81d882b66ab  hexagonrpcd-adsp-rootpd.service
 134762b172fbc2a28c1963f5594829661ffe0d49d354d85c376c7121d9d761a25b87dc5ffdba5bf021fc729bae0ce9cdc3a9af74ef415ee0860ffae391d260b2  hexagonrpcd-adsp-sensorspd.service
 71e9363b3d89c5493fdb5dae198c5fdabe707953bb3a0f1591d2001750479eaf167d4f657e2503cf1b1321df9123bcbe29f1762c0d7520416716a44488795de5  hexagonrpcd-sdsp.service
