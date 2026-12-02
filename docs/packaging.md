@@ -122,15 +122,15 @@ We can see, that the musl package is not only identified as `musl` with version
 `musl-utils` package can also be identified by all the executables it provides,
 and as `libc-utils=1.25-r21`.
 
-This logic and alternaties can become quite handy in multiple situations:
+This logic and alternatives can become quite handy in multiple situations:
 
 * **Tracing dependencies**: When building packages, abuild adds
   dependencies of packages in an equivalent from as it adds provides. If it
-  detecs that a package depends on a certain library, instead of locking to the
+  detects that a package depends on a certain library, instead of locking to the
   package that provides it, it depends on the `so:`-prefixed provider. This
   allows to replace any library with an alternative version of the same library
   without having to touch anything else. For example, we can see below how glib
-  depends on `so:libc.musl-x86_64.so.1`, instead of depending direcly on `musl`.
+  depends on `so:libc.musl-x86_64.so.1`, instead of depending directly on `musl`.
 
 ```sh
 $ apk info --depends glib
@@ -161,7 +161,7 @@ there is more complexity and things that can be achieved with it.
 
 ### Virtual provides
 
-Provides can not only have a version, but also have no version. This are called
+Provides can not only have a version, but also have no version. These are called
 "virtual" provides. Such provides work differently to versioned provides in the
 sense that multiple packages that provide them can be installed
 simultaneously. This can be helpful in situations where we can afford ourselves
@@ -224,7 +224,7 @@ and easy example to research on this topic is the `initramfs-generator`.
 ### Forks, alternatives, and priorities
 
 Unfortunately, the way providers are designed make it hard to reason about
-forks. When forking packages, the most important things is to **always** use
+forks. When forking packages, the most important thing is to **always** use
 versioned provides. Virtual providers might work in some situations, but APK
 might randomly switch packages or consider conflicts depending on the status of
 the user's `world` file. The forked package and the original package should

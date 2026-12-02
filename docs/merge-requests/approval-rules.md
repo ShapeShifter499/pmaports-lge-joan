@@ -53,7 +53,7 @@ hiatus, which is defined as either:
 * They are known to be gone without saying when they will come back.
 * They are on a planned leave for a month or longer.
 
-If there is no maintainer reponse:
+If there is no maintainer response:
 * Require two approvals by any team members.
 * If maintainer(s) are not on a planned leave, open a [maintainership status
   issue](https://gitlab.nura.eco/nura/pmaports/-/issues/new?description_template=Maintainership_status_of_package).
