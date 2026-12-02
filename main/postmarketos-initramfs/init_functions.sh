@@ -879,7 +879,7 @@ setup_usb_network_configfs() {
 	mkdir $CONFIGFS/g1/configs/c.1/strings/0x409 \
 		|| echo "  Couldn't create $CONFIGFS/g1/configs/c.1/strings/0x409"
 	echo "USB network" > $CONFIGFS/g1/configs/c.1/strings/0x409/configuration \
-		|| echo "  Couldn't write configration name"
+		|| echo "  Couldn't write configuration name"
 	if [ -n "$usb_network_host_addr" ]; then
 		echo "$usb_network_host_addr" > $CONFIGFS/g1/functions/"$usb_network_function"/host_addr \
 			|| echo "  Couldn't write host addr"
@@ -1391,7 +1391,7 @@ create_logs_disk() {
 	# Additional info about the initramfs
 	{
 		echo "initramfs-version: $INITRAMFS_PKG_VERSION"
-		# Take hashes of the initramfs files so we can be sure they weren't modified inadvertantly
+		# Take hashes of the initramfs files so we can be sure they weren't modified inadvertently
 		echo "init-hash: $(mkhash /init)"
 		echo "init-functions-hash: $(mkhash /init_functions.sh)"
 	} >> /tmp/logs/_info
