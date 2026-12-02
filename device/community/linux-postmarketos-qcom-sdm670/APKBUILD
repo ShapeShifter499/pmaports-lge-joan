@@ -4,7 +4,7 @@ maintainer="Richard Acayan <mailingradian@gmail.com>"
 _flavor="postmarketos-qcom-sdm670"
 pkgname=linux-$_flavor
 pkgver=7.3.7
-pkgrel=0
+pkgrel=1
 pkgdesc="Mainline Kernel fork for SDM670/SDM710 devices"
 arch="aarch64"
 _carch="arm64"
@@ -43,6 +43,7 @@ _tag="sdm670-v$pkgver"
 source="
 	https://gitlab.com/sdm670-mainline/linux/-/archive/$_tag/linux-$_tag.tar.gz
 	$_config
+	0001-arm64-dts-qcom-pyxis-Correct-the-board-compatible.patch
 "
 builddir="$srcdir/linux-$_tag"
 
@@ -82,4 +83,5 @@ package() {
 sha512sums="
 85d9f8babe39d242b2150bd95bddc51f70c90eec5fda80bad804fc915563ed5a7ecb9428ea93a682268cacd7cffa1a0291b12c1427c43675f03ce33983667d4f  linux-sdm670-v7.3.7.tar.gz
 968f73e4ce2026d3c67968d369d4a953e2f2f960da6106232fdd6eab7e7e1abdbf1b119741bebd7764902ba9e75e19301c0dca717d9ffd8e9f5f5ea36ea77a5b  config-postmarketos-qcom-sdm670.aarch64
+32230508dfdd76c79ce73195df465ebfebfe450890658605cf221bce5ebce04bbdc07a410b6f040e129973e6aac7bed74c07c0a91fc478084904a1722d17f542  0001-arm64-dts-qcom-pyxis-Correct-the-board-compatible.patch
 "

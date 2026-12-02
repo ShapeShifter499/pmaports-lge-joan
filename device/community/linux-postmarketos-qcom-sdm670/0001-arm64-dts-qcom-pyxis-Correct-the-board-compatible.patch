@@ -1,0 +1,30 @@
+From b0c464467112cc9164749d328e624167a9148240 Mon Sep 17 00:00:00 2001
+From: Alicja Michalska <ellyqw@mainlining.org>
+Date: Tue, 1 Dec 2026 03:09:44 +0100
+Subject: [PATCH] arm64: dts: qcom: pyxis: Correct the board compatible
+
+With this change, hexagonrpcd can now automatically find the path to
+serve remoteproc files from.
+
+Despite phone using SDM710, SDM670 SoC has to stay as too much drivers
+depend on compatible for that SoC. It's cosmetic, really.
+---
+ arch/arm64/boot/dts/qcom/sdm710-xiaomi-pyxis.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sdm710-xiaomi-pyxis.dts b/arch/arm64/boot/dts/qcom/sdm710-xiaomi-pyxis.dts
+index 187ba5bb59c0..e5f81ca0aaa0 100644
+--- a/arch/arm64/boot/dts/qcom/sdm710-xiaomi-pyxis.dts
++++ b/arch/arm64/boot/dts/qcom/sdm710-xiaomi-pyxis.dts
+@@ -32,7 +32,7 @@
+ 
+ / {
+ 	model = "Xiaomi Mi 9 Lite (xiaomi-pyxis)";
+-	compatible = "qcom,sdm670-mtp", "qcom,sdm670", "qcom,mtp";
++	compatible = "xiaomi,pyxis", "qcom,sdm670";
+ 	qcom,msm-id = <0x360 0 393 0>;
+ 	qcom,board-id = <35 0>;
+ 	chassis-type = "handset";
+-- 
+2.56.1
+
