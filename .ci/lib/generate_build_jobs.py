@@ -113,7 +113,7 @@ class Device:
 
     @classmethod
     def supported_devices(cls) -> dict[Path, Self]:
-        # NOTE: Not sure I like relying on pmboostrap just to avoid listing
+        # NOTE: Not sure I like relying on pmbootstrap just to avoid listing
         # devices ourselves, but since we need it to parse the APKBUILD, then
         # let's avoid duplicating the logic?
         supported_devices = {}
