@@ -179,7 +179,7 @@ datatype = "boolean"
 default_value = false
 
 [variable.flash.flash_sparse_samsung_format]
-description = "Generate a sparse image according to Samsung's own format. Currently the only allowed value is \"1\". See solutions for postmarketOS for more informations. In order to work `flash_sparse` must be set to true in conjunction with this option"
+description = "Generate a sparse image according to Samsung's own format. Currently the only allowed value is \"1\". See solutions for postmarketOS for more information. In order to work `flash_sparse` must be set to true in conjunction with this option"
 datatype = "integer"
 integer_interval = "[1, 1]"
 
