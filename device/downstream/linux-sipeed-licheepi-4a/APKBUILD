@@ -2,9 +2,9 @@
 # Kernel config based on: arch/riscv/configs/defconfig
 maintainer="Kanak Shilledar <kanakshilledar@proton.me>"
 pkgname=linux-sipeed-licheepi-4a
-pkgver=7.1.8
+pkgver=7.3.7
 pkgrel=0
-_commit=f0ad751496f2fe679dcd9a11970625a7149d94c9
+_commit=ca423bcab8a7c0d795e3fddb82e9c9996d91b9e5
 pkgdesc="Sipeed LicheePi 4A kernel fork"
 arch="riscv64"
 url="https://kernel.org"
@@ -75,6 +75,6 @@ package() {
 }
 
 sha512sums="
-7eac3a1e27e31a1b62410540d8d5f9ea253e8a5916b6ba086636dd4fe11373683c75c88ca4970c6d7233544ec67c1332f9d0cc50ca17b12d9d27b444a91713da  linux-sipeed-licheepi-4a-f0ad751496f2fe679dcd9a11970625a7149d94c9.tar.gz
-4826ace05938110be090be1cff7d80acd65b72e4290c9f019f8ff4bee9f02f04338b59e28055e2747e61d654bc726ddd52a28cbed89bf6f4c0ec774e75c7256e  config-sipeed-licheepi-4a.riscv64
+0de1f62408e0c43e45b6e3c79676d9e83adaeb619361055ecb15f87773418a30e58cb7957b9622868638856b22e0e0d863e8520c0f08f21ff4f262b121b764d0  linux-sipeed-licheepi-4a-ca423bcab8a7c0d795e3fddb82e9c9996d91b9e5.tar.gz
+c10aa39f06d58b7e60dc2b4f9c0785ffa1cef718fa9f19ea254451a9e46363de2bd46331a67dd5b3a61467da752cc693cdcc458cf7f309862bc2343f429b42de  config-sipeed-licheepi-4a.riscv64
 "
