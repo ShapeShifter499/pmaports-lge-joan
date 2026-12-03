@@ -7,7 +7,7 @@ maintainer="Stefan Hansson <newbyte@postmarketos.org>"
 pkgname=phosh
 _pkgver=0.59.0
 pkgver=9999$_pkgver
-pkgrel=1
+pkgrel=2
 pkgdesc="Wayland shell for GNOME on mobile devices"
 # armhf: blocked by gnome-shell-schemas
 arch="all !armhf"
@@ -80,7 +80,9 @@ subpackages="
 	$pkgname-schemas::noarch
 	$pkgname-systemd
 	"
-source="https://sources.phosh.mobi/releases/phosh/phosh-${_pkgver/_/.}.tar.xz"
+source="https://sources.phosh.mobi/releases/phosh/phosh-${_pkgver/_/.}.tar.xz
+	firefox-esr.patch
+	"
 builddir="$srcdir/$pkgname-${_pkgver/_/.}"
 somask="libphoshsearch.so"
 # crossdirect disabled because the ARMv7 cross compiler crashes internally with LTO
@@ -130,4 +132,5 @@ schemas() {
 
 sha512sums="
 dbbe0149092f350c7eda01c12a4729c7b36e38ae782ed79adcf30825f8a0bf06efc3b7d40ba1d50e039427fc6ef97dd6663538882cb8e3d1ae426a0e3a9aadac  phosh-0.59.0.tar.xz
+39e21e33c46611a70261152e6ed529b5861eb3199a2734246d210883277628cc8727fae25e044f52fed0c14085f66bea3cd53b4c4daa6f7e4ee9a331994beefc  firefox-esr.patch
 "
