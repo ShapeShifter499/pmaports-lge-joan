@@ -26,7 +26,7 @@ makedepends="$depends_dev
 	"
 options="!check"
 source="
-	ftp://ftp.denx.de/pub/u-boot/u-boot-${pkgver//_/-}.tar.bz2
+	https://git.u-boot-project.org/u-boot/u-boot/-/releases/v$pkgver/downloads/u-boot-$pkgver.tar.bz2
 	0001-pinebook-pro-ensure-USB-keyboards-are-available.patch
 	0002-drivers-video-rockchip-rk_edp.c-Change-clock-rate.patch
 	0003-vidconsole-uclass-Implement-ANSI_CURSOR_COLUMN.patch
