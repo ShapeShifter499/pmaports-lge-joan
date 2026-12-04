@@ -1,7 +1,7 @@
 maintainer="User0 <user0thenyancat@proton.me>"
 pkgname=u-boot-bananapi-bpi-m2-zero
 pkgver=2025.01
-pkgrel=1
+pkgrel=2
 pkgdesc="Mainline U-Boot fork for the Banana Pi BPI-M2 Zero"
 arch="armv7"
 _carch="arm"
@@ -25,6 +25,7 @@ _commit="178f6ecb21fe12ada74a9a1a08093c812b15eea5"
 source="
 	$pkgname-$_commit.tar.gz::https://github.com/u-boot/$_repository/archive/$_commit.tar.gz
 	python-3.13-binman-migrate-from-pkg_resources-to-imp.patch
+	pylibfdt-Replace-removed-SWIG-Python-2-compatibility.patch
 "
 
 builddir="$srcdir/$_repository-$_commit"
@@ -42,4 +43,5 @@ package() {
 sha512sums="
 0f9cc03abdc4451a56edcd7ef51bf63fc25f29afdf670c73387f0107e0f9bf5aee98a0cb0efe897c69ebd9f37643df40350d6d48b00418a4b6779be72d1a7614  u-boot-bananapi-bpi-m2-zero-178f6ecb21fe12ada74a9a1a08093c812b15eea5.tar.gz
 c0545c6a1d17507f7e4bc337200fa3a4a1a89d62122cc6599ea00f27187b85f3e322d945683a84cdff98d981cf604187ded05d7b93bb5fae5a3fe7f9751077a2  python-3.13-binman-migrate-from-pkg_resources-to-imp.patch
+2f0bf96fffd4541608e8079a571920b0887a46e6cf2abb137d8ce2bebe992a7562b1792553f11d41ae19a33292f8275dbcece1a3aaa26cba35268a0f6709aee1  pylibfdt-Replace-removed-SWIG-Python-2-compatibility.patch
 "
