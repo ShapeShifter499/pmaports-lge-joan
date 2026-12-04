@@ -3,7 +3,7 @@ maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kwin
 _pkgver=6.8.4
 pkgver=9999$_pkgver
-pkgrel=0
+pkgrel=1
 pkgdesc="An easy to use, but flexible, composited Window Manager"
 # armhf blocked by qt6-qtdeclarative
 # riscv64: slow Alpine builders
@@ -99,9 +99,10 @@ subpackages="
 _repo_url="https://invent.kde.org/plasma/kwin.git"
 source="https://download.kde.org/stable/plasma/$(echo $_pkgver | cut -d . -f 1-3)/kwin-$_pkgver.tar.xz
 	0001-kwin-outputconfigurationstore-Use-hostnamed-to-get-chassis-for-form-factor.patch
+	0002-kwin-optional-setcap.patch
 	"
 # Broken, fails to setup due to missing or invalid XDG_RUNTIME_DIR?
-options="setcap !check"
+options="!check"
 builddir="$srcdir/$pkgname-$_pkgver"
 
 build() {
@@ -111,7 +112,8 @@ build() {
 	cmake -B build -G Ninja \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
 		-DCMAKE_INSTALL_PREFIX=/usr \
-		-DCMAKE_INSTALL_LIBDIR=lib
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DKWIN_BUILD_SET_CAP_SYS_NICE=OFF
 	cmake --build build
 }
 
@@ -126,4 +128,5 @@ package() {
 sha512sums="
 7545bb881175839fdbe8081240f1d3144c1f14dbebcb24639bccd7171e09095a1978c4dbedfa46927d6a75c91f5f37bd575c98b91eefb06353b408953bc3d56a  kwin-6.8.4.tar.xz
 75fe8615f61b495f988804521ed5271677b9baf3f4d6521a537827bdbe5670f31232b7b8ca699da4e7bf3245394543e4b84b4a65b4b33f447e7354e670b67d48  0001-kwin-outputconfigurationstore-Use-hostnamed-to-get-chassis-for-form-factor.patch
+183ae1891f5c8e60ef053ef9702fd1d7c72c3755f09a44beba2f006a2aa99f1520a769c14cc1844466333b2232d4975f3be1084271220847f8a6962e506e91ce  0002-kwin-optional-setcap.patch
 "
