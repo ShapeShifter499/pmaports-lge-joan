@@ -1,7 +1,7 @@
 maintainer="Luca Weiss <luca@lucaweiss.eu>"
 _flavor="postmarketos-qcom-milos"
 pkgname=linux-$_flavor
-pkgver=7.3.0
+pkgver=7.3.7
 pkgrel=0
 pkgdesc="Mainline Kernel fork for Qualcomm Milos SoC (SM7635, etc.) devices"
 arch="aarch64"
@@ -27,6 +27,9 @@ makedepends="
 	pahole
 	perl
 	python3
+	rust
+	rust-bindgen
+	rust-src
 	zstd
 "
 
@@ -75,6 +78,6 @@ package() {
 }
 
 sha512sums="
-b99fdefbbc3dd91cbbc6ca0099486ebe7e28eabb2b9f219d1ba4f2f928423faa6a5aa60d9e9f6af9c59aee5ef2e74ed0bed3f5667ca185d5ecd3d4b8f261b8bf  linux-v7.3.0-milos.tar.gz
-e9ca00d632b6710c4213116fa5b37dd40a56edfc45bff8e61c6526600e94ff3bffa6d92bfc882cf61ebabdf8cc1d4851cc888f20cf197ec63a3ab44bd5e00820  config-postmarketos-qcom-milos.aarch64
+c2cb52249e3bdb0ecac7aa830dc202b245377606247ee197dbcd306833760086d7f7c852c5ef610568489356db573094eafca881f69823d1d96d3f117e70b945  linux-v7.3.7-milos.tar.gz
+919951d40f2c3306dbdf2c6b3895797511604a87a8f85168eea5dba724f692967b2c6c4feeb026e1463382831d87094afd3e7e3bbb89f196e7180671d7a470ae  config-postmarketos-qcom-milos.aarch64
 "
