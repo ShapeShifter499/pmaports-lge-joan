@@ -1,7 +1,7 @@
 maintainer="Henrik Grimler <henrik@grimler.se>"
 pkgname=u-boot-samsung-i9100
 pkgver=2026.07_rc4
-pkgrel=0
+pkgrel=1
 pkgdesc="u-boot bootloader for i9100 (close to mainline)"
 url="https://www.denx.de/wiki/U-Boot/"
 arch="armv7"
@@ -25,19 +25,12 @@ makedepends="
 	swig
 	util-linux-dev
 	"
-_tag="v${pkgver//_/-}-exynos4-i9100_(trats-mod)"
+# v2026.07-rc4-exynos4-i9100_(trats-mod)
+_commit="3a61c7f85803923d1989ff4a9bba13d166f7f4cb"
 source="
-	https://gitlab.com/exynos4-mainline/u-boot/-/archive/$_tag/u-boot-$_tag.tar.bz2
+	https://gitlab.com/exynos4-mainline/u-boot/-/archive/$_commit/u-boot-$_commit.tar.bz2
 "
-builddir="$srcdir/u-boot-$pkgver"
-
-prepare() {
-	# Avoid having a folder with ( ) in filename, which u-boot
-	# does not handle well
-	mv "$srcdir/u-boot-$_tag" "$srcdir/u-boot-$pkgver"
-
-	default_prepare
-}
+builddir="$srcdir/u-boot-$_commit"
 
 build() {
 	touch include/config.h
@@ -54,5 +47,5 @@ package() {
 }
 
 sha512sums="
-5045f7dbfb8db6ba07080959940378e18aaa6ce39c56d8fccff4580045d03bafd5705bf9fbb49ab2df441ac36c1deb243b1cf9be7d0ff253f27c118db3daa48a  u-boot-v2026.07-rc4-exynos4-i9100_(trats-mod).tar.bz2
+97ee584bbb1cf088747a41570f3335deee01c699f2b09de32c7a2ac1006663d35437a5909fd60c04af380dbd67b1b04458d5ea9747447a077d896dbe43bf6502  u-boot-3a61c7f85803923d1989ff4a9bba13d166f7f4cb.tar.bz2
 "
