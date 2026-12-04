@@ -3,7 +3,7 @@
 maintainer="Oliver Smith <ollieparanoid@postmarketos.org>"
 pkgname=postmarketos-mkinitfs
 pkgver=2.12.2
-pkgrel=0
+pkgrel=1
 pkgdesc="Tool to generate initramfs images for postmarketOS"
 url="https://gitlab.postmarketos.org/postmarketOS/postmarketos-mkinitfs"
 depends="
@@ -14,14 +14,14 @@ options="pmb:cross-native2"
 replaces="mkinitfs"
 
 triggers="$pkgname.trigger=\
-/lib/firmware/*:\
+/usr/libexec/pmos-tests-initramfs:\
+/usr/lib/firmware/*:\
 /usr/lib/systemd/boot:\
 /usr/lib/udev:\
-/usr/libexec/pmos-tests-initramfs:\
 /usr/share/deviceinfo:\
 /usr/share/kernel/*:\
-/usr/share/mkinitfs-triggers:\
 /usr/share/mkinitfs/*:\
+/usr/share/mkinitfs-triggers:\
 /usr/share/plymouth:\
 "
 
