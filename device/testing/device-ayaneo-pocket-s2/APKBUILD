@@ -2,7 +2,7 @@
 maintainer="Neil Armstrong <neil.armstrong@linaro.org>"
 pkgname=device-ayaneo-pocket-s2
 pkgdesc="Ayaneo Pocket S2"
-pkgver=8
+pkgver=9
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -47,6 +47,6 @@ package() {
 sha512sums="
 d892a499f4ca61be6293a11f9e929dfc0409ad809c68a9b0ecf8786c1a36ed2af431202d8d6cf19c5d0ade6c6537dff1c5ead76b10f6257920cb49270fe4bbff  deviceinfo
 6c6a1393fd91dbb565e5b09aacf5f18a0911de19074f25548174a2d1a6db6f52f27ea556bfb5f4731085c345c42047fddbacc2a77ffe288728ff96d4c7a2cbed  kernel-cmdline.conf
-55abca53ab338921f578bb52dde30fb0c3518f0cb772aac8a23eab4900ee05f0f4209aecd9b3d79c79ab4d45270d068c0d2e01881c57bd6cf0c98930956be7f2  firmware.files
+8d3aed7385313a75050592dc71ad5a5b4c7ce64021e6e78dc82288769ac976d6ca8b95a84aff717288cc033eb8c4fd0c021f2e1fcb685ed60bf08913df39b74f  firmware.files
 1aa76a0ef8ee0d3a0f0fe819e02fbbba9bc7a990191eaad630700aacc5c44e27d123c016c5b978e5ece08de69f1fea268b5612716feb0b95712f7f8dd015d8be  modules-initfs
 "
