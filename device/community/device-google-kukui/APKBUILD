@@ -3,7 +3,7 @@
 maintainer="WeirdTreeThing <bradyn127@protonmail.com>"
 pkgname=device-google-kukui
 pkgdesc="Google Kukui Chromebooks"
-pkgver=14
+pkgver=15
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -15,7 +15,7 @@ depends="
 	linux-firmware-ath10k
 	linux-firmware-mediatek
 	linux-firmware-qca
-	linux-postmarketos-mediatek-mt81
+	linux-nura-mediatek-mt81
 	postmarketos-base
 	postmarketos-cros-common
 	soc-mediatek-mt8183
