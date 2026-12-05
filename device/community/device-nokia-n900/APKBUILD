@@ -1,7 +1,7 @@
 # Reference: <https://nura.eco/devicepkg>
-maintainer="Danct12 <danct12@disroot.org>"
+maintainer="James Coxon (@smallsolar) <solarcene@protonmail.com>"
 pkgname=device-nokia-n900
-pkgver=68
+pkgver=69
 pkgrel=0
 pkgdesc="Nokia N900"
 url="https://nura.eco"
