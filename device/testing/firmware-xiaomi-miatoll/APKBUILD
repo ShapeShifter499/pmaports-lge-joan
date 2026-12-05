@@ -1,6 +1,6 @@
 maintainer="Barnabas Czeman <barnabas.czeman@postmarketos.org>"
 pkgname=firmware-xiaomi-miatoll
-pkgver=5
+pkgver=6
 pkgrel=0
 pkgdesc="Firmware for miatoll"
 url="https://github.com/sm7125-mainline/firmware-xiaomi-miatoll"
@@ -56,6 +56,6 @@ firmware_sensors() {
 
 sha512sums="
 5535bbb86d41dabca255e76f0edd3032e58df1a8bee444dc26238119b224bdd8b3db97101439a81b9c24a16eeba106e8d0adf22904f0f810ee91008b69102a10  firmware-xiaomi-miatoll.tar.gz
-6f795e267032e6f4f9df5461df72af76a538f085de07c29135fdf1e422b1363ea590b9740aafc7385f1d84d7d50698db04c3641743582333a9872ef71f9dc913  30-initramfs-firmware.files
+3811cbd4fdccf9ee55e0aed782ca7cbd05d23754a8bdbe8492692fef51e95ae7b1a89f8070e3d646e3961fc1d8fa4fbc4ca768bc916f2f4501011e5460ea2044  30-initramfs-firmware.files
 179837d48e4d91c5b37a7c478b61ac29ec02e92334aa0003619cc9aa8ab1d0ce789f06cea565e59f823dc42f8e1460294a9ec4e42eee907a3d127614313a8a29  sensor.files
 "
