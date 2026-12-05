@@ -14,7 +14,7 @@
 
 maintainer="Clayton Craft <craftyguy@postmarketos.org>"
 pkgname=systemd
-pkgver=263_rc1
+pkgver=263_rc2
 _pkgver="${pkgver/_/-}"
 # pkgrel must match systemd-stage0!
 pkgrel=0
@@ -220,7 +220,6 @@ fi
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/systemd/systemd/archive/refs/tags/v$_pkgver.tar.gz
 	wired.network
-	0001-test-mount-util-tolerate-ESTALE-from-path_is_network.patch
 	"
 builddir=${_upstream_srcdir:-"$srcdir/$pkgname-$_pkgver"}
 _meson_builddir=${_meson_builddir:-build}
@@ -755,7 +754,6 @@ _resolve_packages() {
 
 
 sha512sums="
-a48a6ca1e4d0dabb5eba2aa58ed1e544d0a20eafbcc44ec40522fdb00f1a3f8cbac246c2df04e96cb860818a06e8d246bac25f05a044cac101a86954356707a8  systemd-263_rc1.tar.gz
+c4fea0d15c4eb06bc91c88ef4f93c02f75a744aca361560c3d9c737fe8a15ddbe919f58050fa02e74afb582a15b70d8d01203f583e430af5685458aaadc135f4  systemd-263_rc2.tar.gz
 81c897fed8a3fbfb67ec591b2398a5d65e4af1b3ef379376c157c98d71f085b707f8ebc896d5571a94f99f8fc84fd6b43e3b879ca9b0d57fc6c4596034c7a777  wired.network
-22518d7760d20fbd59fb009403a596b81e87d054f6856617e5a2f3ebf07c92e2ee8e783a82193591bb55038c4903334a9d98a69c3a23b8ce1700513636ee8a6d  0001-test-mount-util-tolerate-ESTALE-from-path_is_network.patch
 "

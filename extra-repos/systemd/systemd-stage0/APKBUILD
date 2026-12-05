@@ -2,7 +2,7 @@
 # Co-Maintainer: Oliver Smith <ollieparanoid@postmarketos.org>
 maintainer="Clayton Craft <craftyguy@postmarketos.org>"
 pkgname=systemd-stage0
-pkgver=263_rc1
+pkgver=263_rc2
 _pkgver="${pkgver/_/-}"
 # pkgrel must match systemd!
 pkgrel=0
@@ -155,5 +155,5 @@ package() {
 }
 
 sha512sums="
-a48a6ca1e4d0dabb5eba2aa58ed1e544d0a20eafbcc44ec40522fdb00f1a3f8cbac246c2df04e96cb860818a06e8d246bac25f05a044cac101a86954356707a8  systemd-263_rc1.tar.gz
+c4fea0d15c4eb06bc91c88ef4f93c02f75a744aca361560c3d9c737fe8a15ddbe919f58050fa02e74afb582a15b70d8d01203f583e430af5685458aaadc135f4  systemd-263_rc2.tar.gz
 "
