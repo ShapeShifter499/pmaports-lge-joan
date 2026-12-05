@@ -1,4 +1,5 @@
-maintainer="Anton Bambura <jenneron@protonmail.com>"
+# Archived: in favor of linux-qcom-handheld
+maintainer=""
 pkgname=linux-ayn-odin-3
 pkgver=7.2
 pkgrel=1
