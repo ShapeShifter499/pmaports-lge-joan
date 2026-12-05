@@ -1,5 +1,6 @@
+# Archived: in favor of qcom-handheld generic port
 # Reference: <https://postmarketos.org/devicepkg>
-maintainer="Anton Bambura <jenneron@protonmail.com>"
+maintainer=""
 pkgname=device-ayn-odin-3
 pkgdesc="AYN Odin 3"
 pkgver=6
