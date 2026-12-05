@@ -1,0 +1,41 @@
+maintainer="chiffa <chiffathefoxx@gmail.com>"
+pkgname=firmware-samsung-exynos9820
+pkgver=1
+pkgrel=0
+_commit="2f21e604b06fc4f904b5ed23398d6aa2972c1aaf"
+pkgdesc="Proprietary firmware blobs for Samsung Exynos 9820 Generic Port"
+url="https://gitlab.nura.eco/chiffa/firmware-samsung-exynos9820"
+arch="aarch64"
+license="proprietary"
+source="$pkgname-$_commit.tar.gz::https://gitlab.nura.eco/chiffa/firmware-samsung-exynos9820/-/archive/$_commit.tar.gz"
+options="
+	!check
+	!strip
+	!archcheck
+	!spdx
+	!tracedeps
+	pmb:cross-native
+"
+builddir="$srcdir/$pkgname-$_commit"
+
+package() {
+	local _firmware_paths="
+		firmware/brcm/brcmfmac4375-pcie.bin
+		firmware/brcm/brcmfmac4375-pcie.samsung,beyond0lte.clm_blob
+		firmware/brcm/brcmfmac4375-pcie.samsung,beyond0lte.txt
+		firmware/brcm/brcmfmac4375-pcie.samsung,beyond1lte.clm_blob
+		firmware/brcm/brcmfmac4375-pcie.samsung,beyond1lte.txt
+		firmware/brcm/brcmfmac4375-pcie.samsung,beyond2lte.clm_blob
+		firmware/brcm/brcmfmac4375-pcie.samsung,beyond2lte.txt
+		firmware/brcm/brcmfmac4375-pcie.samsung,beyondx.clm_blob
+		firmware/brcm/brcmfmac4375-pcie.samsung,beyondx.txt
+	"
+
+	for _path in $_firmware_paths; do
+		install -Dm644 "$builddir"/"$_path" "$pkgdir"/usr/lib/"$_path"
+	done
+}
+
+sha512sums="
+923df5905b23cf8e2b175933e16e8d6c17cc592b591c8e1dcf042a2bd3d9218312ec80435b8c33347ab2ffdbf9791a4ab13372f603b76be78f23d667ca2a1d85  firmware-samsung-exynos9820-2f21e604b06fc4f904b5ed23398d6aa2972c1aaf.tar.gz
+"
