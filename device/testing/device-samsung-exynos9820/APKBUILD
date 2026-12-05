@@ -2,12 +2,13 @@
 maintainer="chiffa <chiffathefoxx@gmail.com>"
 pkgname=device-samsung-exynos9820
 pkgdesc="Samsung Exynos 9820 Generic Device"
-pkgver=2
+pkgver=3
 pkgrel=0
 url="https://postmarketos.org"
 arch="aarch64"
 license="MIT"
 depends="
+	firmware-samsung-exynos9820
 	linux-postmarketos-exynos9820
 	postmarketos-base
 	reboot-mode
