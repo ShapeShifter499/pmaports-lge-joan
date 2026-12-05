@@ -1,6 +1,5 @@
-# Co-Maintainer: Alicja Michalska <ellyqw@mainlining.org>
-# Co-Maintainer: Ingo Reitz <9l@9lo.re>
-maintainer="Adam Thiede <me@adamthiede.com>"
+# Archived: google-oak swtiched to linux-nura-mediatek-mt81 common kernel
+maintainer=""
 pkgname=linux-nura-mediatek-mt8173
 pkgver=7.3.3
 pkgrel=0
