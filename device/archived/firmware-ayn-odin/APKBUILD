@@ -1,5 +1,5 @@
-# Co-Maintainer: Anton Bambura <jenneron@protonmail.com>
-maintainer="Stefan Hansson <newbyte@postmarketos.org>"
+# Archived: in favor of msm-firmware-loader
+maintainer=""
 pkgname=firmware-ayn-odin
 pkgver=6
 pkgrel=0

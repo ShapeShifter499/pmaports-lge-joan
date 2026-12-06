@@ -1,9 +1,9 @@
+# Archived: in favor of linux-qcom-handheld
 # Based on linux-postmarketos-qcom-sdm845
 #
 # This kernel package can be replaced with linux-postmarketos-qcom-sdm845 once
 # https://gitlab.com/sdm845-mainline/linux/-/merge_requests/91 is merged
-# Co-Maintainer: Anton Bambura <jenneron@protonmail.com>
-maintainer="Stefan Hansson <newbyte@postmarketos.org>"
+maintainer=""
 _flavor="ayn-odin"
 pkgname=linux-$_flavor
 pkgver=7.1_rc1
