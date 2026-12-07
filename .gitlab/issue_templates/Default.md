@@ -36,6 +36,7 @@
 -->
 * [ ] edge (`main` branch)
 * [ ] `v26.06`
+* [ ] `v26.12`
 
 * [ ] I confirm that the issue still is present after running `sudo apk upgrade -a` (classic variant) or after booting latest available image (duranium variant)
 
