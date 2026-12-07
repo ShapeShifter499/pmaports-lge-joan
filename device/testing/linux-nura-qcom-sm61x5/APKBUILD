@@ -3,7 +3,7 @@ maintainer="Barnabas Czeman <barnabas.czeman@postmarketos.org>"
 _flavor="nura-qcom-sm61x5"
 pkgname=linux-$_flavor
 pkgver=7.2.3
-pkgrel=0
+pkgrel=1
 pkgdesc="Close to mainline linux kernel for Qualcomm Snapdragon SM61x5"
 arch="aarch64"
 _carch="arm64"
@@ -12,6 +12,7 @@ license="GPL-2.0-only"
 options="!strip !check !tracedeps
 	pmb:cross-native
 	pmb:kconfigcheck-community
+	pmb:kconfigcheck-uefi
 "
 makedepends="
 	bison
@@ -27,10 +28,13 @@ makedepends="
 	perl
 	postmarketos-installkernel
 	python3
+	rust
+	rust-bindgen
+	rust-src
 	zstd
 "
 
-_tag="$pkgver-r0"
+_tag="$pkgver-r2"
 
 source="
 	$pkgname-v$_tag.tar.gz::https://codeberg.org/sm61x5-mainline/linux/archive/v$_tag.tar.gz
@@ -61,7 +65,11 @@ package() {
 		INSTALL_DTBS_PATH="$pkgdir/boot/dtbs"
 	rm -f "$pkgdir"/usr/lib/modules/*/build "$pkgdir"/usr/lib/modules/*/source
 
-	# Install vmlinuz for boot.img for avoid EFI image packed installed by zinstall
+	# ZBOOT EFI decompressor for EFI booting
+	install -Dm644 "$builddir/arch/$_carch/boot/vmlinuz.efi" \
+		"$pkgdir/boot/linux.efi"
+
+	# Old GZIP'd kernel image for boot.img compatibility
 	install -Dm644 "$builddir/arch/$_carch/boot/vmlinuz" \
 		"$pkgdir/boot/vmlinuz"
 
@@ -69,6 +77,6 @@ package() {
 		"$pkgdir/usr/share/kernel/$_flavor/kernel.release"
 }
 sha512sums="
-2a6393212c413cf3812c2293d074fc9b7f82dec01c740251fe390b0633484b247e95e886493cbec77e6ef9741aebe0a4134c2218672424b332ae119c22566f23  linux-nura-qcom-sm61x5-v7.2.3-r0.tar.gz
-c84672dd702acf5cdad7ed57ffa6aaeb4d0cc3c71d1ef4c9f5a1a2450e0f3d085f331c4489ec345c63a89f753c882ce42ba0d661928cd2d4c393f1144286d2b1  config-nura-qcom-sm61x5.aarch64
+1b0406c8604c6b388b00ce2b77f7d28d6976de460cc659ad26be049a748658890bb25cd86771d7fffb262b9cd82fbff57a84c38c7febc6533e319cbd5ce1c9c8  linux-nura-qcom-sm61x5-v7.2.3-r2.tar.gz
+fdeeb3fb6af6f6e779c888622370a5707ea43375ad2c8a42ad20bc67e94550478ae5eb32484426839aae58a6922e7b40198d2adadc8e1498e4489104eda394ae  config-nura-qcom-sm61x5.aarch64
 "
