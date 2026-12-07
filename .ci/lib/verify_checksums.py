@@ -19,9 +19,7 @@ def verify_checksums(packages):
 
     print("verifying checksums: " + ", ".join(packages))
     common.run_pmbootstrap(["build_init"])
-    common.run_pmbootstrap(
-        ["--details-to-stdout", "checksum", "--verify"] + list(packages)
-    )
+    common.run_pmbootstrap(["checksum", "--verify"] + list(packages))
 
 
 if __name__ == "__main__":
