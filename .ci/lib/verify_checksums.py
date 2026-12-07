@@ -13,10 +13,6 @@ from pmb.core.context import get_context
 
 
 def verify_checksums(packages):
-    if len(packages) == 0:
-        print("no packages changed, not doing any checksums verification")
-        return
-
     print("verifying checksums: " + ", ".join(packages))
     common.run_pmbootstrap(["build_init"])
     common.run_pmbootstrap(["checksum", "--verify"] + list(packages))
