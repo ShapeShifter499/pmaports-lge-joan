@@ -1,6 +1,6 @@
 maintainer="Luca Leonardo Scorcia (@lscorcia) <l.scorcia@gmail.com>"
 pkgname=zimage64
-pkgver=0.2
+pkgver=0.3
 pkgrel=1
 _commit=5668afde5b849fad97cce7d68fb72a5af52565a7
 _commit_udt=5c65af2fc6aad2c9789609aa696f6d5178e9c2e8
@@ -11,7 +11,7 @@ arch="aarch64"
 license="GPL-2.0-only"
 makedepends="zlib-dev"
 source="
-	$url/-/archive/$_commit.tar.gz
+	https://gitlab.com/sleirsgoevy/zimage64/-/archive/$_commit.tar.gz
 	udt-$_commit_udt.tar.gz::https://gitlab.com/sleirsgoevy/udt/-/archive/$_commit_udt.tar.gz
 	uzlib-$_commit_uzlib.tar.gz::https://github.com/pfalcon/uzlib/archive/$_commit_uzlib.tar.gz
 	"
