@@ -1,6 +1,6 @@
 maintainer="Clayton Craft <clayton@craftyguy.net>"
 pkgname=postmarketos-duranium
-pkgver=28
+pkgver=29
 pkgrel=0
 pkgdesc="Configuration for building and booting immutable postmarketOS images"
 url="https://wiki.postmarketos.org/wiki/Duranium_(Immutable_postmarketOS)"
@@ -179,8 +179,9 @@ sysext_dev_tools() {
 	"
 
 	case "$CARCH" in
-	x86_64|aarch64|loongarch64|s390x)
-		depends="$depends devpod" ;;
+	x86_64 | aarch64 | loongarch64 | s390x)
+		depends="$depends devpod"
+		;;
 	esac
 
 	# mkosi for building duranium, other distro images
@@ -192,7 +193,7 @@ sysext_dev_tools() {
 
 	# support for running VMs / platform emulation
 	case "$CARCH" in
-	x86_64|aarch64|loongarch64|s390x|riscv64)
+	x86_64 | aarch64 | loongarch64 | s390x | riscv64)
 		depends="
 			$depends
 			libvirt-client
@@ -221,12 +222,15 @@ sysext_dev_tools() {
 	esac
 
 	case "$CARCH" in
-	x86_64|riscv64)
-		depends="$depends ovmf" ;;
+	x86_64 | riscv64)
+		depends="$depends ovmf"
+		;;
 	aarch64)
-		depends="$depends aavmf" ;;
+		depends="$depends aavmf"
+		;;
 	loongarch64)
-		depends="$depends edk2-loongarch64" ;;
+		depends="$depends edk2-loongarch64"
+		;;
 	esac
 
 	# /usr/local/sbin takes precedence over /usr/sbin in PATH, and we want this to
@@ -257,7 +261,7 @@ plasma() {
 
 sha512sums="
 ac441c8a690b89a92c2d7db37145e54d918bb9838a45cf76d20de82d46848a80477a8035d9cbaa39fb6ea4747c2762789f71736aa11a78e3adcca0c339dc5677  rootfs-etc-crypttab
-ce3f39aa5ed95065306a42bbab6b405bcb90446e206c25509bda64ed2866d80d5168ac225baeb2a50a66e17cbb9b32f26b4a5ec1e042b5f0bf40f6907f4e4d82  rootfs-usr-lib-modprobe.d-no-firmware.conf
+88f1a28f6ffffe10391e5c4b9dbfd9f93cd8664876c0653d45180bcb0e6e95814ba78a3275de022430ceebb365e66d691066b7fb66aa92265d7c0a01bfe36cf6  rootfs-usr-lib-modprobe.d-no-firmware.conf
 b0f320f2ea81c29fa9030abac998e725e098c74bb2ffb76ee2711da4c88615ad46a0e5359b98198648879551781580a0128b57a2ef1ca6a3e03448b01f533065  rootfs-usr-lib-repart.d-00-esp.conf
 b2076a208e389605b8c5d3ad7ae2413c70b303a90f94ca7e330cc02b7a2ae6602b78d7b8d95ed22d1326ebcac5549f41c41dd752a259e625e0641b5499800628  rootfs-usr-lib-repart.d-10-usr-verity.conf
 191113460d1329ebd1b247ce2d84666812180b1bebc3599e19c8745a3eb3ebcee338981002de1af23832a76888caeb92fa829d9ab9d9547bc719e464440fc4f7  rootfs-usr-lib-repart.d-11-usr.conf
