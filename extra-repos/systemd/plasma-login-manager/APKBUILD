@@ -3,7 +3,7 @@
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=plasma-login-manager
 pkgver=6.8.4
-pkgrel=0
+pkgrel=1
 pkgdesc="A display manager for KDE Plasma"
 # armhf blocked by qt6-qtdeclarative
 # riscv64: slow Alpine builders
