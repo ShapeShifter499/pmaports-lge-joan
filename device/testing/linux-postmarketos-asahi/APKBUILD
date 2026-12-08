@@ -1,6 +1,6 @@
 maintainer="Clayton Craft <clayton@craftyguy.net>"
 pkgname=linux-postmarketos-asahi
-pkgver=7.3.7_p1
+pkgver=7.3.8_p1
 pkgrel=0
 _rel=${pkgver#*_p}
 _kver=${pkgver%_p*}
@@ -88,6 +88,6 @@ package() {
 }
 
 sha512sums="
-001523d1ea435462cc02c10d99cc03cdc9712a64a4aca70fb68dd0ebccee49146cc947f45093b95f313836571fbeb768ad4bfcc642fbb02051a94221c9eb1434  linux-postmarketos-asahi-7.3.7-1.tar.gz
-afa11779dea5df7e0c43be06c940edc23ce98a46e94bf72a4323a565a38f0ba4fcf4174af64369bd0ffbd521e032ea48ce5c4c81e245e472c7e8a602027102c2  config-postmarketos-asahi.aarch64
+a4876f50568fa9fb47c13b8c67b4f9667bbc23f2416c4a23b5d5e547e814467d3e5a133310456146d7f85810d779d05ef452a214ac9dfe9b91609d06f59ba4ed  linux-postmarketos-asahi-7.3.8-1.tar.gz
+67052150b0444a433f8cad8dd0b93f7a22b10d68eba8ee525d19a9391d803d546826185300589d02b55995bdfbad2fcf58cebc2a17fd82e01e91470ed9a5b8e4  config-postmarketos-asahi.aarch64
 "
