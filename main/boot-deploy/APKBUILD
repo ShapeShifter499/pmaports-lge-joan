@@ -1,17 +1,20 @@
 maintainer="Clayton Craft <clayton@craftyguy.net>"
 pkgname=boot-deploy
-pkgver=0.24.0
-pkgrel=0
+pkgver=0.25.0
+pkgrel=1
 pkgdesc="tool for finalizing and deploying boot related files"
-url="https://gitlab.postmarketos.org/postmarketOS/boot-deploy"
+url="https://gitlab.nura.eco/nura/boot-deploy"
 arch="noarch"
 license="GPL-2.0-or-later"
 source="
-	https://gitlab.postmarketos.org/postmarketOS/boot-deploy/-/archive/$pkgver/boot-deploy-$pkgver.tar.gz
+	https://gitlab.nura.eco/nura/boot-deploy/-/archive/$pkgver/boot-deploy-$pkgver.tar.gz
 
 	os-customization
 	"
 depends="generate-kernel-cmdline"
+# needed for /usr/lib/os-release, and we can't use postmarketos-release because
+# that creates a dependency loop
+checkdepends="alpine-release"
 
 check() {
 	./test_boot_deploy_functions.sh
@@ -29,6 +32,6 @@ package() {
 		"$pkgdir"/usr/share/mkinitfs-triggers/boot-deploy
 }
 sha512sums="
-a1cb647508a3ce63b5579ad085b5f4d92b2992a3060ce02896cc77c65866fddb321c96fcc21e8ef9a5c1131c56c8a8163c732400d85d4d506f38310d52f845f5  boot-deploy-0.24.0.tar.gz
+a1fa5bb4380cbdf593db78353a533a3b8115d382a0f3ad9ee212b03fba13ea7276fcd026b266ac3194fe578f7338f65a5759fe257c008e0fe8b7bef031004e0b  boot-deploy-0.25.0.tar.gz
 a243975b9850d9933e0f917f7eb38fc4a76ea658c3dcc56f035f60ee6c62d6740c1107143b8210bdc0231d4c9b6b2003e458120985604eb09649322d359ae89f  os-customization
 "

@@ -3,7 +3,7 @@
 maintainer="Alicja Michalska <ellyqw@mainlining.org>"
 pkgname=device-google-corsola
 pkgdesc="Google Corsola Chromebooks"
-pkgver=12
+pkgver=13
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -13,7 +13,7 @@ depends="
 	alsa-ucm-conf
 	depthcharge-tools
 	linux-firmware-mediatek
-	linux-postmarketos-mediatek-mt81
+	linux-nura-mediatek-mt81
 	postmarketos-base
 	postmarketos-cros-common
 	soc-mediatek-mt8183

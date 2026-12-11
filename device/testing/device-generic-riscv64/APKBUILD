@@ -1,0 +1,60 @@
+# Reference: <https://nura.eco/devicepkg>
+maintainer="Aelin (@Aelin) <aelin@postmarketos.org>"
+pkgname=device-generic-riscv64
+pkgver=2
+pkgrel=0
+pkgdesc="Generic riscv64 system"
+url="https://nura.eco"
+arch="riscv64"
+license="MIT"
+depends="
+	alsa-ucm-conf
+	hwdata
+	postmarketos-base
+	systemd-boot
+	"
+makedepends="devicepkg-dev"
+subpackages="
+	$pkgname-kernel-stable:kernel_stable
+	$pkgname-kernel-lts:kernel_lts
+	$pkgname-kernel-mainline:kernel_mainline
+	"
+
+source="
+	deviceinfo
+	kernel-cmdline.conf
+	modules-initfs
+	"
+options="!check !archcheck"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+kernel_stable() {
+	pkgdesc="Stable kernel (recommended, best balance between stability and features)"
+	depends="linux-postmarketos-stable linux-firmware-none"
+	devicepkg_subpackage_kernel $startdir $pkgname $subpkgname
+}
+
+kernel_lts() {
+	pkgdesc="Long-term maintenance kernel (most stability, not all security fixes & new features)"
+	depends="linux-postmarketos-lts linux-firmware-none"
+	devicepkg_subpackage_kernel $startdir $pkgname $subpkgname
+}
+
+kernel_mainline() {
+	pkgdesc="Upstream development kernel (regular breakage, latest features)"
+	depends="linux-postmarketos-mainline linux-firmware-none"
+	devicepkg_subpackage_kernel $startdir $pkgname $subpkgname
+}
+
+sha512sums="
+9e6d43521a063c8b62048fd37b49f641ef2cef8ca8e46dcf1f171464e38ddf27dbfc01ea19c8b6c3450328464da226346dc61176d89af73d5a1eec908bdcca03  deviceinfo
+22e7f93db14442d35caabcfc54d0b05614801d2fc07ba2d4cc70f258a2b416fe9976f4b35eb6b6f3a22ca5bb6b20206154d04ffdbb3f6263807955ebbdf441d4  kernel-cmdline.conf
+6388369b8ff89d64b7272c29db609a95796c2b56d50f71ae54c5e71bf465f58854ebbd12c5bb0a16d0a468b9b76844fe2f43a51a77ccad19c801d81f3ae71bf8  modules-initfs
+"

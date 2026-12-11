@@ -1,24 +1,15 @@
-# Co-Maintainer: Joel Selvaraj <foss@joelselvaraj.com>
+# Co-Maintainer: Aster Boese <asterboese@mailbox.org>
 # Stable Linux kernel with patches for SDM845 devices
 # Kernel config based on: arch/arm64/configs/defconfig and sdm845.config
-maintainer="Casey Connolly <kcxt@postmarketos.org>"
-_flavor="postmarketos-qcom-sdm845"
-pkgname=linux-$_flavor
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
+pkgname=linux-postmarketos-qcom-sdm845
 pkgver=7.1_rc1
-pkgrel=4
+pkgrel=6
+_tag="sdm845-${pkgver/_/-}-r0"
 pkgdesc="Mainline Kernel fork for SDM845 devices"
 arch="aarch64"
-_carch="arm64"
 url="https://gitlab.com/sdm845-mainline/linux"
 license="GPL-2.0-only"
-options="
-	!check
-	!strip
-	!tracedeps
-	pmb:cross-native
-	pmb:kconfigcheck-community
-	pmb:kconfigcheck-lockdown
-"
 makedepends="
 	bison
 	clang
@@ -33,67 +24,85 @@ makedepends="
 	perl
 	postmarketos-installkernel
 	python3
+	rust
+	rust-bindgen
+	rust-src
+	rustfmt
 	zstd
-"
-
-_tag="sdm845-7.1-rc1-r0"
-
-# Source
-source="
-	linux-$_tag.tar.gz::https://gitlab.com/sdm845-mainline/linux/-/archive/$_tag/linux-$_tag.tar.gz
-	config-postmarketos-qcom-sdm845.aarch64
+	"
+source="linux-$_tag.tar.gz::https://gitlab.com/sdm845-mainline/linux/-/archive/$_tag/linux-$_tag.tar.gz
+	config-${pkgname#linux-}.$arch
 	libbpf-Fix-UAF-in-strset__add_str.patch
 	enable-dynamic-ftrace.patch
-"
+	"
 builddir="$srcdir/linux-$_tag"
+options="
+	!check
+	!strip
+	!tracedeps
+	pmb:cross-native
+	pmb:kconfigcheck-community
+	pmb:kconfigcheck-lockdown
+	"
+
+_carch="arm64"
+
+# Used internally by pmbootstrap. Don't touch.
+# TODO: Remove once minimum default pmbootstrap version supports
+# kernel packages without '_flavor' and '_config'.
+_config="config-${pkgname#linux-}.$arch"
+_flavor="${pkgname#linux-}"
 
 prepare() {
 	default_prepare
-	cp "$srcdir/config-$_flavor.$CARCH" .config
+	cp "$srcdir"/config-"${pkgname#linux-}"."$arch" .config
 }
 
 build() {
 	unset LDFLAGS
 	make ARCH="$_carch" LLVM=1 \
-		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-$_flavor"
+		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))"-postmarketOS
 }
 
 package() {
-	if [ -e "$builddir/arch/$_carch/boot/vmlinuz.efi" ]; then
+	mkdir -p "$pkgdir"/boot
+
+	if [ -e "$builddir"/arch/"$_carch"/boot/vmlinuz.efi ]; then
 		# ZBOOT EFI decompressor for EFI booting
-		install -Dm644 "$builddir/arch/$_carch/boot/vmlinuz.efi" \
-			"$pkgdir/boot/linux.efi"
+		install -Dm644 "$builddir"/arch/"$_carch"/boot/vmlinuz.efi \
+			"$pkgdir"/boot/linux.efi
 
 		# Old GZIP'd kernel image for boot.img compatibility
-		install -Dm644 "$builddir/arch/$_carch/boot/vmlinuz" \
-			"$pkgdir/boot/vmlinuz"
+		install -Dm644 "$builddir"/arch/"$_carch"/boot/vmlinuz \
+			"$pkgdir"/boot/vmlinuz
 	else
 		echo "WARNING: CONFIG_ZBOOT not enabled!"
-		install -Dm644 "$builddir/arch/$_carch/boot/Image.gz" \
-			"$pkgdir/boot/vmlinuz"
+		install -Dm644 "$builddir"/arch/"$_carch"/boot/Image.gz \
+			"$pkgdir"/boot/vmlinuz
 	fi
 
 	make modules_install dtbs_install \
 		ARCH="$_carch" \
 		LLVM=1 \
-		INSTALL_PATH="$pkgdir"/boot/ \
-		INSTALL_MOD_PATH="$pkgdir"/usr/ \
 		INSTALL_MOD_STRIP=1 \
+		INSTALL_PATH="$pkgdir"/boot \
+		INSTALL_MOD_PATH="$pkgdir"/usr \
 		INSTALL_DTBS_PATH="$pkgdir"/boot/dtbs-tmp
 
+	# Only install required dtbs
 	mkdir -p "$pkgdir"/boot/dtbs/qcom
 	cp -r "$pkgdir"/boot/dtbs-tmp/qcom/sdm8* "$pkgdir"/boot/dtbs/qcom
 	rm -rf "$pkgdir"/boot/dtbs-tmp
 
-	rm -f "$pkgdir"/usr/lib/modules/*/build "$pkgdir"/usr/lib/modules/*/source
+	rm "$pkgdir"/usr/lib/modules/*/build
 
-	install -D "$builddir"/include/config/kernel.release \
-		"$pkgdir"/usr/share/kernel/$_flavor/kernel.release
+	install -Dm644 "$builddir"/include/config/kernel.release \
+		-t "$pkgdir"/usr/share/kernel/"${pkgname#linux-}"/
 }
 
 sha512sums="
 94da173aaf74dd33ef8ff9015e92759481cd0da5bd8a1e52c8664fd372d48a1155655001ad2e9d26557733c71ae8bc448e4ebdf1372b8f32159907a35f0306a9  linux-sdm845-7.1-rc1-r0.tar.gz
-0da9864ae972e81db443b58e990f62bb84bcd721f073c0b947725a7d7c1e630bde1395fa9108ce8264e6b88a6c92f3f52b551b0cd373e6bde54ea56a13a48e9b  config-postmarketos-qcom-sdm845.aarch64
+b4c1df69ab04f95e71702cc2742ef9cb4bc40a568ccc96040de716b1ddddec298df13bf32c9b8bf1aba33247344c3934fc51fe598a010c54bae47c7c7abc1323  config-postmarketos-qcom-sdm845.aarch64
 e2555390d48cbbdc32a7d3f0c27599ff88f2fe3e786d1d0086caaa5b092cc3edcb6e95e2fb07034edb3793f6dc954da0662c723202eb7e2c4956c99b50919b12  libbpf-Fix-UAF-in-strset__add_str.patch
 e8b595f3e076896dc38f249c8908d58e2e6a858eaa77fe1e680f27db0e76d3d74c0b5dfebb7a4c57d546fee0b0f6eb81a38b20dfd72f985c9d02f28d79a5eceb  enable-dynamic-ftrace.patch
 "

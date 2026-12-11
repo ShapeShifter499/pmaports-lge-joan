@@ -54,11 +54,6 @@ datatype = "boolean"
 default_value = false
 allow_device_variant_suffix = true
 
-[variable.metadata.external_storage]
-description = "Does the device have an SD card slot or other external storage medium?"
-datatype = "boolean"
-default_value = false
-
 [variable.metadata.flash_method]
 description = "Method used to flash the device"
 datatype = "enumeration"
@@ -131,7 +126,7 @@ default_value = false
 
 [variable.metadata.initfs_compression]
 description = "Format and compression level to use when compressing the initramfs. The format for this is: FORMAT:LEVEL, for example zstd:fast. Supported formats are zstd, lz4, lzma, gzip, none. Supported compression levels are: default, fast, best. This option does not impact the initramfs-extra archive, it is generated without any compression"
-default_value = "gzip:default"
+default_value = "zstd"
 
 [variable.metadata.create_initfs_extra]
 description = "Instructs mkinitfs to generate an initramfs archive, and an initramfs-extra archive. The initramfs is a minimal archive designed for devices with small boot partitions."
@@ -184,7 +179,7 @@ datatype = "boolean"
 default_value = false
 
 [variable.flash.flash_sparse_samsung_format]
-description = "Generate a sparse image according to Samsung's own format. Currently the only allowed value is \"1\". See solutions for postmarketOS for more informations. In order to work `flash_sparse` must be set to true in conjunction with this option"
+description = "Generate a sparse image according to Samsung's own format. Currently the only allowed value is \"1\". See solutions for postmarketOS for more information. In order to work `flash_sparse` must be set to true in conjunction with this option"
 datatype = "integer"
 integer_interval = "[1, 1]"
 
@@ -284,9 +279,16 @@ allow_device_variant_suffix = true
 description = "Set this to true for EFI device, so the mkinitfs command will generate a /boot/grub/grub.cfg file after creating the initfs."
 datatype = "boolean"
 default_value = false
+fate = "obsolete"
+epitaph = "GRUB support has been removed in favor of systemd-boot"
 
 [variable.flash.generate_uboot_fit_images]
-description = "Set `true` to generate U-boot FIT images, one image per *.its file in board's u-boot directory"
+description = "Set `true` to generate U-Boot FIT images, one image per *.its file in board's u-boot directory"
+datatype = "boolean"
+default_value = false
+
+[variable.flash.generate_uboot_env]
+description = "Set `true` to generate a U-Boot environment file. This will generate a /boot/environ.txt file which can be sourced in bootscripts."
 datatype = "boolean"
 default_value = false
 
@@ -519,6 +521,13 @@ epitaph = "Originally intended to point osk-sdl to the hardware keyboard, but wa
 description = "Whether the device has a hardware keyboard"
 fate = "obsolete"
 epitaph = "Programs should automatically detect if the device currently has a keyboard or not (often it can be hotplugged anyway)."
+
+[variable.metadata.external_storage]
+description = "Does the device have an SD card slot or other external storage medium?"
+datatype = "boolean"
+default_value = false
+fate = "obsolete"
+epitaph = "No longer used by any tooling."
 
 [variable.metadata.modules_initfs]
 description = "List of kernel modules to include in the initramfs."

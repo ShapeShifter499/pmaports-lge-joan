@@ -1,6 +1,6 @@
 # Device Packages
 
-Device packges in pmaports start with `device-`.
+Device packages in pmaports start with `device-`.
 
 ```{eval-rst}
 .. toctree::

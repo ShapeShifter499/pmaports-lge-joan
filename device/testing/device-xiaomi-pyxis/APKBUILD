@@ -2,7 +2,7 @@
 maintainer="Alicja Michalska <ellyqw@mainlining.org>"
 pkgname=device-xiaomi-pyxis
 pkgdesc="Xiaomi Mi 9 Lite"
-pkgver=7
+pkgver=9
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -34,11 +34,10 @@ source="
 	kernel-cmdline.conf
 	modules-initfs
 	no-hexagonrpcd-on-suspend.sh
+	q6voiced.conf
 "
 
-subpackages="
-	$pkgname-openrc
-"
+subpackages="$pkgname-openrc $pkgname-udev"
 
 build() {
 	devicepkg_build $startdir $pkgname
@@ -53,6 +52,9 @@ package() {
 		"$pkgdir"/usr/share/hexagonrpcd/hexagonrpcd-adsp-sensorspd.conf
 	install -Dm644 "$srcdir"/81-libssc-xiaomi-pyxis.rules \
 		"$pkgdir"/usr/lib/udev/rules.d/81-libssc-xiaomi-pyxis.rules
+
+	install -Dm644 "$srcdir"/q6voiced.conf \
+		-t "$pkgdir"/usr/share/q6voiced/
 }
 
 openrc() {
@@ -65,10 +67,11 @@ openrc() {
 }
 
 sha512sums="
-41676f77528046ed5eb87b11daea228a9280d3f54e1cdb6e4f645b77fa51cdbffb3355cff289804763dd102bb4a4fff8052d1c4391b44ad55031c83cff3e00af  81-libssc-xiaomi-pyxis.rules
+245c6fa8472047f9f5329f2e080bba6df953c5fa0c9c7c6d6c0535915f8888765a41b2fe6ef5beb0bfe13094411dfb59d054f8810beb1797c2b4c8e3aff72552  81-libssc-xiaomi-pyxis.rules
 9166f9e440549a2fb2950a42b8e344b9cf5e1fafabec492941e839498d2839b25f49ff326abd66bd9c2f13fb89ab59e80ed4b642c87d37bb642b822dc7ee1b58  deviceinfo
-7b9cae334ac9f7467002ee43f3ffef7c174e28683082fdf71e292d3ecd23e341d6b65dcbe9084da28eaf2fab00b45cf1e1bdf836afce39908c697f47f60a2dd8  hexagonrpcd.confd
-a9879d2e6c109c7b9ba9263703e88bd6664a63c340d25fa16fda465df5a57b819d0e7182ea505d6d0c8d831dda658d65040f9b9b079dc1afe0127b9dd4abb7e0  kernel-cmdline.conf
-06dfc9f41ab196406300acddd411c95f8ba47f49be01a291b4a33767d56b88a16741306223ec767930b71ab08aab82a29f0dacbde2bb45c32de1728b6cb35b14  modules-initfs
+004d080f497a2d0363452b2094c1834baf89320538384ef84f2bf38930d41c742d88bbb59bf2317d3b7b25df99834d4fb9b2655eb1f314add499904cb73ddba6  hexagonrpcd.confd
+ddae5b0b231dac18342e43d2f15f8a9d321c788c2842a6d7e23984dd0a3794aa73f33ceaa627e512c84975c56685007036aad8780f33cb0bda1f399e6c695535  kernel-cmdline.conf
+c35d84501dc0595db003d5191bf09416cb815025af755109b3cf06bcb2425b1ec508bb300f28ccf760b37916d6e3f5054d5210a829e6523fd59ef47d921d1ef8  modules-initfs
 2972005a9cf6ca57061965075593dddfa8ee479bc6c21cd41851b1a14768cb1cddbd31a17975ae17adc36d40d294ccbc6bf83defbd69fc7b363f638d8564fbbc  no-hexagonrpcd-on-suspend.sh
+3a4a9322839d4b3ef9d79668a37840a9f444954759ae3c512e694051d2f9a2573db42ad6c4c1a5c75eeb861232a27ba1a8cef9b503decd54ead25a96e3dd6f98  q6voiced.conf
 "

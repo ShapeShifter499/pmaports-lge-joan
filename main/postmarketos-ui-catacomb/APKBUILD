@@ -1,0 +1,95 @@
+# Reference: https://postmarketos.org/uipkg
+maintainer="Ferass El Hafidi <funderscore@postmarketos.org>"
+pkgname=postmarketos-ui-catacomb
+pkgver=2
+pkgrel=0
+pkgdesc="(Wayland) Lightweight Mobile interface optimized to run on low-end hardware"
+url="https://catacombing.org"
+# riscv64: catacomb suite takes a loooong time to build
+# ppc64le s390x: rustix
+arch="noarch !ppc64le !riscv64 !s390x"
+license="GPL-3.0-or-later"
+depends="
+	bluez
+	catacomb
+	dnsmasq
+	elogind
+	iio-sensor-proxy
+	mesa-egl
+	modemmanager
+	polkit-elogind
+	postmarketos-artwork-wallpapers
+	postmarketos-base-ui
+	postmarketos-base-ui-audio
+	postmarketos-base-ui-networkmanager
+	tinydm
+	upower
+	wvkbd
+	"
+depends_openrc="
+	elogind-openrc
+	iio-sensor-proxy-openrc
+	networkmanager-openrc
+	tinydm-openrc
+	"
+_pmb_recommends="
+	adwaita-icon-theme
+	alacritty
+	epitaph
+	gorm
+	grim
+	slurp
+	swayidle
+	tabula
+	ttyescape
+	tremor
+	tzompantli
+	"
+replaces="catacomb" # custom initrc for the wallpaper
+source="initrc"
+install="
+	$pkgname.post-install
+	$pkgname.post-upgrade
+	$pkgname-openrc.post-install
+	$pkgname-openrc.post-upgrade
+	"
+subpackages="$pkgname-openrc $pkgname-extras"
+options="
+	!check
+	pmb:drm
+	pmb:default-openrc
+	pmb:support-openrc
+	pmb:support-systemd
+	"
+
+package() {
+	mkdir -p "$pkgdir"
+	install -Dm755 initrc "$pkgdir"/etc/catacomb/initrc
+}
+
+extras() {
+	pkgdesc="Meta package for additional apps useful in Catacomb"
+	_pmb_recommends="
+		calls
+		chatty
+		imv
+		mako
+		mpv
+		pavucontrol
+		portfolio
+		"
+
+	mkdir -p "$subpkgdir"
+}
+
+openrc() {
+	default_openrc
+
+	# enable dbus user service by default
+	mkdir -p "$subpkgdir"/etc/skel/.config/rc/runlevels/boot
+	ln -sf /etc/user/init.d/dbus "$subpkgdir"/etc/skel/.config/rc/runlevels/boot/
+}
+
+sha512sums="
+8fd3aef5c460522d77a40d3e46bc32ea877495dc02e9765f1ca072675ae56d31f1d70ff782c89fb7d143a34765570fa3b58c673fd068935dd4e21da64c53c250  initrc
+"

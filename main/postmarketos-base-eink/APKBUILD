@@ -1,14 +1,13 @@
-maintainer="Petr Hodina <phodina@protonmail.com>"
+maintainer="Andreas Kemnade <andreas@kemnade.info>"
 pkgname=postmarketos-base-eink
-pkgver=1
-pkgrel=3
+pkgver=2
+pkgrel=0
 pkgdesc="Base package with some opinionated default for e-ink devices"
 # It's worth emphasising the word "opinionated" here, e-ink has some
 # obvious differences compared to regular displays, there are cases
 # where it clearly makes sense to adjust default behaviour. However
 # not everyone may agree with these. It should be easy for the user to
-# override changes here easily, ideally without having to resort to a
-# terminal.
+# override changes here, ideally without having to resort to a terminal.
 url="https://postmarketos.org"
 arch="noarch"
 license="GPL-3.0-or-later"
@@ -22,6 +21,7 @@ source="
 subpackages="
 	$pkgname-gnome
 	$pkgname-phosh
+	$pkgname-udev
 "
 builddir="$srcdir/"
 

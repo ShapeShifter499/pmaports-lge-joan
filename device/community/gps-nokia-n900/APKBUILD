@@ -1,7 +1,7 @@
-maintainer="Danct12 <danct12@disroot.org>"
+maintainer="James Coxon (@smallsolar) <solarcene@protonmail.com>"
 pkgname=gps-nokia-n900
 pkgver=0.3.2
-pkgrel=1
+pkgrel=3
 pkgdesc="GPS support for Nokia N900"
 url="https://github.com/maemo-leste/gps-nokia-n900"
 arch="armv7"

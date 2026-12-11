@@ -1,7 +1,7 @@
 # kconfigcheck
 
-postmarketOS defines a set of kernel configuration options that should be
-enabled in all kernel packages.
+Nura defines a set of kernel configuration options that should be enabled in
+all kernel packages.
 
 These are for example options required for the initramfs or our firewall to
 function, but also include required options for commonly used software
@@ -86,4 +86,4 @@ members of the kconfigcheck team in GitLab. The team can be pinged on merge
 requests via `@teams/kconfigcheck`. Trivial changes that are not expected to
 break any usecases and don't conflict with our policies can be merged with
 approval of one team member. Any other, nontrivial changes require approval of
-all team members.
+all team members, except for members on an indefinite hiatus.

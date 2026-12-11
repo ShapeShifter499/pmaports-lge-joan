@@ -1,0 +1,28 @@
+# Archived: in favor of msm-firmware-loader
+maintainer=""
+pkgname=firmware-ayn-odin
+pkgver=6
+pkgrel=0
+_commit="d4e14a46e39cf48eeb53ffba772fd91c3f4f3108"
+pkgdesc="Firmware for AYN Odin"
+url="https://gitlab.com/jenneron/firmware-ayn-odin"
+arch="aarch64"
+license="proprietary"
+source="$pkgname-$_commit.tar.gz::https://gitlab.com/jenneron/firmware-ayn-odin/-/archive/$_commit/firmware-ayn-odin-$_commit.tar.gz"
+options="
+	!archcheck
+	!check
+	!strip
+	!tracedeps
+	pmb:cross-native
+	textrels
+"
+builddir="$srcdir/firmware-ayn-odin-$_commit"
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="
+e002a6a2085e30b975dfeb6cf81fc873bafb7f21985dc092a5a5ea7471307036385eb88ca760b5cab8ae0065e17b202bc467a41181664bd88c2f84f5476ac304  firmware-ayn-odin-d4e14a46e39cf48eeb53ffba772fd91c3f4f3108.tar.gz
+"

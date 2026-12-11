@@ -6,10 +6,10 @@ if [ -z "$(type -t arch_to_hostspec)" ]; then
 	arch_to_hostspec() { :; }
 fi
 
-maintainer=""
+maintainer="Oliver Smith <ollieparanoid@postmarketos.org>"
 pkgname=musl-x86
 pkgver=1.2.6
-pkgrel=3
+pkgrel=7
 arch="aarch64 x86_64"
 subpackages="musl-dev-x86:package_dev"
 
@@ -58,6 +58,6 @@ package_dev() {
 }
 
 sha512sums="
-6e6ec90087e1f28906916e47547e3e2926d9074b9255950f294b27f9df66a124a6f58aa08482b54f458ba95acafd1ea9f0870a688a7b81713b13b2124111ccf0  musl-1.2.6-r3-x86-edge.apk
-8c6af676ed845ac2bac957418a7e8b01db48348a582da532cc3796f24da2f7a9e872c6fa6891151990e39b9169ceaf51ef5ccb583ce03c56f5d02afbbec10406  musl-dev-1.2.6-r3-x86-edge.apk
+8ed96a900899776ba0c3ef7962fa9ee11a3720fb737842583024135d3fcdc2c575e76d6fa261af7b1acc9ccbc06c24abcbc9b27d5fd63246d0f771e6956119cb  musl-1.2.6-r7-x86-edge.apk
+f683dd6c8c646ef77b5ed9f6ad65d903187bd21b682549312982f82f661f6846bd4fdf05b0d7cc089e13f75e5a079a142994139d297b0bfe4fb6589357f482e3  musl-dev-1.2.6-r7-x86-edge.apk
 "

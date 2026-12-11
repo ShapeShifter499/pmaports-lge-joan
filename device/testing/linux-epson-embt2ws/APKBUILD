@@ -1,7 +1,7 @@
 # Kernel config based on: arch/arm/configs/embt2_defconfig
 maintainer="Andreas Kemnade <andreas@kemnade.info>"
 pkgname=linux-epson-embt2ws
-pkgver=7.2
+pkgver=7.3.7
 pkgrel=0
 pkgdesc="Epson Moverio BT-200 kernel fork, close to mainline"
 arch="armv7"
@@ -31,10 +31,10 @@ makedepends="
 
 # Source
 _repository="linux"
-_commit="e20f212872524aa114fb25e978c79d270b7c855f"
+_commit="314338cde75044077d0d5bb18b9ecb3e09367643"
 _config="config-$_flavor.$arch"
 source="
-	$pkgname-$_commit.tar.gz::https://github.com/akemnade/$_repository/archive/$_commit.tar.gz
+	$pkgname-$_commit.tar.gz::https://gitlab.com/akemnade/$_repository/-/archive/$_commit.tar.gz
 	$_config
 "
 builddir="$srcdir/$_repository-$_commit"
@@ -65,6 +65,6 @@ package() {
 }
 
 sha512sums="
-fbd1cfe9ab60c5e7a18ef9e0868ce455877bdf37913f83d9db5a0531006fe8becd8fb1c29096e78b7e6a579cdd17e3c0cf3f54f5ad24b23c4e3d0eef8a189dda  linux-epson-embt2ws-e20f212872524aa114fb25e978c79d270b7c855f.tar.gz
-5dfd5cd4c60e94d8fa96345189cd7786254ae9c2a2508484279227449d0cee38612e8f5586cfa1fc13f1530aaed2bda5987cc6e96d97aad097b0f13eabac5aa7  config-epson-embt2ws.armv7
+9abc5ed04deb08dbf1bf7c5eed91313179ec75d7170846014fe94f46af79d415985da8821dfd0c02e0b9f28444b76cdda9486e045d38638e8356c3ebd68c5eed  linux-epson-embt2ws-314338cde75044077d0d5bb18b9ecb3e09367643.tar.gz
+253cd6c87da4cd5b60077840255e0a581727cfd81b85f99b490e715cde6197718d97275caca6b1629aa4b198ef93412d760611a8a9caff56ca58b91e1adf7f1b  config-epson-embt2ws.armv7
 "

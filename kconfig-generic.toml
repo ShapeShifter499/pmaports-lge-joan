@@ -153,11 +153,8 @@ BACKLIGHT_CLASS_DEVICE = "y"
 BACKLIGHT_GPIO = "y"
 DRM_AMDGPU = "m"
 DRM_AST = "m"
-# Linux 7.2+ has an issue where the AMDGPU driver results in too large stack
-# frames on x86_64. In order to be able to compile the kernel, we raise the
-# limit.
-# See https://github.com/ClangBuiltLinux/linux/issues/2161
-["category:graphics".">=7.2_rc1"."x86_64"]
+# https://github.com/ClangBuiltLinux/linux/issues/2161
+["category:graphics".">=0.0.0"."x86_64"]
 FRAME_WARN = 4096
 ["category:graphics".">=0.0.0"."aarch64 armv7"]
 EXYNOS_IOMMU = "y"
@@ -194,6 +191,7 @@ IIO_ST_ACCEL_I2C_3AXIS = "m"
 IIO_ST_ACCEL_SPI_3AXIS = "m"
 INPUT_REGULATOR_HAPTIC = "m"
 INPUT_TOUCHSCREEN = "y"
+KEYBOARD_GPIO = "m"
 MOUSE_BCM5974 = "m"
 RMI4_CORE = "m"
 RMI4_I2C = "m"
@@ -222,6 +220,8 @@ I2C_HID_OF_GOODIX = "m"
 ["category:input".">=0.0.0"."aarch64 loongarch64 riscv64 x86 x86_64"]
 I2C_HID_ACPI = "m"
 ["category:input".">=0.0.0"."x86_64"]
+INPUT_SOC_BUTTON_ARRAY = "m"
+INTEL_HID_EVENT = "m"
 STEAM_FF = "y"
 
 # led and light devices
@@ -318,7 +318,6 @@ RT61PCI = "m"
 RT73USB = "m"
 RTL8180 = "m"
 RTL8187 = "m"
-RTL8723BS = "m"
 RTL8XXXU = "m"
 RTW88 = "m"
 RTW88_8723DE = "m"
@@ -345,16 +344,24 @@ RTW89_8922AE = "m"
 ["category:network".">=6.19.0"."all"]
 RTW89_8852AU = "m"
 RTW89_8852CU = "m"
+["category:network"."<7.4_rc1"."all"]
+RTL8723BS = "m"
+["category:network".">=7.4_rc1"."all"]
+RTW88_8723BS = "m"
 
 # NFC controllers
 ["category:nfc".">=0.0.0"."all"]
 NFC = "m"
 NFC_HCI = "m"
+NFC_PN532_UART = "m"
+NFC_PN533_I2C = "m"
+NFC_PN533_USB = "m"
 NFC_PN544_I2C = "m"
 NFC_SHDLC = "y"
 
 # platform/bus
 ["category:platform".">=0.0.0"."all"]
+DRM_ACCEL = "y"
 HOTPLUG_PCI = "y"
 HOTPLUG_PCI_SHPC = "y"
 I2C_CHARDEV = "m"
@@ -385,6 +392,7 @@ USB4_NET = "m"
 HOTPLUG_PCI_ACPI = "y"
 HOTPLUG_PCI_ACPI_IBM = "m"
 ["category:platform".">=0.0.0"."x86_64"]
+DRM_ACCEL_IVPU = "m"
 HOTPLUG_PCI_CPCI = "y"
 HOTPLUG_PCI_CPCI_GENERIC = "m"
 HOTPLUG_PCI_CPCI_ZT5550 = "m"
@@ -407,6 +415,7 @@ PINCTRL_JASPERLAKE = "m"
 PINCTRL_METEORLAKE = "m"
 PINCTRL_SUNRISEPOINT = "m"
 PINCTRL_TIGERLAKE = "m"
+SERIAL_MULTI_INSTANTIATE = "y"
 SPI_AMD = "m"
 X86_AMD_PLATFORM_DEVICE = "y"
 X86_INTEL_LPSS = "y"
@@ -433,6 +442,7 @@ REGULATOR_S2DOS05 = "m"
 ["category:power"."<6.19"."aarch64"]
 EC_LENOVO_YOGA_C630 = "m"
 ["category:power".">=0.0.0"."x86 x86_64"]
+ACPI_SBS = "m"
 I2C_PIIX4 = "m"
 INTEL_IDLE = "y"
 INTEL_RAPL = "m"
@@ -454,7 +464,11 @@ INTEL_ISH_HID = "m"
 # storage devices
 ["category:storage".">=0.0.0"."all"]
 BLK_DEV_NVME = "m"
+MMC_SDHCI = "m"
+MMC_SDHCI_PCI = "m"
 NVME_CORE = "m"
+["category:storage".">=0.0.0"."aarch64 loongarch64 riscv64 x86 x86_64"]
+MMC_SDHCI_ACPI = "m"
 ["category:storage".">=0.0.0"."x86_64"]
 VMD = "y"
 

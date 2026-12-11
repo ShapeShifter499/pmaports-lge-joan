@@ -2,13 +2,13 @@
 
 if [ "$(id -u)" = 0 ]; then
 	set -x
-	wget "https://gitlab.postmarketos.org/postmarketOS/ci-common/-/raw/main/install_pmbootstrap.sh"
+	wget "https://gitlab.nura.eco/nura/ci-common/-/raw/main/install_pmbootstrap.sh"
 	sh ./install_pmbootstrap.sh
 	exec su "${TESTUSER:-pmos}" -c "sh -e $0"
 fi
 
 KERNELS="linux-postmarketos-lts linux-postmarketos-stable linux-postmarketos-mainline"
-ARCHS="aarch64 armv7 loongarch64 ppc64le riscv64 x86 x86_64"
+ARCHS="aarch64 armv7 loongarch64 ppc64le riscv64 x86_64"
 
 TOTAL=0
 PASSED=0

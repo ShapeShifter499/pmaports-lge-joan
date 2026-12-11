@@ -752,7 +752,7 @@ mount_root_partition() {
 		fail_halt_boot
 	fi
 
-	if [ -e /sysroot/.stowaways/pmos/etc/os-release ]; then
+	if [ -e /sysroot/.stowaways/pmos/usr/lib/os-release ]; then
 		umount /sysroot
 
 		mkdir /stowaway
@@ -760,7 +760,7 @@ mount_root_partition() {
 		mount --bind /stowaway/.stowaways/pmos/ /sysroot
 	fi
 
-	if ! [ -e /sysroot/etc/os-release ]; then
+	if ! [ -e /sysroot/usr/lib/os-release ]; then
 		splash_set_error "Root partition does not contain a root filesystem\nhttps://postmarketos.org/troubleshooting"
 		fail_halt_boot
 	fi
@@ -879,7 +879,7 @@ setup_usb_network_configfs() {
 	mkdir $CONFIGFS/g1/configs/c.1/strings/0x409 \
 		|| echo "  Couldn't create $CONFIGFS/g1/configs/c.1/strings/0x409"
 	echo "USB network" > $CONFIGFS/g1/configs/c.1/strings/0x409/configuration \
-		|| echo "  Couldn't write configration name"
+		|| echo "  Couldn't write configuration name"
 	if [ -n "$usb_network_host_addr" ]; then
 		echo "$usb_network_host_addr" > $CONFIGFS/g1/functions/"$usb_network_function"/host_addr \
 			|| echo "  Couldn't write host addr"
@@ -1391,7 +1391,7 @@ create_logs_disk() {
 	# Additional info about the initramfs
 	{
 		echo "initramfs-version: $INITRAMFS_PKG_VERSION"
-		# Take hashes of the initramfs files so we can be sure they weren't modified inadvertantly
+		# Take hashes of the initramfs files so we can be sure they weren't modified inadvertently
 		echo "init-hash: $(mkhash /init)"
 		echo "init-functions-hash: $(mkhash /init_functions.sh)"
 	} >> /tmp/logs/_info

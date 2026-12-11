@@ -1,10 +1,11 @@
+# Other registries don't have loongarch64 images!
 image: registry.alpinelinux.org/img/alpine:3.24
 stages:
   - build
   - hardware tests
 
 variables:
-  CI_TRON_TEMPLATE_PROJECT: &ci-tron-template-project postmarketOS/ci-common
+  CI_TRON_TEMPLATE_PROJECT: &ci-tron-template-project nura/ci-common
   CI_TRON_JOB_TEMPLATE_PROJECT_URL: $CI_SERVER_URL/$CI_TRON_TEMPLATE_PROJECT
   CI_TRON_JOB_TEMPLATE_COMMIT: &ci-tron-template-commit 1c70e34b7a610cda1d7f048f6b50ca9c10f52995
 
@@ -19,7 +20,7 @@ workflow:
 
 .build:
   # Create jobs, but do not run them unless this is
-  # overriden in jobs that extend it
+  # overridden in jobs that extend it
   stage: build
   interruptible: true
   before_script:

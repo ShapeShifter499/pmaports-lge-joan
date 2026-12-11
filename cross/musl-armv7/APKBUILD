@@ -6,10 +6,10 @@ if [ -z "$(type -t arch_to_hostspec)" ]; then
 	arch_to_hostspec() { :; }
 fi
 
-maintainer=""
+maintainer="Oliver Smith <ollieparanoid@postmarketos.org>"
 pkgname=musl-armv7
 pkgver=1.2.6
-pkgrel=3
+pkgrel=7
 arch="aarch64 x86_64"
 subpackages="musl-dev-armv7:package_dev"
 
@@ -58,6 +58,6 @@ package_dev() {
 }
 
 sha512sums="
-c6e40744cd636e7d12ce95d644bbb8dc20817021811f31bdb93f3729644774a9f2e743e081172d79de83e1140d0a22efd8da2606f216a1035f9236b5f8a16c64  musl-1.2.6-r3-armv7-edge.apk
-054a90fbb150b6cd7518df5d2a1abfeff6296da1c862e9a81466e8255b3cabfd3a27b5a3f356b532550c1c5ab27a81bf64f09003d9dfc18bbb8937007ce61e0f  musl-dev-1.2.6-r3-armv7-edge.apk
+263ea5546bab41c9fa20e716b2f236e9ec5300edaeeb16201af88088d07d6f774c12d478fe01ca04ffd60eb6332cd73adddefad8cb89ee6d478c5f854183d38b  musl-1.2.6-r7-armv7-edge.apk
+743c7c5f644b4420dc0e87e656285bebfeaf6e9a19e8634cbb3be4803221b52a7a73e9407ac454276d9812f831611c263fcc02662f7e97dfaba66f4a485febc4  musl-dev-1.2.6-r7-armv7-edge.apk
 "

@@ -1,0 +1,274 @@
+# Archived: in favor of linux-qcom-handheld
+maintainer=""
+pkgname=linux-ayn-odin-3
+pkgver=7.2
+pkgrel=1
+pkgdesc="AYN Odin 3 kernel fork"
+arch="aarch64"
+_carch="arm64"
+_flavor="${pkgname#linux-}"
+url="https://kernel.org"
+license="GPL-2.0-only"
+options="!strip
+	!check
+	!tracedeps
+	pmb:cross-native
+	pmb:kconfigcheck-community
+	pmb:kconfigcheck-uefi
+	"
+makedepends="
+	bash
+	bc
+	bison
+	clang
+	clang-libclang
+	devicepkg-dev
+	elfutils-dev
+	findutils
+	flex
+	linux-headers
+	git
+	lld
+	llvm
+	openssl-dev
+	pahole
+	perl
+	postmarketos-installkernel
+	python3
+	rust
+	rust-bindgen
+	rust-src
+	rustfmt
+	zstd
+"
+
+# not needed:
+# $_rocknix_base_url/9998-silence-initramfs-unpack-warn.patch
+# $_rocknix_base_url/9999-fix-rust-build-error.patch
+# $_rocknix_base_url_sm8750/0032-ASoC-codecs-aw88166-AYN-Products-Specific-modificati.patch
+# $_rocknix_base_url_sm8750/0500-ROCKNIX-set-boot-fanspeed.patch
+# $_rocknix_base_url_sm8750/0501-ROCKNIX-fix-wifi-and-bt-mac.patch
+# $_rocknix_base_url_sm8750/0503-ROCKNIX-battery-name.patch
+
+# this seems to be the most active place for development, however it does not
+# have a kernel tree that we can properly use, thanks rocknix for the patches
+_rocknix_repo="https://raw.githubusercontent.com/ROCKNIX/distribution"
+_rocknix_commit="03d71e321737a95ca7f3b8a738261dd6af790b43"
+_rocknix_base_url="$_rocknix_repo/$_rocknix_commit/projects/ROCKNIX/packages/linux/patches/7.2"
+_rocknix_base_url_sm8750="$_rocknix_repo/$_rocknix_commit/projects/ROCKNIX/devices/SM8750/patches/linux"
+_rocknix_patches="
+	$_rocknix_base_url/0010-msm-resource-cleanup.patch
+	$_rocknix_base_url/0011-drm-msm-signal-hw_done-before-the-flip-event.patch
+	$_rocknix_base_url/0011-thermal-adc-tm5-drop-iio-val-int-check.patch
+	$_rocknix_base_url/0012-drm-msm-dpu-qos-lut-for-scaled-compressed-fetch.patch
+	$_rocknix_base_url/0013-drm-msm-dpu-fix-inline-rotation.patch
+	$_rocknix_base_url/0014-drm-msm-dpu-scaled-fetch-line-width.patch
+	$_rocknix_base_url/0015-drm-msm-dpu-sm8250-linear-danger-lut.patch
+	$_rocknix_base_url/0016-drm-msm-dp-return-0-from-audio_prepare-when-cable-is-disconnected.patch
+	$_rocknix_base_url/0017-clk-qcom-blank-dsi-panels-before-dispcc-park.patch
+	$_rocknix_base_url/0018-drm-msm-dpu-preload-seven-pixels-in-qseed4-behind-the-inline-rotator.patch
+	$_rocknix_base_url_sm8750/0026-dt-bindings-arm-qcom-ids-Add-SoC-ID-for-CQ8725S.patch
+	$_rocknix_base_url_sm8750/0027-soc-qcom-socinfo-Add-CQ8725S-SoC-ID.patch
+	$_rocknix_base_url_sm8750/0028-drm-panel-Add-panel-driver-for-Chipone-ICNA35XX-base.patch
+	$_rocknix_base_url_sm8750/0029-Input-edt-ft5x06-add-no_regmap_bulk_read-option.patch
+	$_rocknix_base_url_sm8750/0030-leds-Add-driver-for-HEROIC-HTR3212.patch
+	$_rocknix_base_url_sm8750/0031_input--Add-driver-for-RSInput-Gamepad.patch
+	$_rocknix_base_url_sm8750/0033-arm64-dts-qcom-sm8750-gpu-clock-controllers.patch
+	$_rocknix_base_url_sm8750/0034-arm64-dts-qcom-sm8750-Add-UART15.patch
+	$_rocknix_base_url_sm8750/0038-arm64-dts-qcom-sm8750-add-GPU-nodes.patch
+	$_rocknix_base_url_sm8750/0039-wifi-ath12k-add-initial-hardware-definition-for-WCN7.patch
+	$_rocknix_base_url_sm8750/0040-wifi-ath12k-send-QDSS-config-when-CNSS_QDSS_CFG_MISS.patch
+	$_rocknix_base_url_sm8750/0041-wifi-ath12k-disable-CNSS_QDSS_CFG_MISS_V01-for-the-W.patch
+	$_rocknix_base_url_sm8750/0042-PCI-pwrctrl-pwrseq-add-support-for-WCN7860.patch
+	$_rocknix_base_url_sm8750/0043-power-sequencing-qcom-wcn-add-support-for-WCN7860.patch
+	$_rocknix_base_url_sm8750/0044-clk-qcom-gcc-sm8750-Do-not-turn-off-PCIe-GDSCs-durin.patch
+	$_rocknix_base_url_sm8750/0045-Bluetooth-qca-add-WCN7860-support.patch
+	$_rocknix_base_url_sm8750/0048-drm-msm-dsi-reparent-byte-pixel-src-to-xo-on-disable.patch
+	$_rocknix_base_url_sm8750/0049-drm-msm-a8xx-add-adreno-830-catalog.patch
+	$_rocknix_base_url_sm8750/0050-clk-qcom-gxclkctl-kaanapali-fix-gx-gdsc-collapse.patch
+	$_rocknix_base_url_sm8750/0052-pmdomain-qcom-rpmhpd-presync-floor-gmu-rails.patch
+	$_rocknix_base_url_sm8750/0055-backlight-aw99706-upstream-fixes.patch
+	$_rocknix_base_url_sm8750/0055-gpu-drm-panel-add-pocket-fit-panel.patch
+	$_rocknix_base_url_sm8750/0056-backlight-aw99706-enable-hwen-before-chip-id-read.patch
+	$_rocknix_base_url_sm8750/0057-backlight-aw99706-konkr-cfg7.patch
+	$_rocknix_base_url_sm8750/0058-input-joystick-add-ayaneo-mcu-joystick.patch
+	$_rocknix_base_url_sm8750/0059-ASoC-aw88395-lib-skip-monitor-sections-in-V1-ACF-parse.patch
+	$_rocknix_base_url_sm8750/0060-ASoC-qcom-sc8280xp-enable-MI2S-bit-clock-on-BE-startup.patch
+	$_rocknix_base_url_sm8750/0061-input-touchscreen-add-chipone-tddi.patch
+	$_rocknix_base_url_sm8750/0063-ASoC-wcd939x-route-usbss-on-integrated-jack-insert.patch
+	$_rocknix_base_url_sm8750/0064-ASoC-wcd-mbhc-clear-stale-jack-report-on-mechanical-removal.patch
+	$_rocknix_base_url_sm8750/0066-scsi-ufs-ufs-qcom-add-sm8750-compatible.patch
+	$_rocknix_base_url_sm8750/0067-drm-msm-dpu-enable-qseed-detail-enhancer.patch
+	$_rocknix_base_url_sm8750/0068-drm-msm-dpu-enable-sm8750-inline-rotation.patch
+	$_rocknix_base_url_sm8750/0069-input-misc-add-konkr-sysbtn-MCU-system-buttons.patch
+	$_rocknix_base_url_sm8750/0072-ASoC-lpass-rx-macro-add-HPH-PCM-mode.patch
+	$_rocknix_base_url_sm8750/0073-ASoC-wcd939x-add-HPH-PCM-HiFi-mode.patch
+	$_rocknix_base_url_sm8750/0074-soundwire-qcom-PCM-data-port-format-enable.patch
+	$_rocknix_base_url_sm8750/0075-arm64-dts-qcom-sm8750-add-CPU-thermal-cooling.patch
+	$_rocknix_base_url_sm8750/0076-arm64-dts-qcom-sm8750-set-CPU-capacity-dmips-mhz.patch
+	$_rocknix_base_url_sm8750/0504-Enable-64-bit-processes-to-use-compat-input-syscalls.patch
+	$_rocknix_base_url_sm8750/0504-wakeup-qcom-ipcc-remove-IRQF-NO-SUSPEND.patch
+	$_rocknix_base_url_sm8750/0505-msm_gem-lock-before-put_iova_spaces.patch
+	$_rocknix_base_url_sm8750/0508-input-rsinput-add-pm-resume-to-reinit-mcu-after-suspend.patch
+	$_rocknix_base_url_sm8750/0509-soc-qcom-pmic_glink_altmode-defer-until-mux-switch-ready.patch
+	$_rocknix_base_url_sm8750/0509-usb-typec-ucsi-clear-USB-role.patch
+	$_rocknix_base_url_sm8750/0517-usb-typec-mux-dont-swallow-EPROBE_DEFER.patch
+	$_rocknix_base_url_sm8750/0518-ROCKNIX-odin3-panel-frame-length-calibration.patch
+	$_rocknix_base_url_sm8750/0603-ASoC-codecs-wcd939x-keep-the-codec-resumed-while-a-ja.patch
+	$_rocknix_base_url_sm8750/0606-phy-qcom-qmp-pcie-switch-pipe-clk-mux-to-phy.patch
+	$_rocknix_base_url_sm8750/0612-ROCKNIX-odin3-q6apm-start-mi2s-port-at-prepare.patch
+	$_rocknix_base_url_sm8750/1000-input-misc-qcom-hv-haptics-sm8750.patch
+	$_rocknix_base_url_sm8750/1001-haptics-driver-support-periodic-sine-and-fixes.patch
+	$_rocknix_base_url_sm8750/1002-input-rsinput-sm8750-ff.patch
+	$_rocknix_base_url_sm8750/1004-input-qcom-hv-haptics-defer-rsinput-playback.patch
+	$_rocknix_base_url_sm8750/1300-input-rsinput-ranges.patch
+"
+# from https://lore.kernel.org/linux-sound/20260925-aw88166-cleanup-v1-0-11f74cb5fe28@gmail.com/
+# and https://lore.kernel.org/lkml/20260708125002.202515-8-phucduc.bui@gmail.com/
+_aw88166_patches="
+	0001_asoc_codecs_aw88166_use_guard_for_mutex_locks.patch
+	0002_asoc_codecs_aw88166_support_changing_sample_rate_and_bit_width.patch
+	0003_asoc_codecs_aw88166_add_tdm_support.patch
+	0004_asoc_codecs_aw88166_reduce_log_spam.patch
+	0005_asoc_codecs_aw88166_remove_fade_in_out_on_start_stop.patch
+	0006_asoc_codecs_aw88166_remove_async_start.patch
+	0007_asoc_codecs_aw88166_make_volume_control_usable.patch
+"
+_rocknix_base_url_dts="$_rocknix_repo/$_rocknix_commit/projects/ROCKNIX/devices/SM8750/linux/dts/qcom"
+# include sm8750-konkr-pf-elite.dts because we can
+_rocknix_dts="
+	$_rocknix_base_url_dts/cq8725s-ayn-common.dtsi
+	$_rocknix_base_url_dts/cq8725s-ayn-odin3.dts
+	$_rocknix_base_url_dts/sm8750-konkr-pf-elite.dts
+"
+_config="config-$_flavor.$arch"
+source="
+	$pkgname-$pkgver.tar.xz::$url/pub/linux/kernel/v7.x/linux-$pkgver.tar.xz
+	misc.config
+	$_config
+	$_rocknix_patches
+	$_rocknix_dts
+	$_aw88166_patches
+	disable-fan-on-boot.patch
+"
+builddir="$srcdir/linux-$pkgver"
+
+prepare() {
+	default_prepare
+	cp "$srcdir/config-$_flavor.$arch" .config
+
+	# device-trees from ROCKNIX tree
+	for dts in $_rocknix_dts; do
+		cp "$srcdir/$(basename "$dts")" arch/arm64/boot/dts/qcom/
+	done
+
+	echo 'dtb-$(CONFIG_ARCH_QCOM) += cq8725s-ayn-odin3.dtb' >> arch/arm64/boot/dts/qcom/Makefile
+	echo 'dtb-$(CONFIG_ARCH_QCOM) += sm8750-konkr-pf-elite.dtb' >> arch/arm64/boot/dts/qcom/Makefile
+}
+
+build() {
+	unset LDFLAGS
+	make ARCH="$_carch" LLVM=1 \
+		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-postmarketOS"
+}
+
+package() {
+	mkdir -p "$pkgdir"/boot
+
+	install -Dm644 "$builddir/arch/$_carch/boot/vmlinuz.efi" \
+		"$pkgdir/boot/linux.efi"
+
+	make LLVM=1 zinstall modules_install dtbs_install \
+		ARCH="$_carch" \
+		INSTALL_PATH="$pkgdir"/boot/ \
+		INSTALL_MOD_PATH="$pkgdir"/usr \
+		INSTALL_MOD_STRIP=1 \
+		INSTALL_DTBS_PATH="$pkgdir"/boot/dtbs
+
+	rm "$pkgdir"/usr/lib/modules/*/build
+
+	install -D "$builddir"/include/config/kernel.release \
+		"$pkgdir"/usr/share/kernel/$_flavor/kernel.release
+}
+
+sha512sums="
+47e63679363261a864d271277340a6f2d45f544e1a056be4159df081f4f6537d0efa865c4af26611ab33a3079ee65db88ec2f6bc0e5fff43e0c043cde0cd91e1  linux-ayn-odin-3-7.2.tar.xz
+f7712cb52ab2abae02deb3f90d0bdba83bcdf1af9b5f4fdb97963d729d1a0161301ecb3b5948dcd7a7f182c14e52d3863ec48f22a00276008d3bb0615d29ba68  misc.config
+657e176499f5145824ed019d0265d75c8700e5bdb91ba68bbda7c3048b397a4fa48f225bb862210ad4db1737d632f26fa5a0ba129accb6aaea795f9ddfb9ff2c  config-ayn-odin-3.aarch64
+3c83840312fe3562dae63b79fdfa1db861a82105a515a8f1e001fc4704ab71d69ed9031fbcf8381f766b925a64c17f539cadd19135410a26731ed534a265737d  0010-msm-resource-cleanup.patch
+965fdb56d15fe016305f09a78859bbed195f1b0d84ad3abe9bdab65924e4ea9706b8785963199cef61034e653b2837dab53257e61a2332f29eba415a31b0cc3a  0011-drm-msm-signal-hw_done-before-the-flip-event.patch
+90aef8618218ef7adaf8f45615df62cb5f5c34a572c9628ca423b7375c41896072670d19fa212fb62ea9fa4ab37b8f8faeb10298e863b4a24445cbda489fec37  0011-thermal-adc-tm5-drop-iio-val-int-check.patch
+754df774e96384997351b1aea7c7431f94f6bb8e1826b760c206952ed55ec62ede00a4ffbe026e9d5f06c64b6a98aa4cdae0bfb4a3b491ca75bde454b02ba9a5  0012-drm-msm-dpu-qos-lut-for-scaled-compressed-fetch.patch
+e024e826a747296accd7eb048408c86e9f7db4caae57c68783299c6ad5f6fddc38b9932a088135c04030d2244b9c8bbbee77ad036f84a618bd813846b0984073  0013-drm-msm-dpu-fix-inline-rotation.patch
+078599f3a44396c8861504a51ecec8b78e56a39648753cd4b4430a189e8d2429ab6e983b7372aeafc88bdd1b6b757fa0a6e247eaa7438ad440f53651d55e7b67  0014-drm-msm-dpu-scaled-fetch-line-width.patch
+f09dc3e5e1e02b248dfcbcfb7a5c53a9c590b69a60e984ac68737ee11e5590d639224bd73a91d88069e6266090cdfb54e4b741fc9d6a72c3f5fbd1d5d88230ac  0015-drm-msm-dpu-sm8250-linear-danger-lut.patch
+d1bd4521916b4fd09e7226b8f0137db3b5e03c5d8a4dc8a7ecfd766551b0f91eb7163d1050b82b8f6c373970ef8ee9d84c0b1fc0faee7f0a72c8d43469a026c7  0016-drm-msm-dp-return-0-from-audio_prepare-when-cable-is-disconnected.patch
+a34e29d675159a1137d774f15134e6112411f20a61cbf683bcd844e59dfbf52d868b1ceed3b0d8c10ee6b8b8604903d5f8b20d9e10da7c2cdc19891af3e351bf  0017-clk-qcom-blank-dsi-panels-before-dispcc-park.patch
+49f6c8a92518e2211d066983998bf8b621045f478a72b1878d8e038ba041900d4bba6de7a5b2a69984be3dc048ac5032a944ae9d858549e1f9bd7c38436b3dee  0018-drm-msm-dpu-preload-seven-pixels-in-qseed4-behind-the-inline-rotator.patch
+a19c569aee4e6e0c19b7dce7cfdb4f6a454e812c4d236f8e8c4953197865301fab8a2b9a742a548c410b274f6375589dec1f230cdf3cdb5bcc28665c895e2f7e  0026-dt-bindings-arm-qcom-ids-Add-SoC-ID-for-CQ8725S.patch
+08e4b20b18eda38830e4c070dda6e70462531521cfc309897ec8a9ba7b5c643aa425ffcdea0fb68b8bd251c1c3edeb881f7a6a7ca6ee360b3cfd2d1519ba0d23  0027-soc-qcom-socinfo-Add-CQ8725S-SoC-ID.patch
+ee4353730171d13ebe59c4f14f828670f1503361e773518931746a9f9d88bc5966f73e372ab752a2c633123e8c147a805ddb86f47eaf7b3b033e3a13271b929e  0028-drm-panel-Add-panel-driver-for-Chipone-ICNA35XX-base.patch
+db2a9ef66d4500aeb0695e634a3de350e04d8c3716fd6f475ea71ff819ede97f6b209a1cf560fa60485e4dd5be2081078e8a92b8d34d178c2d6f35b4a9e953a2  0029-Input-edt-ft5x06-add-no_regmap_bulk_read-option.patch
+6cd94e65469c6b97facaa1d0f0a838a703b92c816f7fbdbf34cda9aaa9114527937141bcdd9ac5430755bf3c880aac12be9d120b51284d60eecd154e35af83b7  0030-leds-Add-driver-for-HEROIC-HTR3212.patch
+70e43b30b444ca4434082ab2d6ccb96d217dc3bbb7dad68877d9a8167a34aafeabc08145cf31c862f216c4bed93fb104b0810932ab75f5b0fafeec4a32c61fdd  0031_input--Add-driver-for-RSInput-Gamepad.patch
+01511db3efeaf778874bf241f3dec4337d9c6cf72a4f92a05be047a5ea5188f770d308d44501741f6d323f54ab3aa20124a6c6294eefcb4cded5021387582897  0033-arm64-dts-qcom-sm8750-gpu-clock-controllers.patch
+2147cb17a53a0f22823f98de234771b144d8abb4a5a84f10cf059904f7e1737128c3ecca8d139eb202eaac0157810b500828625ed5029ec24ce536a7eb0f506b  0034-arm64-dts-qcom-sm8750-Add-UART15.patch
+c1111f90ab8ec21d8bf871fc2e03fb2ecd91d4e9714fcbd5436c1a465ed40c94a596853128190f2cc4c540f26c79306f23823642ccd134bf41755aeff7c7e13b  0038-arm64-dts-qcom-sm8750-add-GPU-nodes.patch
+80a87101252a4012b6f43b932bc93adcb4dab91eef7b949ec46691128fc78e08b89ce06bfef4e6b2b0e79e7bda2cb9b4a6cd1eb1870917bd89dd68e5e89f361d  0039-wifi-ath12k-add-initial-hardware-definition-for-WCN7.patch
+a5487252efb1bb5332f55cc2f1e764be6416ae45d6ec36365ef617bf8b7ba944af4cb59c98bbbfe06a934180e54f85e0ff95b76de4677a7bd06bcc0499c17787  0040-wifi-ath12k-send-QDSS-config-when-CNSS_QDSS_CFG_MISS.patch
+41b04db98c2f79b5900794713ea1c17f6a98d47b697a49d8047fabdab304ccb3a8752518001fb4e5a22e96c40bc6c96cca20bb8fb4220e7d6c015d31106b286f  0041-wifi-ath12k-disable-CNSS_QDSS_CFG_MISS_V01-for-the-W.patch
+a56df83b320f57878b1236b086aedb0b6b027b1a8a4e321d00d2d9803283a0fe2b9778f3927753405ab7edeccbcb9f15da4ea1b3dd515af4938a7ec7b5ef4597  0042-PCI-pwrctrl-pwrseq-add-support-for-WCN7860.patch
+751cd4fbce6754a3eabcf7a2175a5d4b0ca7317489556ebbc3a416bbff97bd015fb9df51e761055bf811bdbf243495a73b55104868af906e227df4fc403e0797  0043-power-sequencing-qcom-wcn-add-support-for-WCN7860.patch
+693e9b3d85c50cfbea923ae82d3d904a858c58fb8d225bfba002b0ecff05af4dc0fa10c6ada3f25bcfb42bdd23202397533867cf3c3b93ef9888b99198cf72f8  0044-clk-qcom-gcc-sm8750-Do-not-turn-off-PCIe-GDSCs-durin.patch
+d412aa7ea9b3a1135460a8983ef9a4b0efad60e423aaed6593fdcf7a30bd20ac1ca41887043ddf22ec6cfc017dd4b61575054f85c4be0b087c210d84cbdb915d  0045-Bluetooth-qca-add-WCN7860-support.patch
+e6ba008cd3cf7bf57e340877dae051b7178723b88bd26c97e6bc137b8d5e518c2bb999fa28fad218c328e095341c064ad9c040793a60fb6efbedfe3f11ea4501  0048-drm-msm-dsi-reparent-byte-pixel-src-to-xo-on-disable.patch
+c7f952625fe9477a897dfa2d6aaa01bd884c688e587a2f2c434f5a1a11ccb0ea4804549525fc5628985381566982501c697af1870bf17a09671b7231914cc11a  0049-drm-msm-a8xx-add-adreno-830-catalog.patch
+fe091f86a407077ae60b856423beeb1a6bd411732e84836c740627d859b06466345e0247aea2208858baa42c2365b689150dccf385c39383bb720f9eaafc72ac  0050-clk-qcom-gxclkctl-kaanapali-fix-gx-gdsc-collapse.patch
+e438efe76a27b232c052515a597838bfe5dc46f32c36b9935de39630a38b1e02cb7632ced07cd280f57e6539e2240956a058f4cbf39cb61197715f8e5bead274  0052-pmdomain-qcom-rpmhpd-presync-floor-gmu-rails.patch
+51e2abe1725379699c8a066e1ce54785c8ec4ebe7997281f33343b24f793ff59953daa207f054bc4ab8bcf45cd9eefa626903ce31a44e9d646e0ac2985e3d5b9  0055-backlight-aw99706-upstream-fixes.patch
+ed2f0ee11477375af974808c36956c687ca3ddc003f273b2411044034ad704595944ed3b47b51de5b93265f18ea8df99d53df95ddcc7703024513ce925ad9f68  0055-gpu-drm-panel-add-pocket-fit-panel.patch
+126c06bf74db5b6800c02f256a50021928b0765bd1b45b1ab3ae53d7f13ff7867a01684639a4e800f2c9ec8b6976dd3fe2840851a269674aa981fb6ba8745de1  0056-backlight-aw99706-enable-hwen-before-chip-id-read.patch
+c7669cb8c049d870c7ae69a3082e4df051fc325e111fd568555ba69a53358b2d2c4486543e915164868a5df6e93f7bebd0c6245e088fe2ee34432e379f94cb03  0057-backlight-aw99706-konkr-cfg7.patch
+0f8b9234b1ef7ea3970468678eeac677a09e8886e8a6c7a5cd1a63184a23318716cca2f45ddf2edd627be4002eab853c827debc046c0c5445d387d028837ee51  0058-input-joystick-add-ayaneo-mcu-joystick.patch
+c4b1ae03cf4f2efd9f8299d466acf6f4277eaf61c715fda819949dba6acdb4b5192ffc8da41428105208768a34f128655c96a9e4f1eae4635d951e8686667ee9  0059-ASoC-aw88395-lib-skip-monitor-sections-in-V1-ACF-parse.patch
+6f832ac16b72c1447f4efb709a05fbbb19cf5567355fde04da38eab423ea4f787f0cc05abd31e6b4867a38c9c819aaed152ed5fb75965d486ece01d8295160f9  0060-ASoC-qcom-sc8280xp-enable-MI2S-bit-clock-on-BE-startup.patch
+f32cf558ac5d10b70fdb2513c3c875da353bce90a94c4ba7d4398106d5366da92342f2df7947c2fc90d7a7bb3827a5cb56049b602d67bd97513318c24d5b0978  0061-input-touchscreen-add-chipone-tddi.patch
+89a848204cb5eef0caf45bf805a0ccd9c46f9a7c00bca4895c1c54fd499647e2a06c1cad24261be535de08d0c34851de9dd5b503329320df121d467b891811e6  0063-ASoC-wcd939x-route-usbss-on-integrated-jack-insert.patch
+042de5cbb5693e0b206bbaa1bcca478aaefab35b857d68940f1163b5924fdcffdfad5cbf6a7059a938748dbd1688decefed9c7f9bcba284faa704be1ab1a1f0d  0064-ASoC-wcd-mbhc-clear-stale-jack-report-on-mechanical-removal.patch
+18fd2a50dbd0670aade934ba77b7a1ff90dd67f3730fa2f36378c30e065cb8cf9ae0725825c58c67c98eb3f2afdbf1023c53a5e355180a91cc92d9abac8cd903  0066-scsi-ufs-ufs-qcom-add-sm8750-compatible.patch
+9b549aea4bc92b73f4531da093ed6eec465750da5dbe7559c6444c6113334a6693b6a2e11a2715941ea4471ec5dda845f8dfc055046b0d68efae78f96ab58473  0067-drm-msm-dpu-enable-qseed-detail-enhancer.patch
+5d4b85e8ff437e01729debc7338238823bb685fb4d69c8dd2bc9a58b9aafd5262c3154b4fd21f5cb8833ed86303e4d5f3cee61671155b71c3b83dddd85bfe24a  0068-drm-msm-dpu-enable-sm8750-inline-rotation.patch
+d2036d2a40dcd0a2705b4a32d43daf03e292564f675ceb8fdac480085e4b4a05c53d000e1981a84160b112f5cfe6c1e60a28b25cc3f6d77c8db6fe3e7567ff42  0069-input-misc-add-konkr-sysbtn-MCU-system-buttons.patch
+9d7c914d2fe8acfc71a9d0830bfec0e4367238a680c7d338b44657a798688c606f1cf2960927360d63f0c69e5c2728e118909b30bbdada646a22ea3dc38d7694  0072-ASoC-lpass-rx-macro-add-HPH-PCM-mode.patch
+deb5eef88dadac6d2748e22e6e49915b1513fb4b632763bc43b40729da61d0b4ca8d9cd6708e16330e14d271ff2e3664aef3215694424ee04f581056b3d3303f  0073-ASoC-wcd939x-add-HPH-PCM-HiFi-mode.patch
+2a4dc06d18afa84e5aa534c25cb5122d317c8ea168831fedbd25181cf66bc5122806ddcadfce98eba71f467d317d3e80065ae1c859175e3782aa83080e407881  0074-soundwire-qcom-PCM-data-port-format-enable.patch
+2ca292bdd3b7eac2b4a639ae89883e3ed0c9fa570231d84715c6e26bde3bf0456a7adcd01cffe7f47540a3e691c3704c7f017c33ac31ca3261fc5c8ecb6852d2  0075-arm64-dts-qcom-sm8750-add-CPU-thermal-cooling.patch
+1e42148cd2f9dcb69cdc9d1892adca70eeba55b4a9493d214b5e1f72305ca43490b978da45f30ff77da559f5d0d9e5e7077e08172639c3fdc371bf956193b02e  0076-arm64-dts-qcom-sm8750-set-CPU-capacity-dmips-mhz.patch
+11dbc2c1730a89c0ee4318672c8ffc92fb45817ef75c59732c9f0ed9ae41101dae79c9f03231cc5f36f2a82c660984c83b09a981f77c61c9615afe96782c2095  0504-Enable-64-bit-processes-to-use-compat-input-syscalls.patch
+36dcb2e94ddea9f1973dc28a6799570f8982e0831b85e0248ecb4c7205d4e8fdfb137f843014ccbd1b0c8d169efa80ac1105bd5e8e1c2cff8568100766966094  0504-wakeup-qcom-ipcc-remove-IRQF-NO-SUSPEND.patch
+d49f3e80d59efec0ebe5c38f7cf6db2b1479698614a374df95b3fb0c6acff66fa7113b2165a8e32e0f895461152a77cbc93d576776c72053e147e39c0f62a441  0505-msm_gem-lock-before-put_iova_spaces.patch
+96da39491e3f220c7f37c86d4dfbf18422545ed6b4607e09e8e9ec695210529240aed175ca64274ca8fd03e9d766317cbc601b86ead3a8c41c45f9845b557494  0508-input-rsinput-add-pm-resume-to-reinit-mcu-after-suspend.patch
+99de9d5ee884f2d20fbe6308afc2510c7f7bff4823b0a1d5c0ed25f0c624d6e21492792e6365c094d331c3477c920cfceee675b6315a67060dee8fce8ab1a630  0509-soc-qcom-pmic_glink_altmode-defer-until-mux-switch-ready.patch
+3c62671d3a59d1baa6d3b30c2a3eca28c56c2e2b4e1e1df3c0ca16dfe2dcccdd2ea7bca37bc0a1aaa031382a5bf2e2c2bf023348678016fc001ba9ac3ec3642d  0509-usb-typec-ucsi-clear-USB-role.patch
+5eb154f614f0d9569940e5d2b28092dec54557cd7f81aea35f7d1d5dd7c5154b41792b3a89309e75e18e4179ad21212bffc6c415298b07f6b874a0a41f88acc6  0517-usb-typec-mux-dont-swallow-EPROBE_DEFER.patch
+3d8e1a6b8557a5c5fee3875d64676db9cc4752337375f635ea5385d888ee6d6f86472e75a1d52261b563129148a492bf9cb9c462b9de6730939f6388c1f0f9f3  0518-ROCKNIX-odin3-panel-frame-length-calibration.patch
+db6f4322a057beff1659a7790ce9d5037cc6ee890f964b19854a2da8c0d63ef42223f485cbee2747653d2bdce1f2849abe58b4840aca7495a6ac8733c707ead6  0603-ASoC-codecs-wcd939x-keep-the-codec-resumed-while-a-ja.patch
+0aaa50f2b1f25b4bc330439f98f22b75d5de9daffda70e8fc863933cb5b501bf21688d4daddbc4fe0b414baccaecfb0cb3eef66f9c29eba58d2d732e42743708  0606-phy-qcom-qmp-pcie-switch-pipe-clk-mux-to-phy.patch
+2bbb85b12d24035599ab9e3128abb6477539d3003068b382675328cf91f68105b95182bf103bb1b22a122d3ce7311b390dcc6ebce6edb80d4f99465b996a12c2  0612-ROCKNIX-odin3-q6apm-start-mi2s-port-at-prepare.patch
+547936bde357a833c9cb549d65c3d3f71ff9d8da3feb91f98038eb6efff61a0d74c9a303c82c731ac05081505cd6a3cbe222fbd51389eee8d70361e2342dfe1e  1000-input-misc-qcom-hv-haptics-sm8750.patch
+e54cf320d6681635273e68f287fe833693e058dce4a16d7f06339a4a734b3d0d6dd2300d4da550ac5eb5d212a20bff2f14d4911c7d8e9610f888ab9c1e64ddc2  1001-haptics-driver-support-periodic-sine-and-fixes.patch
+a65406e46d8dbf3c4fbabc77680ae2aabd7e6c4e645df8e25c9c447146c3c51eb23406230c36f22779eddf7c87a3409539e9dc999ef2a2bcec13d49d8d84b702  1002-input-rsinput-sm8750-ff.patch
+3bfa762009d2a3bba5cdde745d20d2abde643abce1fb443057d23f8ac65848f403a76d835eb832cb7ac1305c9867a70e7133cabd5b8502d3f33e8b99c4df71f6  1004-input-qcom-hv-haptics-defer-rsinput-playback.patch
+f559f4ce2e24a8acec02dad341ffe65abb4b9287ef7fe0424b994f2c946f3aff50428670a4d25dfd6cc80f20ae40fe4b642678881eac1c2abf31f7a948fa9321  1300-input-rsinput-ranges.patch
+9c9870fcdff9aff775ded985c2bc20bfdf6a75df720a2109a3cf895ee7e07b2711d989d577e3f4deebd9b2916053dcc68700c5b3f32e000e9f63ba16d34b3ddc  cq8725s-ayn-common.dtsi
+16b82b0d283c850451c8941020446db403c7baef56e7b60c1768572b8517d54ebf55f9c93f455b99716a92dd9e9e326f714008215b96b37d2fd82b5af913765c  cq8725s-ayn-odin3.dts
+f6f7c110a299b2445892c9ab6236ac88aab46cb7c748bd46e81a096bec43f12dbd047fcce62851cb14af241126e1a80a624bf73cd3e6afea55533afa4c7ebbb4  sm8750-konkr-pf-elite.dts
+d4743e14cf90152e092591738bf4fe138fa5c5e81a59691b36f03c62baee83e9d6a79c6bb732381ea97566d0678ae35c0da468b2d590f2b494ffe2a71265ef0d  0001_asoc_codecs_aw88166_use_guard_for_mutex_locks.patch
+11225b0ffe56e55ace41a651452efec04304995ec65494f3b6b542a87acfb052dbc1fb6460f1baa614b23928351f045b50e6ee53f19656ee6f3c3a0cb8f80b1b  0002_asoc_codecs_aw88166_support_changing_sample_rate_and_bit_width.patch
+5faeb3b94c52db2d55fb9b5fee450bbf457fc9c5ca910e4fbe12b9126315a2939111f12805a23e84d7f96c0d841597d601f4c977e98c95ee2c434210b2e5c4b3  0003_asoc_codecs_aw88166_add_tdm_support.patch
+dab6523da2537bf2ce4138b7471174dc15446caf0f8a7d37fd58a60ed33ef1f5cfd4a3969637976f5b584e9dfab108201466156b147bb4ad5ab4308b5ee87da2  0004_asoc_codecs_aw88166_reduce_log_spam.patch
+0ab52c9c8afbc588ebb4de853a3191300c01ad63eb56d52ad47a23f7a6fe00b2a8cf6798747eb9a2035cc0df3d612f186ef17b2e78f88507952d8119b5570840  0005_asoc_codecs_aw88166_remove_fade_in_out_on_start_stop.patch
+1a689aa2dd920a9e3a485653e92b547d4f6799fb659f8c9456e69fee000a2811e97a7474c0023e708bdb7d67274745fd542b1316dcf786117d6655ddaeef00fb  0006_asoc_codecs_aw88166_remove_async_start.patch
+85c5a5ff1db2ddbc3e13966b774ae23d8f2605be3155303b7c75d8a8245b926dbcb554b8fb54d80b72b9bd08ba7b27f5e9f2c458b75e57c84fee9102b5d4fc81  0007_asoc_codecs_aw88166_make_volume_control_usable.patch
+b2803fecd63d0c2d4ed21272ad9acb263f1003f1d554f4c99eb912108b30fed132e27a609d3ed7e12aa0374844c853cb91f6901bf21f402c72f14a32a65cd63d  disable-fan-on-boot.patch
+"

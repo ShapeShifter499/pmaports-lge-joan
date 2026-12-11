@@ -1,0 +1,4 @@
+/usr/bin/make-dynpart-mappings
+/usr/bin/mount
+/usr/bin/msm-firmware-loader.sh
+/usr/bin/qbootctl

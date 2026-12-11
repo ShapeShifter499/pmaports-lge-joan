@@ -2,19 +2,21 @@
 # Co-Maintainer: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
 maintainer="Sandelinos <postmarketos@sandelinos.me>"
 pkgname=postmarketos-ui-retroarch
-pkgver=2
+pkgver=4
 pkgrel=0
 pkgdesc="RetroArch in KMS mode"
 url="https://www.retroarch.com"
-arch="noarch"
+# riscv64: gamescope
+# armv7, loongarch64, ppc64le: mkrundir
+arch="noarch !riscv64 !armv7 !loongarch64 !ppc64le"
 license="GPL-3.0-or-later"
 depends="
 	autologin
-	elogind
-	polkit-elogind
+	gamescope
 	retroarch
+	seatd
 	"
-depends_openrc="elogind-openrc"
+depends_openrc="mkrundir"
 install="postmarketos-ui-retroarch-openrc.post-install postmarketos-ui-retroarch-openrc.post-upgrade"
 subpackages="$pkgname-openrc"
 source="
@@ -22,6 +24,7 @@ source="
 	postmarketos-ui-retroarch.sh
 	"
 options="!check pmb:drm pmb:default-openrc pmb:support-openrc pmb:support-systemd"
+_pmb_groups="seat"
 
 package() {
 	install -Dm755 retroarch.initd "$pkgdir/etc/init.d/retroarch"
@@ -29,6 +32,6 @@ package() {
 }
 
 sha512sums="
-07b2177325734bdb8358265c48f6849ba39e9801b2b1a871d7242259f4d456ff974eed126a6e5775bca87bf5286422db0afd4a2fa0b96a170f18682edd60a0cd  retroarch.initd
-317299beaf517274f5027c59c4903301abfa531043184dab8824d74cab22c4e2cd573b56492195caf9f151f6ad41da1dd3a4a561d986d8e8034b7e459c859983  postmarketos-ui-retroarch.sh
+313a4d4c8c9a1c11a089504a0075cd51ca7d05f70082a3eccda14c890e60901d7602693c4eba5bbfdfe9516b7d2ca43e639a5a070001767804062bd8a8d8fcf3  retroarch.initd
+889f9f866395a7c6456978e181b51fbeb08b85e5cf05f4a7dc89f3e412ee2cf8a5ddb922b6ff99a4ce98d22fb875622ec5ccd8152ba6804dd7cb2a1c4d081c3b  postmarketos-ui-retroarch.sh
 "

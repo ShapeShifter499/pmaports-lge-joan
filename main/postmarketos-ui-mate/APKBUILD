@@ -1,7 +1,7 @@
 # Reference: https://postmarketos.org/uipkg
 maintainer="Jakko <jahau@rocketmail.com>"
 pkgname=postmarketos-ui-mate
-pkgver=11
+pkgver=13
 pkgrel=0
 pkgdesc="(X11) MATE Desktop Environment, fork of GNOME2 (stylus recommended)"
 url="http://mate-desktop.org/"
@@ -34,6 +34,11 @@ _pmb_recommends="
 	mate-tweak
 	network-manager-applet
 	"
+replaces="mate-power-manager" # for polkit policy file pointing to /usr/bin, see #4919
+install="
+	$pkgname-openrc.post-install
+	$pkgname-openrc.post-upgrade
+	"
 subpackages="$pkgname-openrc"
 source="
 	10_caja-single-click.gschema.override
@@ -51,6 +56,7 @@ source="
 	gtk.css
 	mate-terminal-maximized.desktop
 	onboard-autostart.desktop
+	org.mate.power.policy
 	pmOS-panel.layout
 	"
 options="!check pmb:default-systemd pmb:support-systemd pmb:support-openrc"
@@ -83,11 +89,13 @@ package() {
 
 	install -Dm644 -t "$pkgdir"/usr/share/mate-panel/layouts \
 		"$srcdir"/pmOS-panel.layout
+
+	install -Dm644 -t "$pkgdir"/usr/share/polkit-1/actions \
+		"$srcdir"/org.mate.power.policy
 }
 
 openrc() {
 	install_if="$pkgname=$pkgver-r$pkgrel openrc"
-	install="$subpkgname.post-install $subpkgname.post-upgrade"
 	depends="
 		bluez-openrc
 		elogind-openrc
@@ -106,7 +114,7 @@ f2195bb331959b99f25f6328446f7644edbfa7d24758bb2bc48a627ce9aa0f768e8bd0478be9ba05
 c2ddff42da4880fbf8c4b0a1dc6fb4698af90f4fc44796e893f79e1ffeaffe3425898785a896e903a1289cefcebfd38a55919d0efc3cff9ddf4fa0ea82462f76  10_mate-panel-workspace-switcher.gschema.override
 edef87a2b88a09d023dd51e8b32e2fc1cc9f5bec4a00b88b4f2adfb844ae2dc72747ef8891fc8a08652ae563fb1b914fba214c28a93e77de76b489a5fb50a96c  10_mate-terminal-colors.gschema.override
 4e91b44aad0b9d290b0c76bfa1fd1eabc6aa3b06a4e96068cc67c54de75bb3ba495b0fe46db58eb304f2fc63eea4d26d2618ca191f66f1dde98efe5a418bd1b6  10_mate-window-buttons.gschema.override
-114d77e6e7c11fc87244fc7c179244274c8f8711f111fcb1b9774ef6b226bd2bea01f85395da130f53670a870cfe571babd7f1c233ba85e1ef5a056ab65bd0b7  10_onboard.gschema.override
+155b054f726dd3ab533616a7467c54c6d351ecb194cf59f850d66a86cd9abc6011310e181fee0c407110cf28ba112f51ac4d6a42d87421b837729bffde9a6968  10_onboard.gschema.override
 fe6a37a1e22fbf29a8b6de3b3e137bc19becd6d80d391ad1a0c7908cb996dd9982c88ef55b84fd258a81263e37d47df5a81566ce7c337886ae4c0d7a83d640aa  10_screensaver.gschema.override
 7ce4ee56bbff8052ceb14f52e010ae48290589f45dfd0afbb240bf95abac1bd02e7a75a22776f90a1c96b59286ec4d8b6cbe18881550f4488b589cbf2b12bfc8  10_slick-greeter.gschema.override
 b193747a250aa125630d47960dfa2114dff3a2e1565b72cf6bda33d2a19b13490461480afec08d4a76a1f05e289fe075bfd27da7c57aa57844951abce57e9251  10_system-background.gschema.override
@@ -114,5 +122,6 @@ c11a66b639570ecad51b97c127898afc3f123e2de95ea2a788abc51a45c23c82dbf1022224c15a88
 4532cf5c4cb687947c922d75cc942f26d4a695762a6b90cf53fddab84f2185799b7ee04c95b5e2263655e68a9a111967d92062ef5eb99b4122068c8585cf43a1  gtk.css
 adff2ad4dbd82debd3be32e521c8d70f8ea7a05c4942f1f72b28146149f93fcda7c0569d4be80b61fb3a46aa3d3312629c06f0ae112515efb8e735b19d9a1d53  mate-terminal-maximized.desktop
 d598b806bf749e0fedfdaeb51aa035b3877fedf4adc123ce2e50aef20f3cc6727b520a379aa26e88f9a2fe0f1fb96c4682895bb49c6a9cf4b5a5fd963ea93747  onboard-autostart.desktop
+8e8d196f08e1ee9ac8f6b52dcbaf972b952bc3e205a8debf07012c4fbb0f185e286f5fa37a375e96cb18258497b8b0a0847c1b452f5b46a2f100a38ddf621621  org.mate.power.policy
 eb6269566be4114be04fb27ced5c3233b361478f3e63a777deb109723658876b41644bf39446dc40c062e0e618c33baff627f7066f699d0a3d6c811a4466c84b  pmOS-panel.layout
 "

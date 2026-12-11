@@ -1,7 +1,7 @@
-# Co-Maintainer: Achill Gilgenast <achill@achill.org>
-maintainer="Aelin <aelin@postmarketos.org>"
+# Co-Maintainer: Achill Gilgenast (@achill) <achill@achill.org>
+maintainer="Aelin (@Aelin) <aelin@nura.eco>"
 pkgname=linux-postmarketos-mainline
-pkgver=7.2
+pkgver=7.4_rc6
 pkgrel=0
 _rel=${pkgver#*_p}
 _kver=${pkgver%_p*}
@@ -20,9 +20,7 @@ options="
 	pmb:cross-native
 	pmb:generic-kernel
 	pmb:kconfigcheck-community
-	pmb:kconfigcheck-immutable
 	pmb:kconfigcheck-lockdown
-	pmb:kconfigcheck-rust
 	pmb:kconfigcheck-selinux
 	pmb:kconfigcheck-uefi
 	pmb:kconfigcheck-virt
@@ -60,7 +58,7 @@ makedepends="
 # happy if someone else did:
 # https://lore.kernel.org/linuxppc-dev/aXs8sgAcci9FKKpx@luna/
 source="
-	$pkgname-$pkgver.tar.gz::https://git.kernel.org/torvalds/t/linux-${pkgver/_/-}.tar.gz
+	$pkgname-$pkgver.tar.gz::https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-${pkgver/_/-}.tar.gz
 
 	0001-WIP-arch-powerpc-boot-Support-LLVM-1-in-wrapper-scri.patch
 	0002-WIP-arch-powerpc-boot-Add-z-norelro.patch
@@ -70,7 +68,6 @@ source="
 	config-mainline.loongarch64
 	config-mainline.ppc64le
 	config-mainline.riscv64
-	config-mainline.x86
 	config-mainline.x86_64
 "
 builddir="$srcdir/linux-${pkgver/_/-}"
@@ -119,14 +116,13 @@ package() {
 }
 
 sha512sums="
-52d5aa7f94f6aa6141debf4ceb4fc7a2e75505a7cd38b8854e501be83c2b57863020f463f2fdb2fc93667e6cfe13274d077e5207a611e4797bd9404ee0e64c58  linux-postmarketos-mainline-7.2.tar.gz
+181dd5b622c2a78f13d18cd870281538c60b8ad1fa5705230cadf2a01c567ee69e0651ab80cef1e128598752557e07f4513b02b70bd1c54f48a9a66f50a8784d  linux-postmarketos-mainline-7.4_rc6.tar.gz
 1f11df2480e9f691573283597160b4c806e492cdca4825f3acb3afb70bde43abfab487bcde1f5553b431a702a0039479d041b0ce7859970e706b5a51d2ad8fb0  0001-WIP-arch-powerpc-boot-Support-LLVM-1-in-wrapper-scri.patch
 302c20c85559fc9b3b2420ed25be1bfbb76c87f2a470e4141c32e9542cf1f5c6b3b5a7847231a3eaa0f6bc0e5942d0c1599e807175dcf5e63469704c3d6adde3  0002-WIP-arch-powerpc-boot-Add-z-norelro.patch
-f9ae52489f6b9e6fef64952943cd09732a5bef90a0e8765db03c256483028368687d6d5a1d80dd813a513e7e80d91f8b47f49b91cff67266b76f1d6275a7fea0  config-mainline.aarch64
-88650b838e74f8ee3d0e6b54646ed617c3daa7146cae41aafd760a5481b83d7f19a64d914c229f6ca8b52cd1b1a9fce0139c17b2db08287769e4229d3861e178  config-mainline.armv7
-d64b85970e6e447d6934806c02634aecf0d7759ecfe88b69c74a065e662e49a620010b924adc7be38997d5d4f7722bef3bb3574ab66c4cd85b95b1468ba3acd4  config-mainline.loongarch64
-51eb802321f13d4cf7a96c26d6a6602c44396f3b24ee82dfdd11029ec4609527b2692248026e83295c2ec4fd242d67a47abc93ad31578ba172e94f8606d6948f  config-mainline.ppc64le
-c475314dfa6d050fc6bf21369ba9fdf35a48ff40c225d7525bcb2b1b2409a825bd73fddb5fb92122bd7fbd675efd3f2d442033aecaec0829b58ed0ba61f9ec0a  config-mainline.riscv64
-04be62991aa58f3e7a449c3a7b14c9b813c0a8d6efeafa86a0fd7d6233286f90682bd3e9282cd1756939c91eef951d919eba03289bcd04199b8460baf066c98a  config-mainline.x86
-83e1879eb9f9bab959ab4d0abc7e3dda8c1e0057483eb809f8a6eb11d178ec8612a773be5a6efaa42b17d4489e743ba9be62eba57cfa8a5cb517d58d65ea5170  config-mainline.x86_64
+eca6b92d3b927b10cc282e30bd921d388e9c7a5e78eb27dbd8fb222b3ba3ee535e85bcde25ec0272112b24a5f7108b39af2ca2ff085880660b0e0550c23b24b7  config-mainline.aarch64
+9f67e51586fca39375c851f9e9226e61ad7f44dcfbf9f6cca2b14b49fc87036accee5ffc1d2e8ed86179748054d1ccee09c3a2c9725f6af1a46a724c3f1d134e  config-mainline.armv7
+f556970ba8daffec9008c6f6efad506d6ec117e94daf66c729afd89faa39a7690d55554b599a97947a2aa330790a4ed1831df3373981c3fac2d8541c2a5e1368  config-mainline.loongarch64
+7a075910834c343060acaf645932f012126f033cc05497b87f293177c4d60f81995d7143e46ef1ddefd003b21f62b6b990d5ba24d575dad0f3118f24cfc27500  config-mainline.ppc64le
+4f6155958296cb61755fb178721cad8f38a9bc3d55997fea8e2ef47b113ffd2d5cb8854c9fda59a896b0efd6f4e8fb1ffa39c01a8403bb66af034d3fc4a2c5ff  config-mainline.riscv64
+5e6a25c72c2c300fc44998dafd547eb826eb06f828da21c9107e4cd35e57330f3af4e94a9762a7dfa54476e2eebca21e41286f47756df3ced899bb2ed592a1ac  config-mainline.x86_64
 "

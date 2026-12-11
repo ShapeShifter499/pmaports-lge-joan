@@ -3,7 +3,7 @@
 maintainer="Ingo Reitz <9l@9lo.re>"
 pkgname=device-google-cherry
 pkgdesc="Google Cherry Chromebooks"
-pkgver=9
+pkgver=10
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -13,7 +13,7 @@ depends="
 	alsa-ucm-conf
 	depthcharge-tools
 	linux-firmware-mediatek
-	linux-postmarketos-mediatek-mt81
+	linux-nura-mediatek-mt81
 	postmarketos-base
 	postmarketos-cros-common
 	soc-mediatek-mt8183

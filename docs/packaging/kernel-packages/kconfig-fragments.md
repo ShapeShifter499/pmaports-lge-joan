@@ -2,11 +2,11 @@
 
 Fragment-based configuration makes it easy to keep kernel packages up to date with distro requirements. When new requirements are added to kconfigcheck.toml, maintainers quickly and easily incorporate them into their kernel packages. Maintainers can also add package-specific requirements via custom fragments.
 
-The kernel's build system will silently drop config if dependencies are unmet, which can be difficult to notice and debug. To counter this, the fragment sytem validates that all specified config from fragments is actually present in the final generated configuration.
+The kernel's build system will silently drop config if dependencies are unmet, which can be difficult to notice and debug. To counter this, the fragment system validates that all specified config from fragments is actually present in the final generated configuration.
 
 ## Overview
 
-Fragment-based kernel packages in postmarketOS generate their final configuration using `pmbootstrap kconfig generate`, which pulls kernel configuration from multiple sources:
+Fragment-based kernel packages in Nura generate their final configuration using `pmbootstrap kconfig generate`, which pulls kernel configuration from multiple sources:
 
 1. **defconfig**: base configuration from the kernel source tree
 2. **kconfigcheck.toml**: distro-wide requirements, selected via `pmb:kconfigcheck-*` options in the APKBUILD

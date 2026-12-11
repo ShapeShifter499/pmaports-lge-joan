@@ -1,8 +1,7 @@
-# Co-Maintainer: Aelin <aelin@postmarketos.org>
-maintainer="Casey Connolly <kcxt@postmarketos.org>"
+maintainer="Aelin <aelin@postmarketos.org>"
 pkgname=soc-qcom
 pkgdesc="Common package for Qualcomm devices"
-pkgver=11
+pkgver=16
 pkgrel=0
 url="https://postmarketos.org"
 license="BSD-3-Clause"
@@ -16,7 +15,17 @@ depends="
 replaces="
 	soc-qcom-sdm845
 	soc-qcom-sdm845-nonfree-firmware
-	"
+"
+install="
+	$pkgname-modem-openrc.post-install
+	$pkgname-modem-openrc.post-upgrade
+	$pkgname-openrc.post-install
+	$pkgname-openrc.post-upgrade
+	$pkgname-pulseaudio-openrc.post-install
+	$pkgname-pulseaudio-openrc.post-upgrade
+	$pkgname-qbootctl-openrc.post-install
+	$pkgname-qbootctl-openrc.post-upgrade
+"
 subpackages="
 	$pkgname-gstreamer-openrc:gstreamer_openrc
 	$pkgname-gstreamer-systemd:gstreamer_systemd
@@ -99,7 +108,6 @@ modem_openrc() {
 	install_if="$pkgname-modem=$pkgver-r$pkgrel openrc"
 	depends="q6voiced-openrc openrc"
 	replaces="soc-qcom-sdm845-modem-openrc device-google-sargo-openrc"
-	install="$subpkgname.post-install $subpkgname.post-upgrade"
 
 	install -Dm755 "$srcdir"/modem-gnss.initd \
 		"$subpkgdir"/etc/init.d/modem-gnss
@@ -111,7 +119,6 @@ openrc() {
 		openrc
 		tqftpserv-openrc
 	"
-	install="$subpkgname.post-install $subpkgname.post-upgrade"
 
 	mkdir "$subpkgdir"
 }
@@ -125,8 +132,7 @@ qbootctl() {
 
 qbootctl_openrc() {
 	install_if="$pkgname-qbootctl=$pkgver-r$pkgrel openrc"
-	install="$subpkgname.post-install $subpkgname.post-upgrade"
-	depends="openrc"
+	depends="openrc qbootctl-openrc"
 
 	mkdir "$subpkgdir"
 }
@@ -144,12 +150,11 @@ pulseaudio() {
 
 	# Call Audio idle suspend workaround code
 	install -Dm755 "$srcdir"/call_audio_idle_suspend_workaround.sh \
-		"$subpkgdir"/usr/sbin/call_audio_idle_suspend_workaround
+		"$subpkgdir"/usr/bin/call_audio_idle_suspend_workaround
 }
 
 pulseaudio_openrc() {
 	install_if="$pkgname-pulseaudio=$pkgver-r$pkgrel openrc"
-	install="$subpkgname.post-install $subpkgname.post-upgrade"
 	replaces="soc-qcom-sdm845-pulseaudio-openrc"
 	depends="openrc"
 
@@ -173,8 +178,8 @@ sha512sums="
 28c14f47eaedec577d152001c51753537c98f267ac4a0acf78a304efebe5f6a1b4dc6d501497da9a0a925806a1d9c80b25e001cf9b1eb21efa22cd6a41ff753b  51-qcom.conf
 72e8ed55499976574fa09e6c3b79c0e046c786932179cfd30788a80037906a45861f09f6663fa1bc15a4571be97b3a40ee3631988bffd1c9ee9f360358b6486a  UPower.conf
 6fb4c0bd8b7ed534d855a6732ccff783960e3cfa0e0cc7effcbb93afa00798dec15361a37a3200081bc114c8d266b7a0851cc4e819ad36eabdb47a50c72620d9  call_audio_idle_suspend_workaround.confd
-5a58475b6e2ee1d655f3f23d8dc19e1cb2f32f1dfff3b9a9337d9c5baad1ec24bfaec0fb9cc03f00e5a291bee27c6b8bffbc65157e2bee5d65ef6d1adcb0910b  call_audio_idle_suspend_workaround.initd
-6f08583574782c01d826ee6b67dd0ceca7b700559efa49042c4b9f182fcd7a4f390c8b011d8ede1820f0ac151eaee24e31a8bac127e2aaf9a6fd605eb17fbea9  call-audio-idle-suspend-workaround.service
+4355c0d68c3ae7fb684cef91ebe26f517b19f7e0feb25522bcc9711b6ccd56559c01bdc2ba8d8a9e6b7d08528dfe751b7f2f336577b5557adbc7949cfe09337a  call_audio_idle_suspend_workaround.initd
+46128b81e0b1f078365102ba750a60da64e7ff5db3dd90170c33db9391162f160e0f8aaf77644fac2caccfa1173d5ccf142d75498d6ea361a9bf117da49c48e0  call-audio-idle-suspend-workaround.service
 6da0a9209f114354aa2aa1185ec3896a8e0bb1bfce0dc3fc4c0de339cf1389feaa2d724e733c251ff032a5e86d37d9549e94f8f7c7a5accfedbd8a4d6316bbfd  call_audio_idle_suspend_workaround.sh
 f86ebf68bb7e41b531e5cd8fc3e54d8fafad314fb80950277e41004303b3bf75b2ae96f0228bdf4ed67645aee8ceaf247140b4843c66365259d2908b8991b877  gstreamer.conf
 471583b91bc35608cb75d0b3ceb88fa793a4e763ea228703c50ffb1b45c0e9054646c46f710164ec3ef65a882a204fd59546f3a0ebb94b8d6c6f08c4043bcfd3  gstreamer.sh

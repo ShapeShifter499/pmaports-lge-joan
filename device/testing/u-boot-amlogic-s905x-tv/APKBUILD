@@ -13,7 +13,7 @@ depends="soc-amlogic-aarch64-boot"
 makedepends="$depends_dev bc dtc python3-dev swig bison flex openssl-dev
 	py3-setuptools linux-headers u-boot-tools"
 source="
-	https://ftp.denx.de/pub/u-boot/u-boot-${pkgver//_/-}.tar.bz2
+	https://git.u-boot-project.org/u-boot/u-boot/-/releases/v$pkgver/downloads/u-boot-$pkgver.tar.bz2
 	0001-p201_defconfig-v2020.07.patch
 	gcc-12-u-boot-2020-fix-read-only-segment-has-dynamic-relocations-error.patch
 "

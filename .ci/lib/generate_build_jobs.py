@@ -16,9 +16,9 @@ import pmb.helpers.logging
 import pmb.helpers.package
 import pmb.parse
 from jinja2 import Template
+from pmb.core.apk_package import Apkbuild
 from pmb.core.arch import Arch
 from pmb.parse.deviceinfo import Deviceinfo
-from pmb.types import Apkbuild
 
 
 class Device:
@@ -75,11 +75,8 @@ class Device:
 
     @cached_property
     def package_dependencies(self) -> set[str]:
-        # HACK: Work around a bug in depends_recurse which prevents listing all the dependencies
-        # Bug: https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/issues/2623
-        return {"postmarketos-initramfs"}
-        # return pmb.helpers.package.depends_recurse(pkgname=self.pkgname,
-        #                                            arch=self.arch)
+        return pmb.helpers.package.depends_recurse(pkgname=self.pkgname,
+                                                   arch=self.arch)
 
     @cached_property
     def dependencies(self) -> set[str]:
@@ -116,7 +113,7 @@ class Device:
 
     @classmethod
     def supported_devices(cls) -> dict[Path, Self]:
-        # NOTE: Not sure I like relying on pmboostrap just to avoid listing
+        # NOTE: Not sure I like relying on pmbootstrap just to avoid listing
         # devices ourselves, but since we need it to parse the APKBUILD, then
         # let's avoid duplicating the logic?
         supported_devices = {}
@@ -138,13 +135,7 @@ class Device:
 
 class ArchTagSet(set):
     def update(self, iterable):
-        supported_arches = Arch.supported_binary()
-        # This ignores things like !armv7, that could be a follow-up optimization
-        if "noarch" in iterable or "all" in iterable:
-            iterable = [arch for arch in supported_arches]
-        super().update(
-            [Arch(arch) for arch in iterable if Arch(arch) in supported_arches]
-        )
+        super().update(Arch.from_arch_field(iterable).intersection(Arch.supported_binary()))
 
 
 if __name__ == "__main__":
@@ -196,6 +187,10 @@ if __name__ == "__main__":
             if apkbuild["pkgname"] in device.dependencies:
                 devices_under_test.add(device)
 
+        # Test all devices when the test package itself is modified
+        if apkbuild["pkgname"] == "postmarketos-test":
+            devices_under_test.update(supported_devices.values())
+
     if common.commit_message_has_string("[ci:skip-build]"):
         print("User requested skipping build, skipping build")
         archs = ArchTagSet()
@@ -218,7 +213,6 @@ if __name__ == "__main__":
             packages_modified=packages_modified,
             archtag={
                 Arch.x86_64: "x86_64",
-                Arch.x86: "x86",
                 Arch.aarch64: "aarch64",
                 Arch.armv7: "armv7",
                 Arch.riscv64: "qemu",

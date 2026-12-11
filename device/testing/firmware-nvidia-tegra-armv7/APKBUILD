@@ -1,6 +1,6 @@
 # Co-Maintainer: Maxim Schwalm <maxim.schwalm@gmail.com>
 # Co-Maintainer: Svyatoslav Ryhel <clamor95@gmail.com>
-maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=firmware-nvidia-tegra-armv7
 pkgver=6
 pkgrel=1

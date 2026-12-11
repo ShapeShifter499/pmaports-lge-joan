@@ -1,16 +1,16 @@
-# Reference: <https://postmarketos.org/devicepkg>
-maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
+# Reference: <https://nura.eco/devicepkg>
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=device-dell-ariel
 pkgdesc="Device package for the Dell Wyse 3020 thin-client"
-pkgver=1
+pkgver=2
 pkgrel=0
-url="https://postmarketos.org"
+url="https://nura.eco"
 license="MIT"
 arch="armv7"
 options="!check !archcheck"
-# todo: # switch back to pmOS-mainline kernel once that is merged and dell-ariel.dts has been upstreamed
+# todo: # switch back to nura-mainline kernel once that is merged and dell-ariel.dts has been upstreamed
 depends="
-	linux-postmarketos-marvell
+	linux-nura-marvell
 	postmarketos-base
 	u-boot-tools
 "
@@ -31,7 +31,7 @@ package() {
 }
 
 sha512sums="
-52bac2542b084fed1e35fe8305e4dd6df12771ad559ee374e25ff6d2b3fc4cb89b3efdf6bde3cc90d06c9019479b2d72de1cc636b71236b98e5db8639994decf  deviceinfo
+04dccf157803a47a62c575166efaf9d860235d692b2ed7c3619c9a6e5c1f13f46970dbdb6a58c959426f244d57c945478e3b9c357ae66e7be9263ed5ab5ef015  deviceinfo
 9a3a57169361cdfbf5c629a4fa543d70b684084ab67b25c85af06a73af585f0fb6dfd260b14cb8fd20e4de3b1204fdc2cbaf0925cdf089ab141a2223e5275d13  modules-initfs
 3c9ad67819ab66b47408d1e8dbb2b0c30b7f5ae99c7da1f80bb928db819ac60d6dbbcfc4a3e606e2c0a37a5db7a8c078f2b3512fac1a0ea7995f9346baee7e32  wloader.cfg
 "

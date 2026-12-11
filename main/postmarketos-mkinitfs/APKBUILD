@@ -1,8 +1,9 @@
+# Co-Maintainer: Aster Boese <asterboese@mailbox.org>
 # Co-Maintainer: Clayton Craft <clayton@craftyguy.net>
 maintainer="Oliver Smith <ollieparanoid@postmarketos.org>"
 pkgname=postmarketos-mkinitfs
-pkgver=2.11.1
-pkgrel=0
+pkgver=2.12.2
+pkgrel=1
 pkgdesc="Tool to generate initramfs images for postmarketOS"
 url="https://gitlab.postmarketos.org/postmarketOS/postmarketos-mkinitfs"
 depends="
@@ -13,14 +14,14 @@ options="pmb:cross-native2"
 replaces="mkinitfs"
 
 triggers="$pkgname.trigger=\
-/lib/firmware/*:\
+/usr/libexec/pmos-tests-initramfs:\
+/usr/lib/firmware/*:\
 /usr/lib/systemd/boot:\
 /usr/lib/udev:\
-/usr/libexec/pmos-tests-initramfs:\
 /usr/share/deviceinfo:\
 /usr/share/kernel/*:\
-/usr/share/mkinitfs-triggers:\
 /usr/share/mkinitfs/*:\
+/usr/share/mkinitfs-triggers:\
 /usr/share/plymouth:\
 "
 
@@ -66,7 +67,7 @@ build() {
 }
 
 package() {
-	make PREFIX=/usr DESTDIR="$pkgdir" install
+	make PREFIX=/usr BINDIR=/usr/bin DESTDIR="$pkgdir" install
 }
 
 check() {
@@ -74,6 +75,6 @@ check() {
 }
 
 sha512sums="
-a57360095b71e5e215606ade0174ee30f13a7df9190de55f42b96c44b0f08069fa33d2f64767fa859282e8e05c11f1bd571625a231f27ee7b85d3089c85db1fe  postmarketos-mkinitfs-2.11.1.tar.gz
-f0b82ceef43f8f5a706e9a2cdc17be4a553cb043c1ee35fa49799b4d0ed85f4c2f4d80af31519c10d1ec4273546622ba5daedf989c38d5a11dc49c09c033afc1  mkinitfs-vendor-2.11.1.tar.gz
+375a85cb0e4817a71acc4f79b5caf88b453a49550c927e7245bec25359daa2fa25bf0dd1a4f64130f564fedb7f3b7f320030b3e02b8ee00ece87f02e91840573  postmarketos-mkinitfs-2.12.2.tar.gz
+1e85de2accea5274b5edfcc85ae442016b83e178cc03a444b518b4558f2d43c02243f119149e9cc4711d6ba997378e793ae679e2fb0be23d9144e00cd6ccbcfb  mkinitfs-vendor-2.12.2.tar.gz
 "

@@ -1,7 +1,7 @@
 # Forked from Alpine to add systemd!
 maintainer="grorp <grorp@posteo.de>"
 pkgname=gnome-remote-desktop
-_pkgver=50.2
+_pkgver=51.1
 pkgver=9999$_pkgver
 pkgrel=0
 pkgdesc="GNOME Remote Desktop - remote desktop server"
@@ -77,5 +77,5 @@ package() {
 }
 
 sha512sums="
-75c875884b81344e80419bbd118a0a4f1eb4571201381839ed573c84865e9f521c9a17414e993466188afa9c28426e46c4dca00f3857bcad017dcada6150e517  gnome-remote-desktop-50.2.tar.xz
+503e7fce5181915a9aaede8161906b70b4eda374442488ab2ee8ec8136008b3a6547898a62b1c2d536ba324bf04feb1786db06be55c47c164c95332a7136ace1  gnome-remote-desktop-51.1.tar.xz
 "

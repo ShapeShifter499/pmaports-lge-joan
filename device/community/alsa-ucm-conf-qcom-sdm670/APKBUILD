@@ -1,13 +1,13 @@
 maintainer="Richard Acayan <mailingradian@gmail.com>"
 pkgname=alsa-ucm-conf-qcom-sdm670
-pkgver=1.2.9_git20260610
-pkgrel=1
+pkgver=1.2.9_git20261201
+pkgrel=0
 pkgdesc="ALSA UCM configuration for SDM670 devices"
 url="https://gitlab.com/sdm670-mainline/alsa-ucm-conf"
 arch="aarch64"
 license="BSD-3-Clause"
 provides="alsa-ucm-conf=0.${pkgver%_*}-r$pkgrel" # versioned provides need to be below default version
-_commit="1e39c9fce12cb521bb53a6422532822b2e4faa10"
+_commit="1bc42b6e878b4ad807fa60f3a5da13d4801f6346"
 source="https://gitlab.com/sdm670-mainline/alsa-ucm-conf/-/archive/$_commit/alsa-ucm-conf-$_commit.tar.gz"
 options="!check"
 
@@ -18,5 +18,5 @@ package() {
 }
 
 sha512sums="
-a1362468f58bed88b5e82e5f13053451e8887e8d2eace1a3d1d5db0d7f0fbdf57925a6902cf705e350397c0cd8d5c6b214afffb510962bc9e3f624ac14119b56  alsa-ucm-conf-1e39c9fce12cb521bb53a6422532822b2e4faa10.tar.gz
+3201d7aa211cbe089212ab88f7b5118f5635bb3859ae07d934a3cb7b530712b57ceb7845118bd85adfce7cae9b056ab5b804c58a9d0ad31d2f8652828271bb30  alsa-ucm-conf-1bc42b6e878b4ad807fa60f3a5da13d4801f6346.tar.gz
 "

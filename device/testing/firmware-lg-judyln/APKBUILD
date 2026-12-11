@@ -1,33 +1,43 @@
 maintainer="Paul Sajna <sajattack@postmarketos.org>"
 pkgname=firmware-lg-judyln
-pkgver=3
+pkgver=5
 pkgrel=0
-_commit="acaf7bb99ba2f14318d2fcd08db5f58590b89c75"
+_commit="a16f834947d50c28a73d4939288b5f12d9ae3b93"
 pkgdesc="Firmware for LG G7 ThinQ"
 url="https://gitlab.com/sajattack/firmware-lg-judyln"
 arch="aarch64"
-depends="linux-firmware-ath10k firmware-qcom-adreno-a630"
+depends="firmware-qcom-adreno-a630"
 license="proprietary"
 source="$pkgname.tar.gz::$url/-/archive/$_commit/$pkgname-$_commit.tar.gz
 	firmware.files
 	firmware-initramfs.files
+	sensor_paths.txt
 	"
 options="!strip !check !archcheck !tracedeps textrels pmb:cross-native"
 builddir="$srcdir/$pkgname-$_commit"
 
 package() {
-	local _i _u
+	local _i
+
+	# regular firmware
 	while IFS="" read -r _i || [ -n "$_i" ]; do
-		_u="${_i/usr\/lib/lib}"
-		install -Dm644 "$builddir"/"$_u" "$pkgdir"/"$_i"
+		install -Dm644 "$builddir"/"$_i" "$pkgdir"/"$_i"
 	done < "$srcdir"/firmware.files
 
+	# initramfs firmware
 	install -Dm644 "$srcdir"/firmware-initramfs.files \
 		"$pkgdir"/usr/share/mkinitfs/files/"$pkgname".files
+
+	# sensor firmware
+	while IFS="" read -r _i || [ -n "$_i" ]; do
+		install -Dm644 "$builddir"/"$_i" "$pkgdir"/"$_i"
+	done < "$srcdir/sensor_paths.txt"
+	install -dm644 "$pkgdir"/usr/share/qcom/sdm845/LG/judyln/socinfo
 }
 
 sha512sums="
-ba21f2970ca7a4529cf57fbb6e190db8d4bbbc9ac9f4404c499bcd41dc9380c08069436a1a2a60f53116581cfe14e1d810d7e985e1a902f325d16c709a67b2c7  firmware-lg-judyln.tar.gz
-fc087dd39ed3ee8ea04a7cf0050670e99223a762a6082d9c0b626b3cf8440eceda2f8345ec72c1e9c036a18248db26206f9ddf8c9ca80e45f36e238e2c2b8b49  firmware.files
-6ee9cdec5e00f46900de7add65d624942292bb1fb8486739922ef897ee8a45f166316476a44b592370170a7a93fdc8ff6df550bb4c17b476d5baca14114044a2  firmware-initramfs.files
+ba3949c0909fcd1a517f93948248b5687fe63074db50fa5c1a857a1197a535c94df22763b511d03b10e91ef554edb7bf29fd7e0dd58f18a624d2c12a370fe7c1  firmware-lg-judyln.tar.gz
+7bc599903e01d3e8e799f8e94066afa2760e22a15ef916ad4ae20ad074c7fa2549838aa3422fe3ee5aebb89702d1bc8ce25a5e0e74c924e4b4c1fff7c1fb4db0  firmware.files
+37677b4be33ab79be39e04ea1effaed656bd329c3eeedbf0e7f7616203c5360ed87ff0839b6fdd7c5157a0bf9ab1bc7aed86bfee8a22c1c365cf2782a2ddb139  firmware-initramfs.files
+77077701c62f180e5ecd4d6f93e698af1dfe11cb4d67464f4b6f68c62a6c4266d5dca40ada62b9c463166c938c26b24fcb3057d9f0581ec45a803f85f302d67e  sensor_paths.txt
 "

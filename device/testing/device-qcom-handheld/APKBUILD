@@ -1,0 +1,75 @@
+# Reference: <https://postmarketos.org/devicepkg>
+maintainer="Anton Bambura <jenneron@protonmail.com>"
+pkgname=device-qcom-handheld
+pkgver=6
+pkgrel=0
+pkgdesc="Generic device package for various Qualcomm based handheld devices"
+url="https://postmarketos.org"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="
+	alsa-ucm-conf-qcom-handheld
+	firmware-ayn-audioreach-topology
+	firmware-qcom-wcn7860
+	hexagonrpcd
+	inputplumber
+	linux-firmware-ath10k
+	linux-firmware-ath11k
+	linux-firmware-ath12k
+	linux-firmware-qca
+	linux-firmware-qcom>=7.4_rc3_git20261123
+	linux-qcom-handheld
+	make-dynpart-mappings
+	msm-firmware-loader
+	msm-firmware-loader-hexagonrpcd
+	postmarketos-base
+	rmtfs
+	soc-qcom
+	soc-qcom-qbootctl
+	systemd-boot
+	unl0kr-fbforcerefresh
+"
+makedepends="devicepkg-dev"
+subpackages="$pkgname-systemd $pkgname-udev"
+source="
+	50-fastrpc.hwdb
+	80-device-qcom-handheld.preset
+	81-libssc.rules
+	deviceinfo
+	kernel-cmdline.conf
+	hexagonrpcd-adsp-secure-sensorspd.service
+	modules-initfs
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+
+	# inputplumber
+	install -Dm644 "$srcdir"/80-device-qcom-handheld.preset \
+		-t "$pkgdir"/usr/lib/systemd/system-preset
+
+	# some of these devices use /dev/fastrpc-adsp-secure instead of /dev/fastrpc-adsp
+	install -Dm644 "$srcdir"/hexagonrpcd-adsp-secure-sensorspd.service \
+		-t "$pkgdir"/usr/lib/systemd/system
+
+	# mount matrix
+	install -Dm644 50-fastrpc.hwdb \
+		-t "$pkgdir"/usr/lib/udev/hwdb.d
+	install -Dm644 81-libssc.rules \
+		-t "$pkgdir"/usr/lib/udev/rules.d
+}
+
+sha512sums="
+14e5fb6747c36716569f6c1f2ddb2b78c4a6af25f7a39ee5b9076adc9f5cff7d36cf91ee2995e98a8f293cb9178510895cdb4151f56e436a507319991e4d4e3c  50-fastrpc.hwdb
+c0ec03b01a32ba288e4fbda459e2200a4c74c1b812b7e797e88a466cef3258c82884fcbc8e1d2787bcb39ac1dfb31e2758459a6cbd0b9c81416878dc0e5ef09c  80-device-qcom-handheld.preset
+b30b684783145d724ba3b26995f08c30e5a60fee2dde643da2f551af2ee62bb116b1f1468d123b2c68ef6f65fbc7230d66e09250eac7f3a3455080a9dbf6c143  81-libssc.rules
+27d997f5de16fed31a5607da463faa31fd3313dba9a8627d2ea1ba0fd0cde5a353e3c1a06a859972dbd3ba95aadedc6f939be9cb3b27e1383a225bbfa5612db5  deviceinfo
+fa0d5aca99b159ffae8cee30f6409f0a7fd825d0ab5163a10b4fd6403b7ae8e35bed2fdcebb0099aaea31ef16b864dd31ce5a53ea03a2c0bed6d07ec06d750bc  kernel-cmdline.conf
+2e2751b0583c8c31dcad48d67eddb525ac968a0a030efd9fec58b73cd11cdd0f342c04734a5d9d511197dc78f645b1f97ee753526ecf6ce735fe6af815ccfd8b  hexagonrpcd-adsp-secure-sensorspd.service
+55a95426b11d7cc857e048ba3234a6e81348562d386191ae4b849259f355dbaf475d877c324c95f531253e43dae9d80e9759f5a6aa3f11fde19c6476029f55cc  modules-initfs
+"

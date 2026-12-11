@@ -1,29 +1,22 @@
 maintainer="Arnav Singh <me@arnavion.dev>"
 pkgname=pinephone-callaudiod
 pkgver=0.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Call audio routing daemon"
 url="https://github.com/Arnavion/pinephone-callaudiod"
 arch="noarch"
 license="AGPL-3.0-only"
-makedepends="make"
 depends="
-	python3
-	py3-dasbus
 	cmd:amixer
 	cmd:pactl
+	py3-dasbus
+	python3
 	"
 provides="callaudiod=$pkgver-r$pkgrel"
 provider_priority=1
-source="
-	$pkgname-$pkgver.tar.gz::https://github.com/Arnavion/pinephone-callaudiod/archive/v$pkgver.tar.gz
-	"
+source="$pkgname-$pkgver.tar.gz::https://github.com/Arnavion/pinephone-callaudiod/archive/v$pkgver.tar.gz"
 # no tests
 options="!check"
-
-build() {
-	return 0
-}
 
 package() {
 	make DESTDIR="$pkgdir" prefix=/usr libexecdir=/usr/lib install

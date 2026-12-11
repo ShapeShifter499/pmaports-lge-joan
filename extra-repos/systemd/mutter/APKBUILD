@@ -3,7 +3,7 @@
 # Co-Maintainer: Achill Gilgenast <achill@achill.org>
 maintainer="Stefan Hansson <newbyte@postmarketos.org>"
 pkgname=mutter
-_pkgver=50.4
+_pkgver=51.2
 pkgver=9999$_pkgver
 pkgrel=0
 pkgdesc="clutter-based window manager and compositor"
@@ -75,17 +75,12 @@ makedepends="
 # https://gitlab.com/postmarketOS/pmaports/-/merge_requests/5115#note_1899890119
 options="!check !pmb:crossdirect" # Can't be run with release builds
 subpackages="$pkgname-dbg $pkgname-dev $pkgname-doc $pkgname-lang $pkgname-schemas::noarch $pkgname-udev"
-source="https://download.gnome.org/sources/mutter/${_pkgver%%.*}/mutter-$_pkgver.tar.xz
-	fixudev-req.patch
-	pcversion.patch
-	"
+source="https://download.gnome.org/sources/mutter/${_pkgver%%.*}/mutter-$_pkgver.tar.xz"
 builddir="$srcdir/$pkgname-$_pkgver"
 
 build() {
 	abuild-meson \
 		-Db_lto=true \
-		-Dudev=true \
-		-Dnative_backend=true \
 		-Dintrospection=true \
 		-Dremote_desktop=true \
 		-Dprofiler=false \
@@ -109,7 +104,5 @@ package() {
 }
 
 sha512sums="
-88c9e5c2e87ca837819f980ededd2834c130dd0a2f31e46dd1561d04138dcafdd63ba72b409e609f7eba80a56b863edbef5647755934ca9deb87670f4a736430  mutter-50.4.tar.xz
-60eb075a88ca301470130d17371c1410220be0c7d5a929f6b528ec838a1133ebccf46d29f448060043e94c2edf4615ae431927911bede1972ac37f04ff9f29b4  fixudev-req.patch
-52ae70a818ab1bbeeeb1259405c964baf48cd793385fae9200b57b7160cb8094041b2c2336fc57349e562aa142d631c5668a2d0a4dc32f6a6854c0ea2bb0d2c0  pcversion.patch
+248e48582434469630ad20671e4489ced735df3a829a4d3efdd4e01912f671acf581393322e138c23499d7b975c8ed97d07a0b509a2163bcd4640374a1945d55  mutter-51.2.tar.xz
 "

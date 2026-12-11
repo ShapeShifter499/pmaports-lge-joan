@@ -1,0 +1,80 @@
+# Reference: <https://nura.eco/vendorkernel>
+# Kernel config based on: arch/riscv/configs/defconfig
+maintainer="Kanak Shilledar <kanakshilledar@proton.me>"
+pkgname=linux-sipeed-licheepi-4a
+pkgver=7.3.7
+pkgrel=0
+_commit=ca423bcab8a7c0d795e3fddb82e9c9996d91b9e5
+pkgdesc="Sipeed LicheePi 4A kernel fork"
+arch="riscv64"
+url="https://kernel.org"
+license="GPL-2.0-only"
+makedepends="
+	bc
+	bison
+	clang
+	devicepkg-dev
+	elfutils-dev
+	findutils
+	flex
+	installkernel
+	linux-headers
+	lld
+	llvm
+	openssl-dev
+	pahole
+	perl
+	python3
+	"
+source="
+	$pkgname-$_commit.tar.gz::https://github.com/revyos/linux/archive/$_commit.tar.gz
+	config-${pkgname#linux-}.$arch
+	"
+builddir="$srcdir/linux-$_commit"
+options="
+	!check
+	!strip
+	!tracedeps
+	pmb:cross-native
+	"
+
+_carch="riscv"
+
+# Used internally by pmbootstrap. Don't touch.
+# TODO: Remove once minimum default pmbootstrap version supports
+# kernel packages without '_flavor' and '_config'.
+_config="config-${pkgname#linux-}.$arch"
+_flavor="${pkgname#linux-}"
+
+prepare() {
+	default_prepare
+	cp "$srcdir/config-$_flavor.$arch" .config
+}
+
+build() {
+	unset LDFLAGS
+	make ARCH="$_carch" -j$(nproc) LLVM=1 \
+		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))"-postmarketOS
+}
+
+package() {
+	make modules_install dtbs_install \
+		ARCH="$_carch" \
+		LLVM=1 \
+		INSTALL_PATH="$pkgdir"/boot/ \
+		INSTALL_MOD_PATH="$pkgdir"/usr \
+		INSTALL_MOD_STRIP=1 \
+		INSTALL_DTBS_PATH="$pkgdir"/boot/dtbs
+
+	install -Dm644 "$builddir/arch/$_carch/boot/Image.gz" \
+		"$pkgdir/boot/vmlinuz"
+
+	rm -f "$pkgdir"/lib/modules/*/build "$pkgdir"/lib/modules/*/source
+	install -D "$builddir"/include/config/kernel.release \
+		"$pkgdir"/usr/share/kernel/$_flavor/kernel.release
+}
+
+sha512sums="
+0de1f62408e0c43e45b6e3c79676d9e83adaeb619361055ecb15f87773418a30e58cb7957b9622868638856b22e0e0d863e8520c0f08f21ff4f262b121b764d0  linux-sipeed-licheepi-4a-ca423bcab8a7c0d795e3fddb82e9c9996d91b9e5.tar.gz
+c10aa39f06d58b7e60dc2b4f9c0785ffa1cef718fa9f19ea254451a9e46363de2bd46331a67dd5b3a61467da752cc693cdcc458cf7f309862bc2343f429b42de  config-sipeed-licheepi-4a.riscv64
+"

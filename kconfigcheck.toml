@@ -24,6 +24,7 @@ community = [
 	"category:netboot",
 	"category:netmount",
 	"category:nftables",
+	"category:rust",
 	"category:usb",
 	"category:usb_gadgets",
 	"category:waydroid",
@@ -72,6 +73,8 @@ VFAT_FS = "y"
 VT = "y"
 ["category:default".">=4.3.0"."all"]
 DRM_FBDEV_EMULATION = "y"
+["category:default".">=3.7.0"."all"]
+COREDUMP = "y" # required by systemd/coredumpctl
 ["category:default".">=3.10.0"."all"]
 # Note: MUST be =y else we're unable to run our initramfs's init script
 BINFMT_SCRIPT = "y"
@@ -112,6 +115,7 @@ PSI_DEFAULT_DISABLED = "n"
 UDMABUF = "y"
 ["category:default".">=5.14.0"."all"]
 # systemd (kernel version is "recommended baseline")
+FANOTIFY = "y"
 IPC_NS = "y"
 NET_NS = "y"
 PID_NS = "y"
@@ -192,8 +196,6 @@ SPEAKUP_SYNTH_TXPRT = "m"
 # waydroid: android compatibility layer
 ["category:waydroid".">=0.0.0"."all"]
 ANDROID_BINDERFS = "n"
-ANDROID_BINDER_DEVICES = ["binder", "hwbinder", "vndbinder"]
-ANDROID_BINDER_IPC = "y"
 ANDROID_BINDER_IPC_SELFTEST = "n"
 BLK_DEV_LOOP = "y"
 BPF_SYSCALL = "y"
@@ -217,6 +219,12 @@ VLAN_8021Q = "m"  # prerequisite for bridge
 IP_NF_IPTABLES_LEGACY = "m"
 ["category:waydroid".">=6.17"."all"]
 NETFILTER_XTABLES_LEGACY = "y"
+["category:waydroid"."<7.4_rc1"."all"]
+ANDROID_BINDER_DEVICES = ["binder", "hwbinder", "vndbinder"]
+ANDROID_BINDER_IPC = "y"
+["category:waydroid category:rust".">=7.4_rc1"."aarch64 loongarch64 x86_64"]
+ANDROID_BINDER_DEVICES = ["binder", "hwbinder", "vndbinder"]
+ANDROID_BINDER_IPC_RUST = "y"
 
 # iwd: modern inet wireless daemon
 # Obtained from 'grep ADD_MISSING src/main.c' in iwd.git
@@ -342,6 +350,9 @@ CGROUP_BPF = "y" # Needed for docker
 NFT_FIB_IPV4 = "m"  # Docker (optional)
 NFT_FIB_IPV6 = "m"  # Docker, optional
 NFT_FIB = "m"  # Docker (optional)
+NFT_FIB_INET = "m"  # Netavark (podman)
+NFT_FIB_NETDEV = "m"  # Netavark (podman)
+NF_TABLES_NETDEV = "y"  # Netavark (podman)
 ["category:containers".">=0.0.0"."x86 x86_64"]
 HUGETLB_PAGE = "y"
 CGROUP_HUGETLB = "y"  # Optional section
@@ -370,7 +381,6 @@ ZRAM_BACKEND_ZSTD = "y"
 # netboot: https://postmarketos.org/netboot
 ["category:netboot".">=0.0.0"."all"]
 BLK_DEV_NBD = "m"
-["category:netboot".">=6.0"."all"]
 BLK_DEV_UBLK = "m"
 
 # wireguard: VPN software, also includes options for wg-quick
@@ -676,15 +686,16 @@ SECURITY_LOCKDOWN_LSM = "y"
 SECURITY_LOCKDOWN_LSM_EARLY = "y" # Ensure kernel lockdown starts early in boot
 SECURITY_YAMA = "y"
 
+# CFI technically is also supposed to work on riscv64, but broken in more recent
+# Clang releases: https://github.com/ClangBuiltLinux/linux/issues/2170
+# Until that is resolved, we don't enforce CFI on RISC-V
+
 # In 6.18+, CFI_CLANG is CFI
-["category:hardening".">=6.18_rc1"."x86_64 aarch64 armv7 riscv64"]
+["category:hardening".">=6.18_rc1"."x86_64 aarch64 armv7"]
 CFI = "y"
 CFI_PERMISSIVE = "n"
 # All older versions use CFI_CLANG
 ["category:hardening".">=6.10.0 <6.18_rc1"."armv7"]
-CFI_CLANG = "y"
-CFI_PERMISSIVE = "n"
-["category:hardening".">=6.6.0 <6.18_rc1"."riscv64"]
 CFI_CLANG = "y"
 CFI_PERMISSIVE = "n"
 ["category:hardening".">=6.1.0 <6.18_rc1"."x86_64"]
@@ -695,7 +706,7 @@ CFI_CLANG = "y"
 CFI_PERMISSIVE = "n"
 ["category:hardening"."<6.1_rc1"."aarch64"]
 LTO_CLANG_THIN = "y" # Required for CFI pre-6.1
-["category:hardening".">=6.12.0"."x86_64 aarch64 armv7 riscv64"]
+["category:hardening".">=6.12.0"."x86_64 aarch64 armv7"]
 CFI_ICALL_NORMALIZE_INTEGERS = "y" # Required for CFI with Rust
 
 # Shadow Call Stack is currently only implemented on arm64 and riscv

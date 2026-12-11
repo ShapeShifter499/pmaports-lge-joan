@@ -14,10 +14,10 @@
 
 maintainer="Clayton Craft <craftyguy@postmarketos.org>"
 pkgname=systemd
-pkgver=262_rc1
+pkgver=263_rc2
 _pkgver="${pkgver/_/-}"
 # pkgrel must match systemd-stage0!
-pkgrel=1
+pkgrel=0
 pkgdesc="System and service manager"
 url="https://github.com/systemd/systemd"
 # armhf: no linux-stable
@@ -32,12 +32,9 @@ case "$CARCH" in
 	ppc64le|s390x) _bootloader="disabled" ;;
 esac
 
-triggers="$pkgname.trigger=/usr/lib/systemd/catalog:\
-/usr/lib/udev/hwdb.d:\
-/usr/lib/binfmt.d:\
+triggers="$pkgname.trigger=/usr/lib/binfmt.d:\
 /usr/lib/sysusers.d:\
 /usr/lib/tmpfiles.d:\
-/usr/lib/udev/rules.d:\
 /usr/lib/sysctl.d:\
 /usr/lib/systemd/system:\
 /usr/lib/systemd/user:\
@@ -56,44 +53,36 @@ makedepends="
 	bpftool
 	bzip2-dev
 	clang
-	cmake
 	coreutils
 	cryptsetup-dev
 	curl-dev
-	elfutils
-	glib-dev
+	dbus-dev
 	gperf
 	grep
 	kmod-dev
 	libapparmor-dev
 	libarchive-dev
 	libbpf-dev
-	libcap-dev
 	libfido2-dev
 	libgcc
-	libgcrypt-dev
-	libintl
-	libiptcdata-dev
 	libmicrohttpd-dev
 	libpwquality-dev
 	libqrencode-dev
 	libseccomp-dev
-	libselinux-dev
 	libucontext-dev
 	libxkbcommon-dev
+	linux-headers
 	linux-pam-dev
 	linux-stable-dev
 	lz4-dev
 	meson
 	musl-dev
 	pcre2-dev
-	perl
 	pkgconf
+	polkit-dev
 	py3-elftools
 	py3-jinja2
 	py3-lxml
-	python3-dev
-	rsync
 	tpm2-tss-dev
 	tpm2-tss-esys
 	tpm2-tss-mu
@@ -104,9 +93,6 @@ makedepends="
 	xz-dev
 	zlib-dev
 	zstd-dev
-
-	dbus-dev
-	polkit-dev
 	"
 
 # valgrind-dev: not available on armhf and loongarch64.
@@ -134,18 +120,16 @@ depends="
 	libblkid
 	libbpf
 	libbz2
-	libcap2
+	libcurl
 	libdw
 	libelf
 	libfdisk
 	libfido2
-	libgcrypt
 	libidn2
 	libmount
 	libpwquality
 	libqrencode
 	libseccomp
-	libselinux
 	libxkbcommon
 	linux-pam
 	lz4-libs
@@ -165,7 +149,7 @@ depends="
 provides="busctl openrc-settingsd=$pkgver-r$pkgrel systemd-stage0=$pkgver-r$pkgrel"
 provider_priority=100
 
-install="$pkgname.pre-install"
+install="$pkgname.post-upgrade"
 subpackages="
 	$pkgname-lang
 	$pkgname-dbg
@@ -194,11 +178,19 @@ subpackages="
 	$pkgname-logind-zsh-completion:logind_zcomp:noarch
 	$pkgname-logind-bash-completion:logind_bcomp:noarch
 
+	$pkgname-journal-remote:journal_remote
 	$pkgname-journald
 	$pkgname-journald-zsh-completion:journald_zcomp:noarch
 	$pkgname-journald-bash-completion:journald_bcomp:noarch
 
+	$pkgname-container
+	$pkgname-container-zsh-completion:container_zcomp:noarch
+	$pkgname-container-bash-completion:container_bcomp:noarch
+
+	$pkgname-imds
+
 	$pkgname-libs
+	$pkgname-shared
 
 	$pkgname-bash-completion
 	$pkgname-zsh-completion
@@ -254,11 +246,10 @@ _default_zshcomp() {
 }
 
 build() {
-	# TODO: after usr-merge completion: remove hardcoded "-D*-path" options
+	# TODO: after usr-merge completion in Alpine: remove hardcoded "-D*-path" options
 	abuild-meson \
 		-Dlibc=musl \
 		-Dmode=release \
-		-Dsplit-bin=true \
 		\
 		-Dquotaon-path=/usr/sbin/quotaon \
 		-Dquotacheck-path=/usr/sbin/quotacheck \
@@ -268,7 +259,7 @@ build() {
 		-Dmount-path=/bin/mount \
 		-Dumount-path=/bin/umount \
 		-Dloadkeys-path=/usr/bin/loadkeys \
-		-Dsetfont-path=/usr/bin/setfont \
+		-Dsetfont-path=/usr/sbin/setfont \
 		-Dnologin-path=/sbin/nologin \
 		\
 		-Dldconfig=false \
@@ -290,7 +281,7 @@ build() {
 		-Dbootloader="$_bootloader" \
 		-Dinitrd=true \
 		-Dhibernate=false \
-		-Dselinux=enabled \
+		-Dselinux=disabled \
 		-Dukify=disabled \
 		-Dtpm2=enabled \
 		\
@@ -357,46 +348,40 @@ package() {
 	done
 
 	if [ "$_systemd_upstream" != 1 ]; then
-		# initramfs hardcodes /sbin/init
-		mkdir -p "$pkgdir"/sbin
-		ln -sf "../usr/lib/systemd/systemd" "$pkgdir"/sbin/init
-
 		# this stuff is packaged in Alpine aports under "systemd-boot"
 		rm -rf "$pkgdir"/usr/lib/systemd/boot
 	fi
 }
 
 udevd() {
+	# systemd-udevd is a dependency of the systemd package
 	pkgdesc="systemd udev"
-	# is a dependency of systemd
+	triggers="$pkgname-udevd.trigger=/usr/lib/udev/hwdb.d:/usr/lib/udev/rules.d"
 
 	# Some lib dependencies can't be automatically detected because they are
 	# dlopened and must be explicitly listed
-	depends="kmod-libs"
+	depends="kmod-libs libblkid"
 
 	# eudev-libs: pulled in by eudev-dev makedepend and added by abuild from the
 	# .so file
 	provides="udev=$pkgver-r$pkgrel eudev-libs=$pkgver-r$pkgrel"
 
+	amove usr/bin/systemd-hwdb
 	amove usr/bin/udevadm
 	amove usr/lib/libudev*
+	amove usr/lib/systemd/network/*.link
+	amove usr/lib/systemd/system/initrd-udevadm-cleanup-db.service
 	amove usr/lib/systemd/system/sockets.target.wants/systemd-udev*
+	amove usr/lib/systemd/system/sysinit.target.wants/systemd-hwdb-update.service
 	amove usr/lib/systemd/system/sysinit.target.wants/systemd-udev*
+	amove usr/lib/systemd/system/systemd-hwdb-update.service
 	amove usr/lib/systemd/system/systemd-udev*
 	amove usr/lib/systemd/systemd-udevd
 	amove usr/lib/udev
 
 	# Install symlinks to be more like eudev
-	if [ "$_systemd_upstream" = 1 ]; then
-		mkdir -p "$subpkgdir"/usr/sbin
-		ln -sf ../bin/udevadm "$subpkgdir"/usr/sbin/udevd
-	else
-		# FIXME: After usr merge, convert these into relative symlinks to support
-		# installing this package into an arbitrary directory
-		mkdir -p "$subpkgdir"/sbin "$subpkgdir"/bin
-		ln -sf /usr/lib/systemd/systemd-udevd "$subpkgdir"/sbin/udevd
-		ln -sf /usr/lib/systemd/systemd-udevd "$subpkgdir"/bin/udevadm
-	fi
+	mkdir -p "$subpkgdir"/usr/bin
+	ln -sf ../bin/udevadm "$subpkgdir"/usr/bin/udevd
 }
 
 udevd_bcomp() {
@@ -411,10 +396,9 @@ timesyncd() {
 	pkgdesc="systemd Time Synchronization"
 	depends="$pkgname=$pkgver-r$pkgrel"
 
-	amove usr/bin/timedatectl
 	amove usr/lib/systemd/ntp-units.d/80-systemd-timesync.list
-	amove usr/lib/systemd/systemd-timesyncd
 	amove usr/lib/systemd/system/systemd-timesyncd.service
+	amove usr/lib/systemd/systemd-timesyncd
 	amove usr/lib/sysusers.d/systemd-timesync.conf
 	amove usr/share/dbus-1/system-services/org.freedesktop.timesync1.service
 	amove usr/share/dbus-1/system.d/org.freedesktop.timesync1.conf
@@ -434,21 +418,17 @@ networkd() {
 	depends="$pkgname=$pkgver-r$pkgrel"
 
 	amove usr/bin/networkctl
-	amove usr/share/polkit-1/rules.d/systemd-networkd.rules
-	amove usr/lib/systemd/systemd-networkd
-	amove usr/lib/systemd/systemd-networkd-wait-online
-	amove usr/lib/systemd/network
-	amove usr/lib/systemd/system/systemd-networkd.service
-	amove usr/lib/systemd/system/systemd-networkd.socket
-	amove usr/lib/systemd/system/systemd-networkd-wait-online.service
+	amove usr/lib/systemd/network/*.network
+	amove usr/lib/systemd/network/*.network.example
+	amove usr/lib/systemd/system/systemd-network*
+	amove usr/lib/systemd/systemd-network*
 	amove usr/lib/sysusers.d/systemd-network.conf
-	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.DHCPServer.xml
-	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.Link.xml
-	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.Manager.xml
-	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.Network.xml
+	amove usr/lib/tmpfiles.d/systemd-network.conf
+	amove usr/share/dbus-1/interfaces/org.freedesktop.network1.*.xml
 	amove usr/share/dbus-1/system-services/org.freedesktop.network1.service
 	amove usr/share/dbus-1/system.d/org.freedesktop.network1.conf
 	amove usr/share/polkit-1/actions/org.freedesktop.network1.policy
+	amove usr/share/polkit-1/rules.d/systemd-networkd.rules
 
 	install -D -m0644 "$srcdir/wired.network" "$subpkgdir/usr/lib/systemd/network/80-wired.network"
 }
@@ -463,15 +443,18 @@ networkd_zcomp() {
 
 resolved() {
 	pkgdesc="systemd Network Name Resolution"
-	depends="$pkgname=$pkgver-r$pkgrel"
 	replaces="resolvconf"
 	provides="resolvconf"
+	depends="
+		$pkgname=$pkgver-r$pkgrel
+		libssl3
+		"
 
+	amove usr/bin/resolvconf
 	amove usr/bin/resolvectl
-	amove usr/sbin/resolvconf
 	amove usr/bin/systemd-resolve
 	amove usr/lib/systemd/resolv.conf
-	amove usr/lib/systemd/system/systemd-resolved.service
+	amove usr/lib/systemd/system/systemd-resolved*
 	amove usr/lib/systemd/systemd-resolved
 	amove usr/lib/sysusers.d/systemd-resolve.conf
 	amove usr/lib/tmpfiles.d/systemd-resolve.conf
@@ -502,16 +485,17 @@ logind() {
 	provider_priority=100
 
 	amove usr/bin/loginctl
-	amove usr/lib/systemd/systemd-logind
-	amove usr/lib/systemd/system/systemd-logind-varlink.socket
-	amove usr/lib/systemd/system/systemd-logind.service
-
+	amove usr/bin/systemd-inhibit
 	amove usr/lib/systemd/system/dbus-org.freedesktop.login1.service
+	amove usr/lib/systemd/system/multi-user.target.wants/systemd-logind*
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-logind*
+	amove usr/lib/systemd/system/systemd-logind*
+	amove usr/lib/systemd/systemd-logind
 	amove usr/share/dbus-1/interfaces/org.freedesktop.login1.*.xml
 	amove usr/share/dbus-1/system-services/org.freedesktop.login1.service
 	amove usr/share/dbus-1/system.d/org.freedesktop.login1.conf
-
 	amove usr/share/polkit-1/actions/org.freedesktop.login1.policy
+	amove usr/share/polkit-1/rules.d/10-systemd-logind-root-ignore-inhibitors.rules.example
 }
 
 logind_bcomp() {
@@ -520,15 +504,45 @@ logind_bcomp() {
 
 logind_zcomp() {
 	_default_zshcomp _loginctl
+	_default_zshcomp _systemd-inhibit
+}
+
+journal_remote() {
+	pkgdesc="Send and receive systemd journal messages over the network"
+	depends="$pkgname=$pkgver-r$pkgrel libmicrohttpd"
+
+	amove usr/lib/systemd/system/systemd-journal-gatewayd*
+	amove usr/lib/systemd/system/systemd-journal-remote*
+	amove usr/lib/systemd/system/systemd-journal-upload*
+	amove usr/lib/systemd/systemd-journal-gatewayd
+	amove usr/lib/systemd/systemd-journal-remote
+	amove usr/lib/systemd/systemd-journal-upload
+	amove usr/lib/sysusers.d/systemd-remote.conf
+	amove usr/share/systemd/gatewayd/browse.html
 }
 
 journald() {
 	pkgdesc="systemd Journal"
+	triggers="$pkgname-journald.trigger=/usr/lib/systemd/catalog"
 
 	amove usr/bin/journalctl
-	amove usr/lib/systemd/system/sockets.target.wants/systemd-journal*
-	amove usr/lib/systemd/system/systemd-journal*
-	amove usr/lib/systemd/systemd-journal*
+	amove usr/bin/systemd-cat
+	amove usr/lib/systemd/catalog
+	amove usr/lib/systemd/system/initrd.target.wants/systemd-bsod.service
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-journalctl*
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-journald*
+	amove usr/lib/systemd/system/sysinit.target.wants/systemd-journal-catalog-update.service
+	amove usr/lib/systemd/system/sysinit.target.wants/systemd-journal-flush.service
+	amove usr/lib/systemd/system/sysinit.target.wants/systemd-journald.service
+	amove usr/lib/systemd/system/systemd-bsod.service
+	amove usr/lib/systemd/system/systemd-journal-catalog-update.service
+	amove usr/lib/systemd/system/systemd-journal-flush.service
+	amove usr/lib/systemd/system/systemd-journalctl*
+	amove usr/lib/systemd/system/systemd-journald*
+	amove usr/lib/systemd/systemd-bsod
+	amove usr/lib/systemd/systemd-journald
+	amove usr/lib/systemd/user/sockets.target.wants/systemd-journalctl*
+	amove usr/lib/systemd/user/systemd-journalctl*
 	amove usr/lib/sysusers.d/systemd-journal.conf
 	amove usr/lib/tmpfiles.d/journal-nocow.conf
 	amove var/log/journal
@@ -536,10 +550,100 @@ journald() {
 
 journald_bcomp() {
 	_default_bashcomp journalctl
+	_default_bashcomp systemd-cat
 }
 
 journald_zcomp() {
 	_default_zshcomp _journalctl
+}
+
+container() {
+	pkgdesc="systemd container and VM management tools"
+	depends="$pkgname=$pkgver-r$pkgrel"
+
+	amove usr/bin/importctl
+	amove usr/bin/machinectl
+	amove usr/bin/systemd-nspawn
+	amove usr/lib/systemd/oci-registry
+	amove usr/lib/systemd/system-generators/systemd-import-generator
+	amove usr/lib/systemd/system/dbus-org.freedesktop.import1.service
+	amove usr/lib/systemd/system/dbus-org.freedesktop.machine1.service
+	amove usr/lib/systemd/system/imports-pre.target
+	amove usr/lib/systemd/system/imports.target
+	amove usr/lib/systemd/system/machine.slice
+	amove usr/lib/systemd/system/machines.target
+	amove usr/lib/systemd/system/machines.target.wants/var-lib-machines.mount
+	amove usr/lib/systemd/system/remote-fs.target.wants/var-lib-machines.mount
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-importd.socket
+	amove usr/lib/systemd/system/sockets.target.wants/systemd-machined.socket
+	amove usr/lib/systemd/system/sysinit.target.wants/imports.target
+	amove usr/lib/systemd/system/systemd-importd.service
+	amove usr/lib/systemd/system/systemd-importd.socket
+	amove usr/lib/systemd/system/systemd-machined.service
+	amove usr/lib/systemd/system/systemd-machined.socket
+	amove usr/lib/systemd/system/systemd-nspawn@.service
+	amove usr/lib/systemd/system/var-lib-machines.mount
+	amove usr/lib/systemd/systemd-export
+	amove usr/lib/systemd/systemd-importd
+	amove usr/lib/systemd/systemd-machined
+	amove usr/lib/systemd/user/dbus-org.freedesktop.import1.service
+	amove usr/lib/systemd/user/dbus-org.freedesktop.machine1.service
+	amove usr/lib/systemd/user/machine.slice
+	amove usr/lib/systemd/user/machines.target
+	amove usr/lib/systemd/user/sockets.target.wants/systemd-importd.socket
+	amove usr/lib/systemd/user/sockets.target.wants/systemd-machined.socket
+	amove usr/lib/systemd/user/systemd-importd.service
+	amove usr/lib/systemd/user/systemd-importd.socket
+	amove usr/lib/systemd/user/systemd-machined.service
+	amove usr/lib/systemd/user/systemd-machined.socket
+	amove usr/lib/systemd/user/systemd-nspawn@.service
+	amove usr/lib/tmpfiles.d/systemd-nspawn.conf
+	amove usr/share/dbus-1/interfaces/org.freedesktop.import1.*
+	amove usr/share/dbus-1/interfaces/org.freedesktop.machine1.*
+	amove usr/share/dbus-1/services/org.freedesktop.import1.service
+	amove usr/share/dbus-1/services/org.freedesktop.machine1.service
+	amove usr/share/dbus-1/system-services/org.freedesktop.import1.service
+	amove usr/share/dbus-1/system-services/org.freedesktop.machine1.service
+	amove usr/share/dbus-1/system.d/org.freedesktop.import1.conf
+	amove usr/share/dbus-1/system.d/org.freedesktop.machine1.conf
+	amove usr/share/polkit-1/actions/org.freedesktop.import1.policy
+	amove usr/share/polkit-1/actions/org.freedesktop.machine1.policy
+
+	if [ "$_systemd_upstream" = 1 ]; then
+		amove usr/bin/systemd-vmspawn
+		amove usr/lib/systemd/system/systemd-vmspawn@.service
+		amove usr/lib/systemd/user/systemd-vmspawn@.service
+	fi
+}
+
+container_bcomp() {
+	_default_bashcomp importctl
+	_default_bashcomp machinectl
+	_default_bashcomp systemd-nspawn
+
+	if [ "$_systemd_upstream" = 1 ]; then
+		_default_bashcomp systemd-vmspawn
+	fi
+}
+
+container_zcomp() {
+	_default_zshcomp _machinectl
+	_default_zshcomp _systemd-nspawn
+
+	if [ "$_systemd_upstream" = 1 ]; then
+		_default_zshcomp _systemd-vmspawn
+	fi
+}
+
+imds() {
+	pkgdesc="systemd instance metadata service tools"
+	depends="$pkgname-networkd=$pkgver-r$pkgrel"
+
+	amove usr/lib/systemd/system-generators/systemd-imds-generator
+	amove usr/lib/systemd/system/systemd-imds*
+	amove usr/lib/systemd/systemd-imds*
+	amove usr/lib/sysusers.d/systemd-imds.conf
+	amove usr/share/polkit-1/actions/io.systemd.imds.policy
 }
 
 tests() {
@@ -551,6 +655,7 @@ tests() {
 x11() {
 	pkgdesc="systemd x11"
 	install_if="$pkgname=$pkgver-r$pkgrel xorg-server-common"
+	depends=""
 
 	amove usr/lib/tmpfiles.d/x11.conf
 }
@@ -567,12 +672,20 @@ libs() {
 	default_libs
 }
 
+shared() {
+	pkgdesc="systemd shared libraries"
+	depends=""
+
+	amove usr/lib/systemd/libsystemd-shared-*.so
+}
+
 boot() {
 	# Currently, this is only used in the upstream systemd CI with mkosi.
 
 	pkgdesc="systemd's EFI boot manager"
 	provides="efistub"
 	provider_priority=200
+	depends=""
 
 	amove usr/lib/systemd/boot/efi
 }
@@ -594,6 +707,7 @@ ukify() {
 
 	amove usr/bin/ukify
 	amove usr/lib/kernel/install.d/60-ukify.install
+	amove usr/lib/kernel/uki.conf
 	amove usr/lib/systemd/boot/hwids
 	amove usr/lib/systemd/ukify
 }
@@ -640,6 +754,6 @@ _resolve_packages() {
 
 
 sha512sums="
-5bd4ed38246de1ea17b46fcc6f921f94a53047cec4dc53b005afd4ca75cd50d631b92c6662204871ad2c0808694244ec15d90732b1251d15bf5f9d74b6a2a7f0  systemd-262_rc1.tar.gz
+c4fea0d15c4eb06bc91c88ef4f93c02f75a744aca361560c3d9c737fe8a15ddbe919f58050fa02e74afb582a15b70d8d01203f583e430af5685458aaadc135f4  systemd-263_rc2.tar.gz
 81c897fed8a3fbfb67ec591b2398a5d65e4af1b3ef379376c157c98d71f085b707f8ebc896d5571a94f99f8fc84fd6b43e3b879ca9b0d57fc6c4596034c7a777  wired.network
 "

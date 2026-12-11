@@ -3,7 +3,7 @@
 # Co-Maintainer: Achill Gilgenast <achill@achill.org>
 maintainer="Stefan Hansson <newbyte@postmarketos.org>"
 pkgname=gdm
-_pkgver=50.2
+_pkgver=51.2
 pkgver=9999$_pkgver
 pkgrel=0
 pkgdesc="GNOME display manager"
@@ -42,14 +42,13 @@ makedepends="
 	meson
 	systemd-dev
 	"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang $pkgname-systemd"
+subpackages="$pkgname-dev $pkgname-lang $pkgname-systemd"
 options="!check" # Causes circular dep with gnome-shell
 source="https://download.gnome.org/sources/gdm/${_pkgver%%.*}/gdm-$_pkgver.tar.xz
 	0003-DOWNSTREAM-pam-rename-common-to-base.patch
 	disable-userdb.patch
 	gdm.sysusers
 	gdm.tmpfiles
-	gnome-login-session.patch
 	"
 install="gdm.pre-install gdm.post-deinstall"
 builddir="$srcdir/gdm-$_pkgver"
@@ -83,10 +82,9 @@ systemd() {
 }
 
 sha512sums="
-97afa15539b3cb1b6281c8812a8aaaf4d96951897ef6088e2b86c187a2e70f1423d56e975d3822268338d0bb145bac31e8d98fa0d0a248a1f907380d0cfe6abb  gdm-50.2.tar.xz
+80a0297c75efb927e8646ed0f0c2fc5cdc6401dca1c8f14705513ce88f1e3ba2355ab8e782e60dd7aa27d394508977c9394f0ae1ece288267601b74657e8115a  gdm-51.2.tar.xz
 66611d49fc4c9578415a7e554834edcb9de99396bd0ca511dcfd4fb256e8a1cd1fd5f10464f4668ffe04799d919bc22ddb58e8bf272017edba69a7951522e63d  0003-DOWNSTREAM-pam-rename-common-to-base.patch
 4cbaf87896c6d890b5bdbdf13ee31c81b3cdbcba44cd8a48606268f28202fd775361c9507a503d680c70ba49eff00b896935942daf8615f434b903ae0e76fe20  disable-userdb.patch
 cdac8a8d0563f050ed7b8f4d31ea085ae24550bd99ab57ed4f3469723aea2bdcdb92330b625a96e4e366a8c3334d3b7657e0fafe9b914df6f846ea2bd0be22ec  gdm.sysusers
 b2492cb554aef98265037cf18cf55ee5f0a881bd1120d77a2ebc5b1da6b123bac028a31cc43fdb0a307886bd264073dd7723290b42392dfba9fbe64aadfd9934  gdm.tmpfiles
-96bb63304b8b728930166b157d48e01baf90947a85e6802010ee6541c3cdcf5f5df7fdc0e3a51a81985c6a398215b978825188364191c8325f84db1a562605ab  gnome-login-session.patch
 "

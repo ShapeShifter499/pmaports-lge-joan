@@ -6,10 +6,10 @@ if [ -z "$(type -t arch_to_hostspec)" ]; then
 	arch_to_hostspec() { :; }
 fi
 
-maintainer=""
+maintainer="Oliver Smith <ollieparanoid@postmarketos.org>"
 pkgname=musl-loongarch64
 pkgver=1.2.6
-pkgrel=3
+pkgrel=7
 arch="aarch64 x86_64"
 subpackages="musl-dev-loongarch64:package_dev"
 
@@ -58,6 +58,6 @@ package_dev() {
 }
 
 sha512sums="
-69c3ad509e0fbb3d24e4e3c949cd62c36475a673b8356281b0f9a26bb27ec292e1b4518fa5d5435b193781f04a6ce2919d898aabdb2e56e4f21348abb238baa0  musl-1.2.6-r3-loongarch64-edge.apk
-117212614bccb5cff133ee01994dbcbd90bcc7f18bc627f46e12a388f78506b292f4b030f2468601d64b1ae3cd03c49fc5a2a72f8829d93ff4169b64e67a2078  musl-dev-1.2.6-r3-loongarch64-edge.apk
+735ab16b26e54a2cd33d9ec7628ba0789f88a70ab629f18d8c9b077c680dcb30265c98080007c3ff3c30aa16851a03fb2ea21234e31e2cafc455e82eac010dd1  musl-1.2.6-r7-loongarch64-edge.apk
+8277a44a3c1d3a93d178923e411c1a0718cd6bdb40fc5d022efff7cb52618f7bc549496c09374e3a56b007f98209340de263d0375630aef20804b1b591b27dc9  musl-dev-1.2.6-r7-loongarch64-edge.apk
 "

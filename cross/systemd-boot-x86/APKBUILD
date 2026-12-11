@@ -2,7 +2,7 @@
 maintainer=""
 pkgname=systemd-boot-x86
 _pkgname=systemd-boot  # for monitoring
-pkgver=261.2
+pkgver=262.2
 pkgrel=0
 pkgdesc="systemd's EFI boot manager for x86 EFI on x86_64."
 url="https://systemd.io/"
@@ -14,6 +14,7 @@ makedepends="
 	gcc-x86
 	gperf
 	libcap-dev
+	libucontext-dev
 	meson
 	musl-dev-x86
 	py3-elftools
@@ -119,7 +120,7 @@ efistub() {
 }
 
 sha512sums="
-876f043970cb65b39ae15fba39f23bf94c7c3d80569503d6e8ea2c8013c30ee40ce43cb55cbcb1cf14d5c3021aafc09c0f67473bbf742d8964bf9fa30693b971  systemd-261.2.tar.gz
-e738b18e8cc92151f5888ea956b4ccc000278b84ea37713e5b046ed2233b9a7179eb1be97932f8aad943cc3edc2b208cb3995d52e7d3af050536f8983fd73b59  0001-meson-disable-libintl-check-if-pam-is-disabled.patch
+111da2e78c999f299c40532a69d5ea7aa564e9f761e889d781777c90f771770767ba5625b79d7b4ae179830b191cae2f80dca85799dd5ad973144e82d0b3735d  systemd-262.2.tar.gz
+15ca9dd7042a0bb9e8ffdb9306989c0a4569e4064ad1143d62da48929b220c9c2d73ec62c33eea3e5d8e4466b3e439db2a167a32eba72dc25f39364a7a092979  0001-meson-disable-libintl-check-if-pam-is-disabled.patch
 ad54e2c7e7a21bfa9b5f9e8db1b6af6a6d78a3e5dfe2dafcec77488f6224865ab4d4c8a8c8ee1c54c99d1741361e9fb3a51e5d36bcbc7a1c3fdcc4d0c1672132  cross-x86.meson
 "

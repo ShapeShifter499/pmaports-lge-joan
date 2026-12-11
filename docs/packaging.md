@@ -20,17 +20,18 @@ Maintainers are identified by the maintainer variable in the `APKBUILD` of the
 package like:
 
 ```sh
-maintainer="Jane Doe <jane@example.org>"
+maintainer="Jane Doe (@Jane) <jane@example.org>"
 ```
 
 The email should be added to the gitlab user of the maintainer, to make it
 possible for the user to be pinged when doing changes. The name can be any
-identifier the maintainer uses online or in person.
+identifier the maintainer uses online or in person. The name in parentheses
+should be the user's GitLab username.
 
 Packages can also have Co-Maintainers, which are identified by a comment like:
 
 ```sh
-# Co-Maintainer: John Doe <john@example.org>
+# Co-Maintainer: John Doe (@John) <john@example.org>
 ```
 
 Maintainers and Co-Maintainers will be pinged whenever changes to their packages
@@ -46,7 +47,7 @@ Alpine with:
 For devices specifically: if it is useful to list someone who has worked on a
 device who would be available for contact for questions about the device,
 consider adding them under a "Maintainers" section of the
-[device's wiki page](https://wiki.postmarketos.org/wiki/Device_specific_package).
+[device's wiki page](https://wiki.nura.eco/wiki/Device_specific_package).
 
 ## Package versioning (pkgver, pkgrel)
 
@@ -121,15 +122,15 @@ We can see, that the musl package is not only identified as `musl` with version
 `musl-utils` package can also be identified by all the executables it provides,
 and as `libc-utils=1.25-r21`.
 
-This logic and alternaties can become quite handy in multiple situations:
+This logic and alternatives can become quite handy in multiple situations:
 
 * **Tracing dependencies**: When building packages, abuild adds
   dependencies of packages in an equivalent from as it adds provides. If it
-  detecs that a package depends on a certain library, instead of locking to the
+  detects that a package depends on a certain library, instead of locking to the
   package that provides it, it depends on the `so:`-prefixed provider. This
   allows to replace any library with an alternative version of the same library
   without having to touch anything else. For example, we can see below how glib
-  depends on `so:libc.musl-x86_64.so.1`, instead of depending direcly on `musl`.
+  depends on `so:libc.musl-x86_64.so.1`, instead of depending directly on `musl`.
 
 ```sh
 $ apk info --depends glib
@@ -160,7 +161,7 @@ there is more complexity and things that can be achieved with it.
 
 ### Virtual provides
 
-Provides can not only have a version, but also have no version. This are called
+Provides can not only have a version, but also have no version. These are called
 "virtual" provides. Such provides work differently to versioned provides in the
 sense that multiple packages that provide them can be installed
 simultaneously. This can be helpful in situations where we can afford ourselves
@@ -223,7 +224,7 @@ and easy example to research on this topic is the `initramfs-generator`.
 ### Forks, alternatives, and priorities
 
 Unfortunately, the way providers are designed make it hard to reason about
-forks. When forking packages, the most important things is to **always** use
+forks. When forking packages, the most important thing is to **always** use
 versioned provides. Virtual providers might work in some situations, but APK
 might randomly switch packages or consider conflicts depending on the status of
 the user's `world` file. The forked package and the original package should
@@ -343,6 +344,8 @@ only in some specific circumstances? In those situations we have to:
 
    packaging/device-packages
    packaging/kernel-packages
+
+   packaging/filesystem-hierarchy
 
    packaging/firmware-packages
    packaging/ui-packages

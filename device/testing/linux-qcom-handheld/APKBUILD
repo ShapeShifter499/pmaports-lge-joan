@@ -1,0 +1,80 @@
+maintainer="Anton Bambura <jenneron@protonmail.com>"
+pkgname=linux-qcom-handheld
+pkgver=7.4_rc3_git20261123
+pkgrel=1
+_commit="bc8bc120029f1aaa94b679524fee7f16b461360f"
+pkgdesc="Mainline Kernel for Qualcomm based handhelds"
+arch="aarch64"
+_carch="arm64"
+url="https://github.com/OpenHandheldCollective/linux"
+license="GPL-2.0-only"
+options="!check !tracedeps
+	pmb:cross-native
+	pmb:kconfigcheck-community
+	pmb:kconfigcheck-uefi
+"
+makedepends="
+	bison
+	clang
+	elfutils-dev
+	findutils
+	flex
+	linux-headers
+	lld
+	llvm
+	openssl-dev
+	pahole
+	perl
+	postmarketos-installkernel
+	python3
+	zstd
+"
+source="linux-$_commit.tar.gz::https://github.com/OpenHandheldCollective/linux/archive/$_commit.tar.gz
+	config-${pkgname#linux-}.$arch
+"
+builddir="$srcdir/linux-$_commit"
+
+# Used internally by pmbootstrap. Don't touch.
+# TODO: Remove once minimum default pmbootstrap version supports
+# kernel packages without '_flavor' and '_config'.
+_config="config-${pkgname#linux-}.$arch"
+_flavor="${pkgname#linux-}"
+
+prepare() {
+	default_prepare
+	cp "$srcdir"/config-"${pkgname#linux-}"."$arch" .config
+}
+
+build() {
+	unset LDFLAGS
+	make ARCH="$_carch" LLVM=1 \
+		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-${pkgname#linux-}"
+}
+
+package() {
+	install -Dm644 "$builddir"/arch/"$_carch"/boot/vmlinuz.efi \
+		"$pkgdir"/boot/linux.efi
+
+	make modules_install \
+		ARCH="$_carch" \
+		LLVM=1 \
+		INSTALL_PATH="$pkgdir"/boot/ \
+		INSTALL_MOD_PATH="$pkgdir"/usr \
+		INSTALL_MOD_STRIP=1
+
+	mkdir -p "$pkgdir"/boot/dtbs/qcom
+	local _vendors="ayaneo ayntec anbernic konkr mangmi retroid"
+	for _vendor in $_vendors; do
+		cp "$builddir"/arch/arm64/boot/dts/qcom/*"$_vendor"*.dtb "$pkgdir"/boot/dtbs/qcom/
+	done
+
+	rm -f "$pkgdir"/usr/lib/modules/*/build "$pkgdir"/usr/lib/modules/*/source
+
+	install -Dm644 "$builddir"/include/config/kernel.release \
+		"$pkgdir"/usr/share/kernel/"${pkgname#linux-}"/kernel.release
+}
+
+sha512sums="
+cc2d7d457b82da09a6999b5d0793df1b9142f2d12b1358ab1cc1efe658d252a3f244b16dd745b53bcfc60f6845a26b6e50ed8af7cfa8596878018b753e191ecc  linux-bc8bc120029f1aaa94b679524fee7f16b461360f.tar.gz
+08b9f411b9358a7b64276021485c11a5ac714c53224027a06e8275821e83daf9f06600bac4d914b0d7ff50e1edf974dfb5e57403d10eda4d403f05a737e57a45  config-qcom-handheld.aarch64
+"

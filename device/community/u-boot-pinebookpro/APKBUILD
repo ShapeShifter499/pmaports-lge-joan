@@ -3,7 +3,7 @@
 maintainer="Hugo Osvaldo Barrera <hugo@whynothugo.nl>"
 pkgname=u-boot-pinebookpro
 pkgver=2026.04
-pkgrel=0
+pkgrel=1
 pkgdesc="u-boot bootloader for the rk3399"
 url="https://gitlab.denx.de/u-boot/u-boot"
 arch="aarch64"
@@ -26,7 +26,7 @@ makedepends="$depends_dev
 	"
 options="!check"
 source="
-	ftp://ftp.denx.de/pub/u-boot/u-boot-${pkgver//_/-}.tar.bz2
+	https://git.u-boot-project.org/u-boot/u-boot/-/releases/v$pkgver/downloads/u-boot-$pkgver.tar.bz2
 	0001-pinebook-pro-ensure-USB-keyboards-are-available.patch
 	0002-drivers-video-rockchip-rk_edp.c-Change-clock-rate.patch
 	0003-vidconsole-uclass-Implement-ANSI_CURSOR_COLUMN.patch
@@ -34,6 +34,7 @@ source="
 	0005-cli-Clear-ctrl-c-before-running-a-command.patch
 	0006-rockchip-move-usb0-after-mmc1-in-default-boot-order.patch
 	0007-pinebook-pro-Fix-vcc_sdio-regulator-max-voltage.patch
+	0008-pylibfdt-Replace-removed-SWIG-Python-2-compatibility.patch
 	pine64.bmp
 	"
 builddir="$srcdir"/u-boot-${pkgver//_/-}
@@ -79,5 +80,6 @@ da1b515afbbe2387f6fee1028277cb19f5536598ba3fe7cd940d11476f41f162d3d4c08d9ee0ff55
 11be09f9dc0bd2eefb645fcc3d5681ade90e104aa8e7c9de549b20393761074edd0e42828fb5147e186d995e11e1397bc94dd2cc521f307d8d26b6925fe22f1b  0005-cli-Clear-ctrl-c-before-running-a-command.patch
 5fdf9a5b42b271414b1f07a8cd94b537562d4994b5cb21377dddc065754b3977a8a3af646c9db0736eeb9cb7e9be0da7838721c5c1bc58f6de00bc1cbed54604  0006-rockchip-move-usb0-after-mmc1-in-default-boot-order.patch
 3537d81c0a839f2a35e28ef0dc9126e3d175950a0752b363839970c64db4c5aa6afceb8912a2e0a3a09d14fceb94704be2f752a0c002ace51676e736a58ba435  0007-pinebook-pro-Fix-vcc_sdio-regulator-max-voltage.patch
+2f0bf96fffd4541608e8079a571920b0887a46e6cf2abb137d8ce2bebe992a7562b1792553f11d41ae19a33292f8275dbcece1a3aaa26cba35268a0f6709aee1  0008-pylibfdt-Replace-removed-SWIG-Python-2-compatibility.patch
 e317f8527dbb3b8a40a45d20da6c42f8cfd98b968060d6b4f1fa5453736441d36d1048bdc4359af47c2129fa86b6d43b3e263ef282f5c7b2e54f702d8b6bd8b1  pine64.bmp
 "

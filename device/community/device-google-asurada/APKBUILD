@@ -3,7 +3,7 @@
 maintainer="WeirdTreeThing <bradyn127@protonmail.com>"
 pkgname=device-google-asurada
 pkgdesc="Google Asurada Chromebooks"
-pkgver=9
+pkgver=10
 pkgrel=0
 url="https://postmarketos.org"
 license="MIT"
@@ -15,7 +15,7 @@ depends="
 	linux-firmware-mediatek
 	linux-firmware-rtl_bt
 	linux-firmware-rtw88
-	linux-postmarketos-mediatek-mt81
+	linux-nura-mediatek-mt81
 	postmarketos-base
 	postmarketos-cros-common
 	soc-mediatek-mt8183

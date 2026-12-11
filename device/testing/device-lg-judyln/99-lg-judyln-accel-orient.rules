@@ -1,0 +1,1 @@
+SUBSYSTEM=="misc", ENV{IIO_SENSOR_PROXY_TYPE}=="*ssc-accel*", ENV{ACCEL_MOUNT_MATRIX}="-1, 0, 0; 0, -1, 0; 0, 0, 1"

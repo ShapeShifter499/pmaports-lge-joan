@@ -1,15 +1,15 @@
-# Reference: <https://postmarketos.org/devicepkg>
-maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
+# Reference: <https://nura.eco/devicepkg>
+maintainer="Robert Eckelmann (@longnoserob) <longnoserob@nura.eco>"
 pkgname=device-solidrun-cubox
 pkgdesc="SolidRun CuBox"
-pkgver=6
+pkgver=7
 pkgrel=0
-url="https://postmarketos.org"
+url="https://nura.eco"
 license="MIT"
 arch="armv7"
 options="!check !archcheck"
 depends="
-	linux-postmarketos-marvell
+	linux-nura-marvell
 	postmarketos-base
 	u-boot-tools
 "
@@ -34,6 +34,6 @@ package() {
 }
 
 sha512sums="
-c969e8773889be87d40691f82f2b0716c5c572ba88601b754e70b483bdc943e44174b8b2e91e40c9ea94cc53b674a14cf7cd64bfca89c0318750cb3d38560d88  deviceinfo
+aec826a24c9f2f05c497436dc0574de3bcec6e942db57644f49ebbf6c9bc68537cb2a5d91451f08757f770f40dfa7f5a1f70bddbbf9619aaced3d7753ca917ab  deviceinfo
 c651eb52066d6a8aa48388b391de0c9a4d85369adce3d2228bd3dfaa4d3ab797dbeca6965d5e3b898a378cb9d52215f946e497c44fc37b5fc668ec79d5f24ffc  boot.cmd
 "
