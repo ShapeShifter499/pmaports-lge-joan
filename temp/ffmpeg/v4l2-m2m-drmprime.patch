@@ -1,8 +1,14 @@
 Lukas Rusak's v4l2-drmprime series for FFmpeg (8 patches, as carried by LibreELEC.tv
 packages/multimedia/ffmpeg/patches/v4l2-drmprime), squashed and refreshed for FFmpeg 9.1
-on 2026-12-11: the only change from the series is one #include context line in
-libavcodec/v4l2_buffers.c (9.1 added libavutil/attributes.h above the insertion point).
+on 2026-12-11. Two changes from the series: one #include context line in
+libavcodec/v4l2_buffers.c (9.1 added libavutil/attributes.h above the insertion point),
+and the pixel-format list (below).
 Original authorship: Lukas Rusak <lorusak@gmail.com> and the LibreELEC contributors.
+
+
+FFmpeg 9.1: AVCodec no longer exposes pix_fmts, so the decoder keeps its
+format list in v4l2_m2m_dec_pix_fmts[] and passes it to ff_get_format()
+and CODEC_PIXFMTS_ARRAY() (joan fork, 2026-12-11).
 
 diff --git a/configure b/configure
 index f5e1fbb..e84734e 100755
@@ -446,7 +452,7 @@ index 4ba33dc..7b020e2 100644
  
  /**
 diff --git a/libavcodec/v4l2_m2m_dec.c b/libavcodec/v4l2_m2m_dec.c
-index ba1fe76..0dc848f 100644
+index ba1fe76..edb52db 100644
 --- a/libavcodec/v4l2_m2m_dec.c
 +++ b/libavcodec/v4l2_m2m_dec.c
 @@ -23,6 +23,9 @@
@@ -470,7 +476,22 @@ index ba1fe76..0dc848f 100644
  #include "v4l2_context.h"
  #include "v4l2_m2m.h"
  #include "v4l2_fmt.h"
-@@ -205,6 +212,33 @@ static av_cold int v4l2_decode_init(AVCodecContext *avctx)
+@@ -178,6 +185,14 @@ fail:
+     return ret;
+ }
+ 
++/* FFmpeg 9 removed AVCodec.pix_fmts (8.1 still had it): keep the list
++ * here and hand it to both ff_get_format() and CODEC_PIXFMTS_ARRAY(). */
++static const enum AVPixelFormat v4l2_m2m_dec_pix_fmts[] = {
++    AV_PIX_FMT_DRM_PRIME,
++    AV_PIX_FMT_NV12,
++    AV_PIX_FMT_NONE
++};
++
+ static av_cold int v4l2_decode_init(AVCodecContext *avctx)
+ {
+     V4L2Context *capture, *output;
+@@ -205,6 +220,33 @@ static av_cold int v4l2_decode_init(AVCodecContext *avctx)
      capture->av_codec_id = AV_CODEC_ID_RAWVIDEO;
      capture->av_pix_fmt = avctx->pix_fmt;
  
@@ -480,7 +501,7 @@ index ba1fe76..0dc848f 100644
 +     *   - the DRM frame format is passed in the DRM frame descriptor layer.
 +     *       check the v4l2_get_drm_frame function.
 +     */
-+    switch (ff_get_format(avctx, avctx->codec->pix_fmts)) {
++    switch (ff_get_format(avctx, v4l2_m2m_dec_pix_fmts)) {
 +    case AV_PIX_FMT_DRM_PRIME:
 +        s->output_drm = 1;
 +        break;
@@ -504,7 +525,7 @@ index ba1fe76..0dc848f 100644
      s->avctx = avctx;
      ret = ff_v4l2_m2m_codec_init(priv);
      if (ret) {
-@@ -220,6 +254,41 @@ static av_cold int v4l2_decode_close(AVCodecContext *avctx)
+@@ -220,6 +262,41 @@ static av_cold int v4l2_decode_close(AVCodecContext *avctx)
      return ff_v4l2_m2m_codec_end(avctx->priv_data);
  }
  
@@ -546,7 +567,7 @@ index ba1fe76..0dc848f 100644
  #define OFFSET(x) offsetof(V4L2m2mPriv, x)
  #define FLAGS AV_OPT_FLAG_VIDEO_PARAM | AV_OPT_FLAG_DECODING_PARAM
  
-@@ -227,9 +296,15 @@ static const AVOption options[] = {
+@@ -227,9 +304,15 @@ static const AVOption options[] = {
      V4L_M2M_DEFAULT_OPTS,
      { "num_capture_buffers", "Number of buffers in the capture context",
          OFFSET(num_capture_buffers), AV_OPT_TYPE_INT, {.i64 = 20}, 2, INT_MAX, FLAGS },
@@ -562,7 +583,7 @@ index ba1fe76..0dc848f 100644
  #define M2MDEC_CLASS(NAME) \
      static const AVClass v4l2_m2m_ ## NAME ## _dec_class = { \
          .class_name = #NAME "_v4l2m2m_decoder", \
-@@ -250,11 +325,16 @@ static const AVOption options[] = {
+@@ -250,11 +333,14 @@ static const AVOption options[] = {
          .init           = v4l2_decode_init, \
          FF_CODEC_RECEIVE_FRAME_CB(v4l2_receive_frame), \
          .close          = v4l2_decode_close, \
@@ -572,9 +593,7 @@ index ba1fe76..0dc848f 100644
          .caps_internal  = FF_CODEC_CAP_NOT_INIT_THREADSAFE | \
                            FF_CODEC_CAP_INIT_CLEANUP, \
          .p.wrapper_name = "v4l2m2m", \
-+        .p.pix_fmts     = (const enum AVPixelFormat[]) { AV_PIX_FMT_DRM_PRIME, \
-+                                                         AV_PIX_FMT_NV12, \
-+                                                         AV_PIX_FMT_NONE}, \
++        CODEC_PIXFMTS_ARRAY(v4l2_m2m_dec_pix_fmts), \
 +        .hw_configs     = v4l2_m2m_hw_configs, \
      }
  
