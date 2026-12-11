@@ -1,6 +1,6 @@
 # pmaports — LG V30 (joan) fork
 
-A fork of [postmarketOS pmaports](https://gitlab.postmarketos.org/postmarketOS/pmaports)
+A fork of [Nura (postmarketOS) pmaports](https://gitlab.postmarketos.org/postmarketOS/pmaports)
 carrying the device and kernel packages for the **LG V30** (`lg-joan`, msm8998)
 mainline port. Upstream's own README follows below.
 
